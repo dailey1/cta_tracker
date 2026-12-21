@@ -8,8 +8,11 @@
 extern crate alloc;
 
 pub mod config;
+pub mod error;
 pub mod geo;
 pub mod ids;
 pub mod network;
 mod network_gen;
+pub mod parse;
+pub mod request;
 pub mod time;

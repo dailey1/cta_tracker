@@ -6,4 +6,5 @@ description = "CTA 'L' tracker core: network model, parsing and placement (no_st
 
 [dependencies]
 serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
 libm = "0.2"

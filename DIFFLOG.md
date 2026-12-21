@@ -105,3 +105,52 @@ boundaries.
 `request` (specs without the key), quirk-tolerant `parse` for positions,
 arrivals and alerts, and `error` classification (timeout, network, HTTP,
 CTA errCd, malformed, slow), with fixture tests for each quirk.
+
+---
+
+## Checkpoint 3 (tag `cp-3`): core parsing and error classes
+(Checkpoint 2 is commit `ad01ca3`.)
+
+**Added**
+- `request`: `RequestSpec` for positions (all 8 lines in one call),
+  arrivals (one station) and alerts.
+  - Specs never contain the key. `Host::needs_key()` tells the transport
+    whether to add it, and the Alerts API never gets it.
+- `error`:
+  - `TransportOutcome` is what the transport saw. Error text is never kept,
+    because HTTP client errors embed the URL.
+  - `ErrorClass` is one of timeout, network, http(code), cta(code) or
+    malformed. It's safe to log and to send to the browser.
+  - `Latency` flags a response as slow above 5 s.
+- `parse`: quirk-tolerant typed parsers for positions, arrivals and alerts
+  (serde + serde_json, no_std/alloc). They handle:
+  - a single object instead of an array;
+  - a missing `train`/`eta`/`Alert` key, which means empty, not an error;
+  - numbers and booleans sent as strings (or not);
+  - `#cdata-section` wrappers;
+  - implausible 0,0 positions, which are dropped;
+  - bad entries, which are skipped and counted.
+- Removed the stray `tools/__pycache__` from git and ignored it.
+
+**Tests added**
+- `parse.rs`, 11 tests: every fixture, including single-object `train`,
+  overnight empty route, delayed/approaching flags, real JSON numbers, bad
+  entries skipped, CTA errCd 101/102, malformed and truncated bodies, HTML
+  error pages, arrivals sorting and flags, the four alert shapes, and the
+  alerts error code.
+- `request_error.rs`, 5 tests: no key in any request spec, correct
+  host/params, HTTP/timeout/network classification, stable error names, the
+  slow threshold.
+
+**Checked**
+- `cargo test` passes (35 tests).
+- clippy with `-D warnings` is clean.
+- The thumbv7em build passes.
+
+**Next (Checkpoint 4)**: core placement and snapshot.
+- `placement`: at station or in transit, with fraction and lane, using
+  geometry plus heading.
+- `style`: flash period, dot size and opacity.
+- Staleness (older than 300 s is hidden).
+- `snapshot`: the JSON view model the browser draws from.
+- Tests use real station coordinates.
