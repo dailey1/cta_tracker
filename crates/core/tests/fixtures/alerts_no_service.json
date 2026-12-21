@@ -1,0 +1,65 @@
+{
+ "CTAAlerts": {
+  "TimeStamp": "20261221 14:05",
+  "ErrorCode": "0",
+  "ErrorMessage": null,
+  "Alert": [
+   {
+    "AlertId": "90003",
+    "Headline": "No Service Between Test Station A and Test Station B",
+    "ShortDescription": "No Service Between Test Station A and Test Station B (test).",
+    "FullDescription": {
+     "#cdata-section": "<p>Test alert.</p>"
+    },
+    "SeverityScore": "80",
+    "SeverityColor": "cccccc",
+    "SeverityCSS": "normal",
+    "Impact": "Service Suspension",
+    "EventStart": "20261221 13:00",
+    "EventEnd": null,
+    "TBD": "1",
+    "MajorAlert": "0",
+    "AlertURL": {
+     "#cdata-section": "https://example.invalid/alert"
+    },
+    "ImpactedService": {
+     "Service": [
+      {
+       "ServiceType": "R",
+       "ServiceTypeDescription": "Train Route",
+       "ServiceName": "Red Line",
+       "ServiceId": "Red",
+       "ServiceBackColor": "000000",
+       "ServiceTextColor": "ffffff",
+       "ServiceURL": {
+        "#cdata-section": "https://example.invalid/route"
+       }
+      },
+      {
+       "ServiceType": "T",
+       "ServiceTypeDescription": "Train Station",
+       "ServiceName": "Test Station A",
+       "ServiceId": "99010",
+       "ServiceBackColor": "000000",
+       "ServiceTextColor": "ffffff",
+       "ServiceURL": {
+        "#cdata-section": "https://example.invalid/station"
+       }
+      },
+      {
+       "ServiceType": "T",
+       "ServiceTypeDescription": "Train Station",
+       "ServiceName": "Test Station B",
+       "ServiceId": "99011",
+       "ServiceBackColor": "000000",
+       "ServiceTextColor": "ffffff",
+       "ServiceURL": {
+        "#cdata-section": "https://example.invalid/station"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

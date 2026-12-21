@@ -1,0 +1,29 @@
+{
+ "ctatt": {
+  "tmst": "2026-12-21T14:05:00",
+  "errCd": "0",
+  "errNm": null,
+  "route": [
+   {
+    "@name": "y",
+    "train": {
+     "rn": "9931",
+     "destSt": "99001",
+     "destNm": "Fakeville",
+     "trDr": "1",
+     "nextStaId": "99040",
+     "nextStpId": "39040",
+     "nextStaNm": "Test Station E",
+     "prdt": "2026-12-21T14:04:31",
+     "arrT": "2026-12-21T14:06:31",
+     "isApp": "0",
+     "isDly": "0",
+     "flags": null,
+     "lat": "42.03000",
+     "lon": "-87.70000",
+     "heading": "300"
+    }
+   }
+  ]
+ }
+}

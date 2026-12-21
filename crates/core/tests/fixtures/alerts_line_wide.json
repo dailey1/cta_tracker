@@ -1,0 +1,41 @@
+{
+ "CTAAlerts": {
+  "TimeStamp": "20261221 14:05",
+  "ErrorCode": "0",
+  "ErrorMessage": null,
+  "Alert": [
+   {
+    "AlertId": "90004",
+    "Headline": "Minor Delays on the Blue Line",
+    "ShortDescription": "Minor Delays on the Blue Line (test).",
+    "FullDescription": {
+     "#cdata-section": "<p>Test alert.</p>"
+    },
+    "SeverityScore": "25",
+    "SeverityColor": "cccccc",
+    "SeverityCSS": "normal",
+    "Impact": "Minor Delays",
+    "EventStart": "20261221 13:00",
+    "EventEnd": null,
+    "TBD": "1",
+    "MajorAlert": "0",
+    "AlertURL": {
+     "#cdata-section": "https://example.invalid/alert"
+    },
+    "ImpactedService": {
+     "Service": {
+      "ServiceType": "R",
+      "ServiceTypeDescription": "Train Route",
+      "ServiceName": "Blue Line",
+      "ServiceId": "Blue",
+      "ServiceBackColor": "000000",
+      "ServiceTextColor": "ffffff",
+      "ServiceURL": {
+       "#cdata-section": "https://example.invalid/route"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "CTAAlerts": {
+  "TimeStamp": "20261221 14:05",
+  "ErrorCode": "0",
+  "ErrorMessage": null,
+  "Alert": [
+   {
+    "AlertId": "90005",
+    "Headline": "Elevator at Test Station A Temporarily Out-of-Service",
+    "ShortDescription": "Elevator at Test Station A Temporarily Out-of-Service (test).",
+    "FullDescription": {
+     "#cdata-section": "<p>Test alert.</p>"
+    },
+    "SeverityScore": "10",
+    "SeverityColor": "cccccc",
+    "SeverityCSS": "normal",
+    "Impact": "Elevator Status",
+    "EventStart": "20261221 13:00",
+    "EventEnd": null,
+    "TBD": "1",
+    "MajorAlert": "0",
+    "AlertURL": {
+     "#cdata-section": "https://example.invalid/alert"
+    },
+    "ImpactedService": {
+     "Service": [
+      {
+       "ServiceType": "T",
+       "ServiceTypeDescription": "Train Station",
+       "ServiceName": "Test Station A",
+       "ServiceId": "99010",
+       "ServiceBackColor": "000000",
+       "ServiceTextColor": "ffffff",
+       "ServiceURL": {
+        "#cdata-section": "https://example.invalid/station"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
