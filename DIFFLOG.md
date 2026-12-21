@@ -154,3 +154,60 @@ CTA errCd, malformed, slow), with fixture tests for each quirk.
 - Staleness (older than 300 s is hidden).
 - `snapshot`: the JSON view model the browser draws from.
 - Tests use real station coordinates.
+
+---
+
+## Checkpoint 4 (tag `cp-4`): core placement, lanes, flash, snapshot
+(Checkpoint 3 is commit `7c8c062`.)
+
+**Added**
+- `placement`: works out where each train goes.
+  - It picks the segment the train is on (nearest to its lat/lon). Near a
+    station, where every segment touches, the train's heading decides.
+  - **At station:** within 150 m of the next station, or of the previous
+    one (CTA switches `nextSta` on departure).
+  - **In transit:** `fraction = 1 − d(next)/d(prev,next)`, clamped to
+    [0,1]. It only grows as the train approaches.
+  - Lane is Forward/Reverse by direction of travel. `trDr` isn't needed,
+    so the Loop works too.
+- `style`: flash period 2000 → 500 ms. In-transit dots are 70% size and
+  70% opacity. At-station dots are solid. Delayed trains get a ring.
+- `snapshot`: what the browser receives.
+  - `Snapshot` holds the trains (segment id, lane, position along the lane
+    path, style), the CST/CDT zone, the slow flag and a hidden count.
+  - Trains whose data is more than 300 s old are hidden as ghosts.
+  - `ArrivalsView` holds the next 3 arrivals as `HH:MM` plus minutes. Past
+    arrivals are dropped.
+- Dev-dependencies: serde/serde_json with std, for tests only. The thumb
+  build checks that the library doesn't depend on them.
+
+**Tests added**
+- `placement.rs`, 13 tests:
+  - in transit, with both lanes;
+  - fraction increasing and flash speeding up along a real segment;
+  - at station when close, and just departed;
+  - termini (Howard, 95th);
+  - the Green junction at Garfield;
+  - a Loop segment and its lane;
+  - the heading tie-break at Clark/Lake;
+  - unknown, wrong-line and no-position trains;
+  - flash range, NaN and clamping;
+  - dot styles;
+  - snapshot hiding stale and unplaceable trains;
+  - the overnight empty snapshot.
+- `arrivals_view.rs`, 3 tests: next 3 soonest first, minutes, CST, real
+  station name, empty list, past arrivals dropped.
+
+**Checked**
+- `cargo test` passes (51 tests).
+- clippy with `-D warnings` is clean.
+- The thumbv7em build passes.
+
+**Next (Checkpoint 5)**: the app server.
+- axum + tokio, and reqwest with rustls and timeouts.
+- `ApiKey` with redacted Debug/Display, loaded at runtime.
+- Transport behind a trait so tests can use fakes.
+- TTL cache where concurrent requests share one CTA call.
+- `/api/snapshot`, `/api/arrivals/{id}` and `/health`.
+- Forced log filter, `--bind/--port`.
+- Key-leak tests that use a fake key.

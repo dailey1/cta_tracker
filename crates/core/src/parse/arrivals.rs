@@ -92,3 +92,11 @@ pub fn parse_arrivals(body: &[u8]) -> Result<Arrivals, ErrorClass> {
     list.sort_by_key(|a| a.arrive_at);
     Ok(Arrivals { timestamp, list })
 }
+
+impl Arrival {
+    /// Drop predictions for trains that have already arrived (more than a
+    /// minute in the past relative to the response time).
+    pub fn timestamp_ok(&self, now: &CtaTime) -> bool {
+        now.seconds_until(&self.arrive_at) >= -60
+    }
+}

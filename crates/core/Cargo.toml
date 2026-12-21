@@ -8,3 +8,7 @@ description = "CTA 'L' tracker core: network model, parsing and placement (no_st
 serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
 serde_json = { version = "1", default-features = false, features = ["alloc"] }
 libm = "0.2"
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

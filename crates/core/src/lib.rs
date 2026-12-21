@@ -14,5 +14,8 @@ pub mod ids;
 pub mod network;
 mod network_gen;
 pub mod parse;
+pub mod placement;
 pub mod request;
+pub mod snapshot;
+pub mod style;
 pub mod time;
