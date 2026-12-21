@@ -2,5 +2,26 @@
 name = "cta-app"
 version = "0.1.0"
 edition = "2024"
+description = "CTA 'L' tracker: local web server and page (std)"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "cta-app"
+path = "src/main.rs"
 
 [dependencies]
+cta-core = { path = "../core" }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+tokio = { version = "1", features = ["test-util"] }

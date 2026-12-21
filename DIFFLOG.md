@@ -211,3 +211,92 @@ CTA errCd, malformed, slow), with fixture tests for each quirk.
 - `/api/snapshot`, `/api/arrivals/{id}` and `/health`.
 - Forced log filter, `--bind/--port`.
 - Key-leak tests that use a fake key.
+
+---
+
+## Checkpoint 5 (tag `cp-5`): app server
+(Checkpoint 4 is commit `704168b`.)
+
+**Added** (crates/app, now a lib + binary)
+- `key`: `ApiKey` is loaded at runtime from `api.key`, or from
+  `--key-file`.
+  - Debug/Display print `<redacted>`, and there's no Serialize.
+  - Errors for a missing, empty, unreadable or invalid file name the
+    problem, never the contents.
+- `transport`: `CtaHttp` (reqwest + rustls, 5 s connect, 10 s total).
+  - It's the only code that adds `key=`, and only for Train Tracker (never
+    the Alerts API).
+  - Client errors become `Fetched::{TimedOut, ConnectFailed}` immediately
+    and are never formatted.
+  - It sits behind a `Transport` trait so tests can use fakes.
+- `cache`: one slot per endpoint (arrivals: one per station). The lock is
+  held while fetching, so simultaneous browser requests share one CTA
+  call.
+- `routes`:
+  - `/` serves the page with the map inlined, plus a Content-Security-Policy
+    header.
+  - `/app.js` and `/app.css`.
+  - `/api/snapshot`.
+  - `/api/arrivals/{mapid}`: unknown stations get a 404 without calling the
+    CTA.
+  - `/health`: up, last_ok, last_error.
+  - When the CTA fails: 503 `{error:{kind,code}, last_ok}`.
+- `logging`: hyper/reqwest/h2/rustls are pinned to `warn` whatever
+  `RUST_LOG` says, because they log request lines that contain the key.
+  Failures log only the endpoint name and error class.
+- `config`: `--bind` (default 127.0.0.1), `--port` (8080), `--key-file`
+  (api.key).
+- Placeholder `web/index.html`, `app.js` and `app.css`. The real page comes
+  in Checkpoint 6.
+
+**Bug found by the new tests and fixed**: a CTA error (e.g. "daily limit
+exceeded") arrives as HTTP 200, and the cache kept it for 30 s. The cache
+now keeps only responses that core parses successfully. A regression test
+was added.
+
+**Tests added** (18 in the app)
+- `key_and_options`: key loading and trimming; redacted Debug/Display;
+  missing/empty/invalid errors don't echo the file; option defaults,
+  overrides and bad values.
+- `routes`, 11 tests (fake transport, paused clock):
+  - snapshot JSON;
+  - 30 s cache and refetch after it;
+  - 6 concurrent requests make 1 CTA call;
+  - no CTA calls without browser requests;
+  - 503 with the class for http, timeout, network, cta and malformed;
+  - errors not cached, including HTTP-200 CTA errors;
+  - overnight empty snapshot is OK;
+  - slow flag;
+  - `/health` tracking;
+  - per-station arrivals cache;
+  - unknown station 404, bad id 400;
+  - page and assets with CSP;
+  - the page never calls the CTA.
+- `key_leak`, 4 tests: the **real** transport against a local fake CTA
+  server.
+  - The key does reach the CTA in the query.
+  - The key, `key=` and full request URLs never appear in logs (captured at
+    `trace`) or in any response body.
+  - Same for connection failures.
+  - The Alerts host never gets the key.
+  - The HTTP client log levels stay pinned even with
+    `RUST_LOG=trace,reqwest=trace`.
+
+**Checked**
+- `cargo test` passes (69 tests).
+- clippy with `-D warnings` is clean.
+- The thumbv7em build passes.
+- **Live smoke test**: ran the server locally with the real key (read at
+  runtime, never opened by me).
+  - `/api/snapshot` returned 98 trains on 7 lines (49 at stations, 49 in
+    transit, 1 hidden) in 0.6 s.
+  - `/api/arrivals/40380` returned Clark/Lake's next 3 arrivals in CST.
+  - The server log contained no key or URLs.
+
+**Next (Checkpoint 6)**: the live page.
+- Draw dots on the SVG lane paths with flashing.
+- Hover/pin popups, with next 3 arrivals for stations.
+- Poll every 30 s, pausing while the tab is hidden.
+- CTA-down full-screen fade with a warning; server-down banner; slow note.
+- "Last updated" in the corner; zoom/pan.
+- Map contract test (every core segment has its SVG lane paths).
