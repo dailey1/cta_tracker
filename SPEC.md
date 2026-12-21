@@ -1,12 +1,196 @@
 # Goal
-Local web page showing a live map .
+A local web page showing a live map of every CTA 'L' train, drawn in a calm,
+mostly colorless style inspired by `./artifacts/cta_map.png`.
+
+The logic is written once in `core` so a future PCB/microcontroller display
+can reuse it. `app` only moves bytes and draws the web page.
+
+# Decisions (from interview with the Manager, 2026-12-21)
+- **Lines:** all 8: Red, Blue, Brown, Green, Orange, Purple (incl. Purple
+  Express when running), Pink, Yellow. Future stations (Red Line Extension)
+  are not drawn.
+- **Purpose:** the page is decorative. Looking calm and beautiful matters
+  more than being highly informative.
+- **Base map:** our own SVG, drawn as a typical transit diagram: simple,
+  straight runs at 0/45/90°, evenly spaced stations, **not to scale**.
+  It's laid out after the reference PNG. The Manager reviews the SVG
+  whenever they're available. Work does **not** wait for that review. The
+  fallback is dots over the PNG, at the Manager's choice. SVG is preferred.
+- **Data:** CTA Train Tracker Positions API (all lines, one call), Arrivals
+  API (per station, on demand), Customer Alerts API (service notices).
+- **Polling is browser-driven:** the server calls the CTA only when an open,
+  visible tab asks, and caches each answer.
+- **Times** are always shown in Central time (America/Chicago), whatever
+  timezone the viewer's computer is in.
+- **No arrival history** is recorded or shown.
+
+# Architecture split
+- **core (no_std + alloc).** Everything reusable by future firmware:
+  - static station/line/segment model (stable CTA `mapid`/`stpid` ids, ordered
+    stations per line and direction, lat/lon, SVG map coordinates)
+  - building API query parameters (path + params, **without** the key)
+  - parsing Positions, Arrivals and Alerts responses into typed structs
+  - placing trains (at station vs in transit, segment, fraction, lane)
+  - flash-rate and dot-style values
+  - mapping alerts to station / segment / line status
+  - staleness and error classification (current time is passed in as an
+    argument; core never reads a clock)
+- **app (std).** Transport and presentation only:
+  - reading `api.key` at runtime and attaching it to outgoing requests
+  - HTTP client with timeouts, caching, `/health`, logging
+  - serving the page (SVG + JS/CSS) and JSON endpoints built from core types
+  - Central-time formatting for display
+  - **no** response parsing or placement logic
+
 # Acceptance criteria
-- Overlay a live map onto the existing CTA map, with a flashing dot at each train station if the train is there, each flashing dot should correspond to that lines color - inspiration for the map should be found in ./artifacts/cta_map.png
-- if there is a stoppage, or a train blocked, it should show it on the map, and make it known if it is a complete blockage, or just that station, come up with an idea and discuss with the manager.
-- Refreshes every 30 seconds and shows when data was last updated, in a small, translucent font in the lower right corner
-- Clear message if CTA is down, slow, or returns an error
-- Server logs errors (without the key) and has a /health endpoint
-- Tests cover parsing and error cases; README explains setup
-- core builds for thumbv7em-none-eabihf; app holds no parsing logic
+
+## Map look
+- [ ] The map is an SVG drawn by us (no CTA artwork/logo embedded), in
+      schematic transit-diagram style (0/45/90° runs, not to scale). The
+      Manager reviews it when available, and other work goes ahead in the
+      meantime.
+- [ ] Land is a subtle off-white (not pure `#FFFFFF`). Water (Lake Michigan,
+      river) is a light gray. No other fills use color.
+- [ ] Each line is drawn in its official color at reduced opacity (faded).
+      Train dots use the same hue at full opacity and are the most prominent
+      color on screen.
+- [ ] Each line is drawn as two parallel lanes, one per direction. A train
+      travels on the lane to the **right** of its direction of travel.
+- [ ] Station names are shown in small gray text. Line names appear at line
+      ends.
+- [ ] The map fits the browser window from 1280×800 to 3840×2160 and supports
+      zoom and pan.
+
+## Train dots
+- [ ] **At station:** a train whose position is within 150 m of a station on
+      its route is drawn as a solid, full-size, non-flashing dot at that
+      station, in its direction's lane.
+- [ ] **In transit:** any other train is drawn as a smaller (≈70% radius),
+      dimmer (≈70% opacity) dot on the segment between its previous and next
+      station, at `fraction` along it. `fraction` is computed in core,
+      clamped to [0, 1], and does not decrease as the train gets closer to its
+      next station.
+- [ ] An in-transit dot flashes. Its period, computed in core, shrinks
+      steadily from 2000 ms at fraction 0 to 500 ms at fraction 1.
+- [ ] Direction/lane is derived from the API's `trDr` field, and covered by
+      tests for each line, including the Loop.
+- [ ] A train with `isDly=1` has a ring around its dot.
+- [ ] A line with no trains (e.g. overnight) just shows no dots. That is not
+      an error, and no banner appears.
+
+## Popups
+- [ ] Hovering a train dot shows: line, run number, destination, next
+      station, and a delayed flag if `isDly=1`.
+- [ ] Hovering a station shows: its name, the next 3 predicted arrivals (line,
+      destination, time), and any active alert for that station. With no
+      predictions it shows "No upcoming trains".
+- [ ] Clicking a dot or station pins its popup. It stays until the user
+      clicks outside it (or presses Esc). Hover popups vanish when the pointer
+      leaves.
+- [ ] Every popup with times shows them in Central time with a small note,
+      "All times CST" or "All times CDT", matching the date shown.
+- [ ] Opening a station popup triggers at most one Arrivals call per station
+      per 30 s (server cache).
+
+## Stoppages / blockages
+- [ ] A station named as closed/affected by an alert is drawn as a hollow
+      ring with a small ✕. Its popup says why.
+- [ ] A stretch with partial blockage / major delays (alert covering a range
+      of stations) is drawn **dashed**.
+- [ ] A stretch with no service / complete blockage is drawn **hatched and
+      greyed out**, and a short banner names it, e.g. "Red Line: no service
+      Howard ↔ Belmont".
+- [ ] An alert that can't be tied to specific stations is shown as a
+      line-level note in the banner, not guessed onto the map.
+- [ ] Core tests cover the mapping from alert to station, segment and line
+      for each of the cases above.
+
+## Refresh
+- [ ] While the tab is visible, the page asks the server for positions every
+      30 s.
+- [ ] When the tab is hidden (`visibilitychange`), polling stops. When it is
+      shown again, the page refreshes right away and resumes the 30 s cycle.
+- [ ] Server caches: positions 30 s, arrivals per station 30 s, alerts 5 min.
+      The server makes no CTA calls when no page is asking.
+- [ ] "Last updated HH:MM:SS CST/CDT" appears in small, translucent text in
+      the lower-right corner, and updates only on successful data.
+
+## Failure behavior
+- [ ] **CTA down or error:** a CTA timeout (10 s), HTTP error, non-zero
+      `errCd`, or unparseable body makes the whole map fade to very faint.
+      A full-screen overlay says "Connection to CTA is down. Please try again
+      later." Polling continues, and the overlay clears on the next success.
+- [ ] **CTA slow:** a successful response that took longer than 5 s shows a
+      small, unobtrusive "CTA responding slowly" note until a fast response
+      arrives.
+- [ ] **Local server unreachable:** a banner says "Can't reach local server
+      — showing data from HH:MM CST". The last dots stay, dimmed and frozen,
+      and the page retries every 30 s.
+- [ ] Each failure type has a distinct message. Tests prove core classifies
+      timeout, HTTP error, CTA `errCd`, and malformed body correctly.
+
+## Server
+- [ ] Binds to `127.0.0.1:8080` by default. The bind address and port can
+      be set at startup (needed later for the Raspberry Pi on the home LAN).
+- [ ] `GET /health` returns 200 with JSON: server up, time of last
+      successful CTA call, and last error class. It never includes the key
+      or request URLs.
+- [ ] Errors are logged with their class and the endpoint name only. Logs
+      never contain the key or a full request URL (test: capture logs during
+      a failing fake request and assert the fake key string is absent).
+- [ ] The key is read from `api.key` at runtime. If the file is missing or
+      empty, the server exits with a clear message that doesn't echo any
+      contents.
+- [ ] The browser never receives the key. The page only talks to our server
+      (test: no endpoint response contains the fake key).
+
+## Quality
+- [ ] Tests use fake CTA responses only (fixtures). They cover parsing,
+      placement, lanes, flash rate, alerts mapping, and error cases.
+- [ ] `cargo test`, `cargo clippy --all-targets -- -D warnings`, and
+      `cargo build -p cta-core --target thumbv7em-none-eabihf` all pass.
+- [ ] `app` contains no parsing or placement logic.
+- [ ] README explains setup: getting a key, creating `api.key`, running,
+      changing the bind address.
+
+# Milestones
+1. Station/line model + first-pass schematic SVG (Manager reviews it
+   whenever available, without blocking later milestones).
+2. Parsing + placement + flash/lane logic in core, with fixture tests.
+3. App: key loading, HTTP, caching, `/health`, logging.
+4. Page: live dots, popups, refresh/pause, failure overlays.
+5. Alerts → blockage rendering.
+6. README, final checks.
+
 # Out of scope
-Accounts, deployment, buses
+Accounts, deployment tooling, buses, arrival history, persisting data to disk,
+PCB/firmware work (core only has to stay reusable for it), Red Line Extension
+stations.
+
+# Open questions
+See also `questions.md`, the running log of questions and decisions.
+
+1. **Shared track and the Loop.** Brown, Orange, Pink, Purple and Green share
+   the Loop, and Red/Purple share track up north. Should shared stretches be
+   drawn as parallel bands (like the CTA map, each with 2 lanes)? Lane
+   direction on the Loop is tricky because trains go around it one way.
+   *Default: parallel bands, lanes by each train's `trDr`.*
+2. **Alert structure.** The Alerts API lists affected routes/stations, but
+   whether it can reliably tell "single station" from "stretch" from "no
+   service" needs checking against real alerts.
+   *Default: use the structured fields only, and fall back to a line-level
+   banner.*
+3. **Thresholds to tune:** 150 m "at station" radius, 5 s "slow", 10 s
+   timeout, 2000→500 ms flash range. These may need adjusting after seeing
+   live data.
+4. **Raspberry Pi on the LAN.** Once it's reachable by other devices, is
+   that OK with no login, or should it be restricted (e.g. allowed-IP list)?
+5. **API daily limit.** Confirm the limit on your key. The plan uses about
+   2,900 positions calls/day at most if a tab is visible 24/7, plus arrivals
+   on demand.
+6. **State/Lake** (closed until 2029). Should it be drawn as closed from
+   the static model, or only when an alert says so?
+   *Default: from alerts, falling back to a static "closed" flag.*
+7. **Future PCB.** What will it need from core (e.g. one LED per station
+   per line, or per segment)? Station/segment ids are kept stable so this can
+   be added later.
