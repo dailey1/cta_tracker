@@ -63,3 +63,45 @@ tagged `cp-N`. To roll back to one: `git switch -c recover cp-N`.
 `crates/core/src/network_gen.rs`. Core gets `ids`, `network`, `geo` and
 `time` (CtaTime, CST/CDT), with tests for counts, lookups and DST
 boundaries.
+
+---
+
+## Checkpoint 2 (tag `cp-2`): core network model
+(Checkpoint 1 is commit `33c8392`.)
+
+**Added**
+- `tools/rustgen.py`: the map generator now also writes
+  `crates/core/src/network_gen.rs`. That's 8 lines, 144 stations
+  (coordinates as exact integer microdegrees) and 191 segments, all from the
+  same layout as the SVG.
+- Core modules:
+  - `ids`: `LineId`, `MapId`, `SegmentId`. Route-code parsing covers the
+    Positions, Arrivals and Alerts spellings, including `Pexp`.
+  - `network`: lookups for stations, lines, segments at a station, and
+    whether a line serves a station.
+  - `geo`: local-metre projection, distances, point-to-segment, bearings.
+  - `time`: `CtaTime` parses both CTA formats. CST/CDT comes from the US
+    DST rule, with no tz database and no clock.
+  - `config`: all thresholds in one place.
+- Core dependencies: `serde` (no_std, alloc) and `libm`.
+
+**Tests added**
+- `network.rs`, 8 tests: 144 stations sorted with plausible coordinates;
+  segment counts per line; canonical segments; lookups; junction degrees
+  (Green at Garfield, Pink at Clark/Lake, termini); route codes;
+  inter-station distances.
+- `time.rs`, 5 tests: both formats; garbage rejected; differences across
+  midnight and year-end; DST boundaries for 2026, 2027 and 2028.
+- Two geography expectations in the new tests were wrong and were corrected
+  before the first commit. Howard–Jarvis is about 470 m, not 700+ m, and its
+  bearing is south-east. The code was right both times.
+
+**Checked**
+- `cargo test` passes (19 tests).
+- clippy with `-D warnings` is clean.
+- The thumbv7em build passes.
+
+**Next (Checkpoint 3)**: core parsing and error classes. That means
+`request` (specs without the key), quirk-tolerant `parse` for positions,
+arrivals and alerts, and `error` classification (timeout, network, HTTP,
+CTA errCd, malformed, slow), with fixture tests for each quirk.

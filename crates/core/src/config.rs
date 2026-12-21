@@ -1,0 +1,22 @@
+//! Tunable thresholds (SPEC.md; see questions.md Q3).
+
+/// A train within this distance of a station is drawn *at* the station.
+pub const AT_STATION_M: f32 = 150.0;
+/// A successful CTA response slower than this shows "CTA responding slowly".
+pub const SLOW_MS: u32 = 5_000;
+/// Total CTA request timeout (enforced by the transport).
+pub const TIMEOUT_MS: u32 = 10_000;
+/// Flash period of an in-transit dot just after leaving a station.
+pub const FLASH_SLOW_MS: u16 = 2_000;
+/// Flash period of an in-transit dot about to arrive.
+pub const FLASH_FAST_MS: u16 = 500;
+/// Trains whose prediction is older than this are hidden (ghost trains).
+pub const STALE_TRAIN_S: i64 = 300;
+/// Server cache lifetimes.
+pub const POSITIONS_TTL_S: u32 = 30;
+pub const ARRIVALS_TTL_S: u32 = 30;
+pub const ALERTS_TTL_S: u32 = 300;
+/// Browser poll interval while visible.
+pub const POLL_S: u32 = 30;
+/// Arrivals shown in a station popup.
+pub const ARRIVALS_SHOWN: usize = 3;
