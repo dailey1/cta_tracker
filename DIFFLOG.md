@@ -519,3 +519,44 @@ that a failure is shared for 10 s and retried after.
 
 Later candidates: the core occupancy API for the PCB (Q25/Q26), the Pi setup
 (systemd unit with `--key-file`), and map v2 if wanted.
+
+---
+
+## Train dots rev 2 (merge `da2770f`; agent commit `e84205c`)
+(Previous: cp-8 `8b55264`, then questions.md/CLAUDE.md housekeeping commits.)
+Built by a parallel agent in its own worktree while map v2 is designed
+separately. It works with any map that keeps the SVG id contract.
+
+**Added (Manager's v1 review, items 4 and 5)**
+- **Two fixed pulse rates:** 3 s at a station (~0.33 Hz) and 1 s while moving
+  (1 Hz). The constants are `FLASH_AT_STATION_MS` and `FLASH_MOVING_MS` in
+  core config. It's a soft fade rather than a hard blink. Each train's start
+  point in the cycle comes from its run number, so 100+ dots don't strobe in
+  sync. The pulse is off with reduced motion, and paused while the server is
+  down.
+- **Moving trains are drawn at the midpoint** of their segment
+  (`IN_TRANSIT_DRAW_T = 0.5`). Core still computes and serves `fraction`.
+- **Comet tail:** a tapered streak in the line colour along the dot's own lane
+  path, about 4 dot radii long. It curves with the track and points back the
+  way the train came. It fades out while the dot glides, then redraws at the
+  new position.
+- **Nose:** stopped trains get a small triangle pointing their direction of
+  travel.
+
+**Tests:** 97 pass.
+- Changed because the requirement changed: the flash period tests now check
+  the two fixed rates instead of a rate that sped up near the station.
+- The fraction test still checks that `fraction` grows, and now also checks
+  that the drawn position is 0.5.
+- New: in the snapshot, moving trains get t = 0.5 and a stopped train keeps
+  t = 1.0.
+
+**Checked**
+- clippy clean; thumbv7em build OK; `node --check` OK.
+- The agent's live headless-Chrome run: 57–58 trains, every moving train had
+  a 1 s pulse and a tail, every stopped train had a 3 s pulse and a nose.
+  Tails stayed attached after a poll 36 s later, and there were no JS errors.
+- I reviewed the screenshots after the merge.
+
+**Next:** merge map v2 (agent still working), then a full visual check of
+both together.
