@@ -879,3 +879,28 @@ unchanged, gate not drawn yet); clippy; tests (pre-commit).
 
 **Checked:** `neighborhoods_v5.py --check` 29 names / 0 problems; strict v5
 build; tests, clippy, both embedded builds.
+
+## Map revision: Navy Pier at the owner's size; Museum Campus and Burnham Harbor
+
+Owner sketch for size, real geography for shape (pier agent + main agent).
+
+- Navy Pier complex on the river's north bank: land-colour pier (30 thick,
+  to x 425) with a wider round head; Polk Bros Park (green) at the land end;
+  Milton Lee Olive Park (green) to the north across a water inlet, out to
+  ~40% of the pier, with Ohio Street Beach (sand) at its south-west corner.
+  Ferris wheel 26, a third of the way out; "Navy Pier" label on the pier.
+- Museum Campus (reverses v5's "natural shoreline" for this area, owner
+  request): Solidarity Dr causeway to the Adler round point, Northerly Island
+  (green, sand beach, lagoon), Burnham Harbor labelled on the water
+  (quiet two-row water label).
+- Adler Planetarium back on the map at the round point (label right,
+  `label_gap` per landmark, new optional key in mapdeco_v5).
+- New colours, lakefront only: park green #DCE4CF, sand #EDE1BF.
+- `check_lakefront` replaces the pier check (land end on land, reaches the
+  lake, clear of labels/lanes/titles/compass/river/frame; harbor label on
+  open water); lakefront land counts as land; neighbourhood names keep off it.
+
+**Tests:** map contract +2 (`navy_pier_is_a_long_pier_with_its_parks`,
+`museum_campus_has_northerly_island_and_burnham_harbor`); none removed.
+**Checked:** 132 tests, clippy, both embedded builds, strict v5 build,
+neighbourhood and landmark checks.

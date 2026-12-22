@@ -66,9 +66,11 @@ HOOD_CHECK_LANDMARKS = False
 # Placement fixes on top of tools/landmarks_v5.py (slug -> changed keys),
 # and the ones left out where the map is crowded (priority 2/3 first).
 LM_SIZE_SCALE = 1.0
-LM_DROP = {"adler-planetarium", "north-park-univ",
+LM_DROP = {"north-park-univ",
            "chinatown"}   # no room by Cermak-Chinatown between the Orange and Red Lines and their labels
 LM_ADJUST = {
+    "adler-planetarium": dict(dx=240, dy=11, within=250, label_side="right", label_gap=8,
+                              label="Adler\nPlanetarium"),  # on the causeway's round point (Northerly Island)
     "willis-tower": dict(dx=-44),                       # west of the river: no room between it and the Loop
     "hancock": dict(dx=92, dy=-8, label_side="below"),  # clear of the Clark/Division label
     "soldier-field": dict(dx=127, dy=36, within=150, label_side="right"),  # mainland, south of Shedd
@@ -80,13 +82,48 @@ LM_ADJUST = {
     "united-center": dict(dx=5),                        # clear of the Pink Line
 }
 
-# ---- Navy Pier (at Grand / Illinois) -------------------------------------------
-NAVY_PIER_Y = -128
-PIER_LEN = 124
-PIER_W = 8
-PIER_HEAD = (20, 14)         # wider east end (the Festival Hall / head): length, width
-PIER_X0 = round(_x_at(SHORE, NAVY_PIER_Y) - 8, 2)   # land end, just inside the shore
-FERRIS = dict(dx=30, size=24)  # wheel centre this far out along the pier; diameter
+# ---- Lakefront land: Navy Pier and the Museum Campus -----------------------------
+# Owner (2026-12-22): Navy Pier at the size of the owner's sketch (thick, from
+# the shore east of Hancock far out into the lake, along the river's north
+# bank), shaped like the real thing; and Burnham Harbor / Northerly Island by
+# Soldier Field the same way. Drawn by mapdeco_v5 over the water, in the land
+# colour (parks green, beaches sand), clipped to the lake so each shape grows
+# out of the shore; every shape's land end starts LAKEFRONT_LAND inside it.
+PARK_GREEN = "#DCE4CF"       # soft park green (only here)
+SAND = "#EDE1BF"             # beach sand (only here)
+LAKEFRONT_EDGE = 0.8         # faint outline on the water side (LM_INK, 0.5 opacity)
+LAKEFRONT_LAND = 4
+
+# Navy Pier (Grand / Illinois): a long straight pier with a wider, rounded
+# head; Polk Bros Park at its land end (south side); Milton Lee Olive Park to
+# the north across a water inlet, Ohio Street Beach at its south-west corner.
+NAVY_PIER_Y = -135           # pier centre line; body y -150..-120 (river's north bank -117.5)
+PIER_W = 30
+PIER_X1 = 425                # east tip
+PIER_HEAD = (26, 38)         # wider east end: length, width
+PIER_R = 3                   # corner rounding (the head's east end is round)
+POLK_BROS = (250, 13)        # park at the land end, south side: east edge x, height
+OLIVE_PARK = (292, -190, -162)   # east edge x, north and south edges y (inlet: -162..-150)
+OHIO_BEACH = (26, 8)         # sand on Olive Park's south-west corner: length east of the shore, depth
+FERRIS = dict(x=274, size=26)    # wheel centre x (about a third of the way out); diameter
+PIER_LABEL_X = 352           # "Navy Pier" centred here, on the pier
+
+# Museum Campus: Shedd stays on the mainland; a causeway (Solidarity Dr) runs
+# east to the Adler Planetarium's round point; Northerly Island runs south
+# from it, a beach and a lagoon on its east side; Burnham Harbor is the water
+# between the island and the mainland, open to the lake at its south end.
+CAUSEWAY = (129, 137, 352)   # y north, y south, east x (joins the round point)
+ADLER_POINT = (362, 133, 12) # round point: centre x, y, radius (room for the Adler icon)
+NORTHERLY_ISLAND = [(334, 133), (366, 133), (378, 160), (382, 222), (372, 234),
+                    (356, 232), (346, 206), (331, 162)]
+NORTHERLY_BEACH = [(368.7, 139), (378.4, 167), (373, 169), (364, 141)]   # on the east shore
+NORTHERLY_LAGOON = [(366, 188), (374, 186), (375, 212), (368, 215), (363, 200)]
+ISLAND_R = 8
+# Landmarks whose icon may sit on the lakefront land (the rest must keep off
+# it). Adler goes on the round point: near="Roosevelt|G", dx=240, dy=11, within=250.
+LAKEFRONT_LANDMARKS = {"adler-planetarium"}
+BURNHAM_HARBOR = dict(text=["BURNHAM", "HARBOR"], x=303, y=186, fs=7.5, spacing=1.6,
+                      fill="#3B6A91", opacity=0.8)   # water-label style, quieter than LAKE MICHIGAN
 
 # ---- Airports: runway diagrams, one scale for both (map units per 1000 ft) -----
 RWY_SCALE = 5.0

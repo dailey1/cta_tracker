@@ -11,7 +11,6 @@ questions.md, and the work itself to a commit (by the main agent only).
 | Agent | Work | Status |
 |---|---|---|
 | Landmarks | Bigger icons/labels, drop minor ones (keep every stadium), airport runways on a light-grey squircle, Chinatown back on the map | running (worktree) |
-| Navy Pier | Owner-sized pier complex in real-geography style (Polk Bros, Olive Park, Ohio St Beach), Ferris wheel + name kept; then Museum Campus / Northerly Island / Burnham Harbor (labelled) in the same style | running (worktree) |
 
 Map v5 is committed on `exp-1` and served by the app on that branch (130
 tests). Main is still at cp-10.

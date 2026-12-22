@@ -109,6 +109,41 @@ def bar_poly(a, b, w):
     return [(a[0] + nx, a[1] + ny), (b[0] + nx, b[1] + ny), (b[0] - nx, b[1] - ny), (a[0] - nx, a[1] - ny)]
 
 
+def rounded_closed(pts, radii, steps=10):
+    """A closed polygon with each corner rounded by its own radius (0: sharp),
+    sampled as points: drawn as is and used by the checks, so what is
+    checked is what is drawn."""
+    n, out = len(pts), []
+    for i in range(n):
+        p, v, q = pts[i - 1], pts[i], pts[(i + 1) % n]
+        d1, d2 = math.dist(p, v), math.dist(v, q)
+        r = min(radii[i], d1 / 2, d2 / 2)
+        if r <= 0 or d1 == 0 or d2 == 0:
+            out.append(v)
+            continue
+        a = (v[0] + (p[0] - v[0]) / d1 * r, v[1] + (p[1] - v[1]) / d1 * r)
+        b = (v[0] + (q[0] - v[0]) / d2 * r, v[1] + (q[1] - v[1]) / d2 * r)
+        for k in range(steps + 1):
+            t = k / steps
+            out.append(((1 - t) ** 2 * a[0] + 2 * (1 - t) * t * v[0] + t * t * b[0],
+                        (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * v[1] + t * t * b[1]))
+    return out
+
+
+def disc(cx, cy, r, n=36):
+    return [(cx + r * math.cos(2 * math.pi * i / n), cy + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
+def polyline_dist(a, b):
+    """Distance between two polylines (closed polygons: repeat the first point)."""
+    return min(G.seg_seg(p, q, c, d) for p, q in zip(a, a[1:]) for c, d in zip(b, b[1:]))
+
+
+def path_d(pts):
+    f = BM.f
+    return "M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts) + "Z"
+
+
 def label_rows(text):
     return text.split("\n")
 
@@ -137,6 +172,7 @@ class Deco5:
                    if lm["slug"] not in L.LM_DROP]
         self.landmarks = [self.place_landmark(dict(lm, size=round(lm["size"] * k, 2))) for lm in catalog]
         self.pier = self.place_pier()
+        self.campus = self.place_campus()
         self.airports = [self.place_airport(a) for a in L.AIRPORTS]
         self.hoods = [self.place_hood(h) for h in L.NEIGHBORHOODS]
         self.flips = self.flip_labels()
@@ -154,11 +190,12 @@ class Deco5:
         name = self.used[m]["name"]
         return G.text_poly(x, y, self.short.get(name, name), size or self.L.LABEL_FS, anchor, angle, pad, 0.15)
 
-    def text_rows(self, box, side, rows, fs, spacing):
+    def text_rows(self, box, side, rows, fs, spacing, gap=None):
         """Baseline anchor, anchor kind and row polygons for a label beside box."""
         x0, y0, x1, y1 = box
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        gap, lead = self.L.LM_LABEL_GAP, fs * 1.1
+        gap = self.L.LM_LABEL_GAP if gap is None else gap
+        lead = fs * 1.1
         n = len(rows)
         lx, ly, anchor = {
             "below": (cx, y1 + gap + fs * G.ASCENT, "middle"),
@@ -179,27 +216,85 @@ class Deco5:
         out = dict(lm, x=x, y=y, anchor=anchor, box=box, rows=rows, icon_polys=[G.box_poly(*box)])
         if rows and rows[0]:
             lx, ly, a, lead, polys = self.text_rows(box, lm.get("label_side", "below"), rows,
-                                                    L.LM_LABEL_FS, L.LM_LABEL_SPACING)
+                                                    L.LM_LABEL_FS, L.LM_LABEL_SPACING, lm.get("label_gap"))
             out.update(lx=lx, ly=ly, la=a, lead=lead, label_polys=polys)
         else:
             out.update(label_polys=[])
         return out
 
+    def shore_x(self, y):
+        """x of the drawn shore at height y (the lake's west edge near the city)."""
+        xs = []
+        for (x1, y1), (x2, y2) in zip(self.lake, self.lake[1:]):
+            if (y1 > y) != (y2 > y):
+                xs.append(x1 + (y - y1) * (x2 - x1) / (y2 - y1))
+        return min(x for x in xs if x > -500)
+
+    def land_edge(self, ya, yb, step=2.0):
+        """Points LAKEFRONT_LAND inside the shore, from y=ya to y=yb."""
+        n = max(1, int(abs(yb - ya) / step))
+        return [(self.shore_x(ya + (yb - ya) * i / n) - self.L.LAKEFRONT_LAND, ya + (yb - ya) * i / n)
+                for i in range(n + 1)]
+
     def place_pier(self):
+        """Navy Pier, Polk Bros Park, Olive Park and Ohio Street Beach: shapes
+        (name, fill, points, outlined), the Ferris wheel and the label."""
         L = self.L
-        x0, y, w = L.PIER_X0, L.NAVY_PIER_Y, L.PIER_W
+        y, w, x1 = L.NAVY_PIER_Y, L.PIER_W, L.PIER_X1
         hl, hw = L.PIER_HEAD
-        x1 = x0 + L.PIER_LEN
-        body = G.box_poly(x0, y - w / 2, x1 - hl, y + w / 2)
-        head = G.box_poly(x1 - hl, y - hw / 2, x1, y + hw / 2)
-        fx, fs = x0 + L.FERRIS["dx"], L.FERRIS["size"]
+        top, bot, hx = y - w / 2, y + w / 2, x1 - hl
+        edge = self.land_edge(bot, top)                      # land end, south to north
+        pts = edge + [(hx, top), (hx, y - hw / 2), (x1, y - hw / 2), (x1, y + hw / 2), (hx, y + hw / 2), (hx, bot)]
+        rr = [0] * len(edge) + [L.PIER_R, L.PIER_R, L.PIER_R, hw * 0.4, hw * 0.4, L.PIER_R, L.PIER_R]
+        body = rounded_closed(pts, rr)
+        px, ph = L.POLK_BROS
+        e = self.land_edge(bot, bot - ph)
+        polk = rounded_closed(e + [(px, bot - ph), (px, bot)], [0] * len(e) + [L.PIER_R, 0])
+        ox, oy0, oy1 = L.OLIVE_PARK
+        e = self.land_edge(oy1, oy0)
+        olive = rounded_closed(e + [(ox, oy0), (ox, oy1)], [0] * len(e) + [6, 6])
+        bl, bd = L.OHIO_BEACH
+        e = self.land_edge(oy1, oy1 - bd)
+        sx = self.shore_x(oy1)
+        beach = rounded_closed(e + [(sx + bl, oy1 - bd), (sx + bl, oy1)], [0] * len(e) + [bd / 2, 0])
+        fx, fs = L.FERRIS["x"], L.FERRIS["size"]
         b0 = icon_box(L, "ferris_wheel", fx, 0, fs)
-        fy = y - w / 2 + 1 - b0[3]            # the wheel's legs stand on the pier
+        fy = y - (b0[1] + b0[3]) / 2                         # the wheel's box centred on the pier
         fbox = icon_box(L, "ferris_wheel", fx, fy, fs)
-        lx, ly, a, lead, lpolys = self.text_rows((x0 + 46, y - w / 2, x1, y + w / 2), "above", ["Navy Pier"],
-                                                 L.LM_LABEL_FS, L.LM_LABEL_SPACING)
-        return dict(x0=x0, x1=x1, y=y, body=body, head=head, fx=fx, fy=fy, fs=fs, fbox=fbox,
-                    lx=lx, ly=ly, la=a, label_polys=lpolys)
+        lfs = L.LM_LABEL_FS
+        ly = y + lfs * 0.35
+        lpolys = [G.text_poly(L.PIER_LABEL_X, ly, "Navy Pier", lfs, "middle", spacing=L.LM_LABEL_SPACING)]
+        shapes = [("pier", L.LAND, body, True), ("olive-park", L.PARK_GREEN, olive, True),
+                  ("polk-bros-park", L.PARK_GREEN, polk, False), ("ohio-street-beach", L.SAND, beach, False)]
+        return dict(shapes=shapes, land_end=edge[len(edge) // 2], tip=(x1 - 2, y), fx=fx, fy=fy, fs=fs,
+                    fbox=fbox, lx=L.PIER_LABEL_X, ly=ly, la="middle", label_polys=lpolys)
+
+    def place_campus(self):
+        """Museum Campus: causeway, Adler's round point, Northerly Island
+        (beach, lagoon) and the Burnham Harbor label on the water."""
+        L = self.L
+        cy0, cy1, cx = L.CAUSEWAY
+        e = self.land_edge(cy1, cy0)
+        causeway = e + [(cx, cy0), (cx, cy1)]
+        ax, ay, ar = L.ADLER_POINT
+        adler = disc(ax, ay, ar)
+        isl = L.NORTHERLY_ISLAND
+        island = rounded_closed(isl, [L.ISLAND_R] * len(isl))
+        beach = rounded_closed(L.NORTHERLY_BEACH, [2] * len(L.NORTHERLY_BEACH))
+        lagoon = rounded_closed(L.NORTHERLY_LAGOON, [4] * len(L.NORTHERLY_LAGOON))
+        hb = L.BURNHAM_HARBOR
+        lead = hb["fs"] * 1.25
+        hpolys = [G.text_poly(hb["x"], hb["y"] + i * lead, r, hb["fs"], "middle", spacing=hb["spacing"])
+                  for i, r in enumerate(hb["text"])]
+        # island first, so the causeway and the round point cross its north end
+        shapes = [("northerly-island", L.PARK_GREEN, island, True), ("northerly-beach", L.SAND, beach, False),
+                  ("northerly-lagoon", L.WATER, lagoon, False),
+                  ("causeway", L.LAND, causeway, True), ("adler-point", L.LAND, adler, True)]
+        return dict(shapes=shapes, land_end=e[len(e) // 2], tip=(ax, ay), lead=lead, harbor_polys=hpolys)
+
+    def lakefront_land(self):
+        """Outlines of the lakefront land (pier, parks, island, causeway)."""
+        return [pts for part in (self.pier, self.campus) for name, fill, pts, outer in part["shapes"] if outer]
 
     def place_airport(self, ap):
         L = self.L
@@ -232,12 +327,22 @@ class Deco5:
         out = []
         for lm in self.landmarks:
             out += [(f"landmark {lm['slug']}", p) for p in lm["icon_polys"] + lm["label_polys"]]
-        p = self.pier
-        out += [("navy pier", q) for q in [p["body"], p["head"], G.box_poly(*p["fbox"])] + p["label_polys"]]
+        out += self.lakefront_polys()
         for ap in self.airports:
             out += [(f"airport {ap['slug']}", r[3]) for r in ap["rwys"]]
         if hoods:
             out += [(f"neighbourhood {h['name']}", h["poly"]) for h in self.hoods]
+        return out
+
+    def lakefront_polys(self):
+        """(what, polygon) for the lakefront land and its labels; the land
+        outlines are non-convex, which G.poly_poly handles (edges + containment)."""
+        p, c = self.pier, self.campus
+        out = [("lakefront navy-pier", q) for _, _, q, outer in p["shapes"] if outer]
+        out += [("lakefront navy-pier", G.box_poly(*p["fbox"]))]
+        out += [("lakefront navy-pier", q) for q in p["label_polys"]]
+        out += [("lakefront museum-campus", q) for _, _, q, outer in c["shapes"] if outer]
+        out += [("lakefront burnham-harbor", q) for q in c["harbor_polys"]]
         return out
 
     def fixed_polys(self):
@@ -287,7 +392,8 @@ class Deco5:
     # ---- checks ----------------------------------------------------------
     def on_water(self, poly, gap=0.0):
         L = self.L
-        if any(G.inside(p, self.lake) for p in poly):
+        land = self.lakefront_land() if hasattr(self, "campus") else []
+        if any(G.inside(p, self.lake) and not any(G.inside(p, q) for q in land) for p in poly):
             return True
         if G.poly_polyline(poly, self.lake) < gap:
             return True
@@ -312,11 +418,46 @@ class Deco5:
         m = self.L.FRAME_MARGIN
         return all(minx + m <= x <= minx + w - m and miny + m <= y <= miny + h - m for x, y in poly)
 
+    def check_lakefront(self, deco):
+        """Pier and Museum Campus: grow out of the shore, reach the lake, keep
+        off the river, the frame and everything else; the harbor label sits
+        on open water."""
+        out = []
+        allowed = {"lakefront burnham-harbor"} | {f"landmark {slug}"
+                                                  for slug in getattr(self.L, "LAKEFRONT_LANDMARKS", ())}
+        for key, part in (("navy-pier", self.pier), ("museum-campus", self.campus)):
+            if G.inside(part["land_end"], self.lake):
+                out.append(f"lakefront {key}: land end {part['land_end']} is not on land")
+            if not G.inside(part["tip"], self.lake):
+                out.append(f"lakefront {key}: does not reach the lake")
+            mine = [q for w, q in self.lakefront_polys() if w == f"lakefront {key}"]
+            if key == "museum-campus":
+                mine += self.campus["harbor_polys"]
+            for poly in mine:
+                bad = self.hits(poly, GAP)
+                bad += sorted({w for w, q in deco if w != f"lakefront {key}" and G.poly_poly(poly, q) < GAP
+                               and not (key == "museum-campus" and w in allowed)})
+                if any(polyline_dist(poly + poly[:1], pts) < hw + GAP for pts, hw in self.river):
+                    bad.append("river")
+                if not self.in_frame(poly):
+                    bad.append("frame")
+                if bad:
+                    out.append(f"lakefront {key} overlaps {bad}")
+                    break
+        land = self.lakefront_land()
+        for poly in self.campus["harbor_polys"]:
+            if not all(G.inside(v, self.lake) for v in poly):
+                out.append("burnham harbor label: not on the water")
+            if any(G.poly_poly(poly, q) < GAP for q in land) or G.poly_polyline(poly, self.lake) < GAP:
+                out.append("burnham harbor label: touches land")
+        return out
+
     def check(self):
         L, out = self.L, list(self.problems)
         deco = deco_all = self.deco_polys()
         if not getattr(L, "HOOD_CHECK_LANDMARKS", True):
             deco = [(w, q) for w, q in deco if not w.startswith("neighbourhood ")]
+        on_lf = getattr(L, "LAKEFRONT_LANDMARKS", set())   # icons that may sit on the lakefront land
         for lm in self.landmarks:
             slug = lm["slug"]
             d = math.dist((lm["x"], lm["y"]), lm["anchor"])
@@ -326,7 +467,8 @@ class Deco5:
             mine = lm["icon_polys"] + lm["label_polys"]
             for poly in mine:
                 bad = self.hits(poly, GAP)
-                bad += sorted({w for w, q in deco if w != f"landmark {slug}" and G.poly_poly(poly, q) < GAP})
+                bad += sorted({w for w, q in deco if w != f"landmark {slug}" and G.poly_poly(poly, q) < GAP
+                               and not (slug in on_lf and w == "lakefront museum-campus")})
                 if bad:
                     out.append(f"landmark {slug} overlaps {bad}")
                     break
@@ -335,20 +477,7 @@ class Deco5:
                     out.append(f"landmark {slug}: icon on the water")
             if not all(self.in_frame(p) for p in mine):
                 out.append(f"landmark {slug}: outside the frame")
-        p = self.pier
-        land_end = (p["x0"], p["y"])
-        if not G.inside((p["x0"] + 12, p["y"]), self.lake):
-            out.append("navy pier: does not reach the lake")
-        if G.inside(land_end, self.lake):
-            out.append(f"navy pier: land end {land_end} is not on land")
-        for poly in [p["body"], p["head"], G.box_poly(*p["fbox"])] + p["label_polys"]:
-            bad = self.hits(poly, GAP)
-            bad += sorted({w for w, q in deco if w != "navy pier" and G.poly_poly(poly, q) < GAP})
-            if any(G.poly_polyline(poly, pts) < hw + GAP for pts, hw in self.river):
-                bad.append("river")
-            if bad:
-                out.append(f"navy pier overlaps {bad}")
-                break
+        out += self.check_lakefront(deco)
         for ap in self.airports:
             for name, a, b, poly in ap["rwys"]:
                 bad = self.hits(poly, GAP)
@@ -371,7 +500,7 @@ class Deco5:
                 bad += sorted({w for w, q in deco if not w.startswith("neighbourhood ")
                                and G.poly_poly(h["poly"], q) < HOOD_GAP})
             else:   # icons may sit on the faint wash, never runways or the pier
-                bad += sorted({w for w, q in deco if w.startswith(("airport ", "navy pier"))
+                bad += sorted({w for w, q in deco if w.startswith(("airport ", "lakefront "))
                                and G.poly_poly(h["poly"], q) < HOOD_GAP})
             bad += sorted({f"neighbourhood {o['name']}" for o in self.hoods
                            if o is not h and G.poly_poly(h["poly"], o["poly"]) < HOOD_GAP})
@@ -436,18 +565,7 @@ class Deco5:
             for name, a, b, _ in ap["rwys"]:
                 o.append(f'<path id="lm-{ap["slug"]}-rwy-{name}" d="M{f(a[0])} {f(a[1])}L{f(b[0])} {f(b[1])}"/>')
             o.append("</g>")
-        p = self.pier
-        hl, hw = L.PIER_HEAD
-        y, w = p["y"], L.PIER_W
-        o.append('<g id="lm-navy-pier" data-name="Navy Pier">')
-        # outline open at the land end, so the pier grows out of the shore
-        o.append(f'<path d="M{f(p["x0"])} {f(y - w / 2)}H{f(p["x1"] - hl)}V{f(y - hw / 2)}H{f(p["x1"] - hw / 2)}'
-                 f'A{f(hw / 2)} {f(hw / 2)} 0 0 1 {f(p["x1"] - hw / 2)} {f(y + hw / 2)}H{f(p["x1"] - hl)}'
-                 f'V{f(y + w / 2)}H{f(p["x0"])}" fill="{L.LAND}" stroke="{L.LM_INK}" '
-                 f'stroke-width=".8" stroke-opacity=".6"/>')
-        o.append(f'<g id="lm-navy-pier-ferris-wheel">{icon_svg(L, "ferris_wheel", p["fx"], p["fy"], p["fs"])}</g>')
-        o.append(self._label(p["lx"], p["ly"], p["la"], 0, ["Navy Pier"], L.LM_ON_WATER))
-        o.append("</g>")
+        o.append(self.lakefront_svg())
         for lm in self.landmarks:
             o.append(f'<g id="lm-{lm["slug"]}" data-name="{esc(lm["label"].replace(chr(10), " "))}">')
             o.append(icon_svg(L, lm["kind"], lm["x"], lm["y"], lm["size"]))
@@ -456,6 +574,46 @@ class Deco5:
                 o.append(self._label(lm["lx"], lm["ly"], lm["la"], lm["lead"], lm["rows"],
                                      lm.get("label_color", L.LM_ON_WATER if wet else L.LM_LABEL)))
             o.append("</g>")
+        o.append("</g>")
+        return "\n".join(o)
+
+    def lakefront_svg(self):
+        """Navy Pier and the Museum Campus. Outlines first (twice the edge
+        width, so only the outer half shows), then the fills over them; all
+        clipped to the lake so each shape grows out of the shore."""
+        L, f, esc = self.L, BM.f, BM.esc
+        clip = "lm-lakefront-clip"
+        o = [f'<clipPath id="{clip}"><path d="{BM.rounded(L.LAKE, L.LAKE_R, True)}"/></clipPath>']
+
+        def shapes(key, part):
+            # land-coloured fills are not clipped: their land end lies on the
+            # mainland, so no seam shows at the shore; outlines and the
+            # coloured parks/beaches are.
+            g = [f'<g id="lm-{key}-land">',
+                 f'<g fill="none" stroke="{L.LM_INK}" stroke-opacity=".5" stroke-width="{f(2 * L.LAKEFRONT_EDGE)}" '
+                 f'stroke-linejoin="round" clip-path="url(#{clip})">']
+            g += [f'<path d="{path_d(pts)}"/>' for _, _, pts, outer in part["shapes"] if outer]
+            g.append("</g>")
+            for name, fill, pts, _ in part["shapes"]:
+                c = "" if fill == L.LAND else f' clip-path="url(#{clip})"'
+                g.append(f'<path id="lm-{key}-{name}" d="{path_d(pts)}" fill="{fill}"{c}/>')
+            g.append("</g>")
+            return g
+
+        p = self.pier
+        o.append('<g id="lm-navy-pier" data-name="Navy Pier">')
+        o += shapes("navy-pier", p)
+        o.append(f'<g id="lm-navy-pier-ferris-wheel">{icon_svg(L, "ferris_wheel", p["fx"], p["fy"], p["fs"])}</g>')
+        o.append(self._label(p["lx"], p["ly"], p["la"], 0, ["Navy Pier"], L.LM_LABEL))
+        o.append("</g>")
+        c, hb = self.campus, L.BURNHAM_HARBOR
+        o.append('<g id="lm-museum-campus" data-name="Museum Campus">')
+        o += shapes("museum-campus", c)
+        spans = "".join(f'<tspan x="{f(hb["x"])}" dy="{f(c["lead"])}">{esc(r)}</tspan>' if i else esc(r)
+                        for i, r in enumerate(hb["text"]))
+        o.append(f'<text id="lm-burnham-harbor" data-name="Burnham Harbor" x="{f(hb["x"])}" y="{f(hb["y"])}" '
+                 f'text-anchor="middle" font-size="{f(hb["fs"])}" fill="{hb["fill"]}" '
+                 f'fill-opacity="{hb["opacity"]}" letter-spacing="{f(hb["spacing"])}">{spans}</text>')
         o.append("</g>")
         return "\n".join(o)
 

@@ -237,6 +237,51 @@ fn navy_pier_has_a_ferris_wheel() {
     assert!(group("lm-navy-pier-ferris-wheel").contains("<circle"), "the wheel is drawn");
 }
 
+fn bbox(pts: &[(f32, f32)]) -> (f32, f32, f32, f32) {
+    pts.iter().fold((f32::MAX, f32::MAX, f32::MIN, f32::MIN), |(a, b, c, d), p| {
+        (a.min(p.0), b.min(p.1), c.max(p.0), d.max(p.1))
+    })
+}
+
+/// Owner (2026-12-22): Navy Pier at the size of the owner's sketch, shaped
+/// like the real thing: a long straight pier with a wider head, Polk Bros
+/// Park at its land end, Milton Lee Olive Park north of it across an inlet
+/// (Ohio Street Beach on its corner), and the Ferris wheel on the pier.
+#[test]
+fn navy_pier_is_a_long_pier_with_its_parks() {
+    let g = group("lm-navy-pier");
+    for part in ["pier", "polk-bros-park", "olive-park", "ohio-street-beach"] {
+        assert!(g.contains(&format!("id=\"lm-navy-pier-{part}\"")), "Navy Pier is missing {part}");
+    }
+    let (px0, py0, px1, py1) = bbox(&path_points("lm-navy-pier-pier"));
+    let (w, h) = (px1 - px0, py1 - py0);
+    assert!(w > 200.0, "Navy Pier must reach far into the lake ({w} long)");
+    assert!(h > 25.0 && w > 5.0 * h, "Navy Pier must be a thick but clearly long body ({w} x {h})");
+    let (ox0, _, ox1, oy1) = bbox(&path_points("lm-navy-pier-olive-park"));
+    assert!(oy1 < py0, "Olive Park must lie north of the pier, across an inlet");
+    assert!(ox1 < px0 + 0.6 * w && ox1 > ox0, "Olive Park must stop well short of the pier head");
+    assert!(g.contains(">Navy Pier</text>"), "the pier is labelled");
+}
+
+/// Owner (2026-12-22): the Museum Campus lakefront like the real thing: a
+/// causeway out to the Adler point, Northerly Island south of it, and the
+/// water between the island and the mainland labelled Burnham Harbor.
+#[test]
+fn museum_campus_has_northerly_island_and_burnham_harbor() {
+    let g = group("lm-museum-campus");
+    for part in ["causeway", "adler-point", "northerly-island", "northerly-beach", "northerly-lagoon"] {
+        assert!(g.contains(&format!("id=\"lm-museum-campus-{part}\"")), "Museum Campus is missing {part}");
+    }
+    assert!(g.contains("data-name=\"Burnham Harbor\"") && g.contains("BURNHAM") && g.contains("HARBOR"),
+            "Burnham Harbor is labelled");
+    let (ix0, iy0, _, iy1) = bbox(&path_points("lm-museum-campus-northerly-island"));
+    let soldier = icon_center("soldier-field");
+    assert!(ix0 > soldier.0 + 40.0, "Northerly Island must lie east of Soldier Field, across the harbor");
+    assert!(iy0 < soldier.1 && soldier.1 < iy1, "the island must run past Soldier Field, north to south");
+    let (_, cy0, _, _) = bbox(&path_points("lm-museum-campus-causeway"));
+    assert!(cy0 > icon_center("shedd-aquarium").1, "the causeway runs east south of Shedd");
+}
+
 /// Number after `key="` in `tag` (an SVG element's text).
 fn attr(tag: &str, key: &str) -> f32 {
     let needle = format!(" {key}=\"");
