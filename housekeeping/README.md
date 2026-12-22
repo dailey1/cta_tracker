@@ -45,11 +45,11 @@ cargo build -p cta-core --target thumbv7em-none-eabihf
 
 ## Project documents
 
-- [SPEC.md](SPEC.md): requirements and acceptance criteria
+- [SPEC.md](../SPEC.md): requirements and acceptance criteria
 - [ROADMAP.md](ROADMAP.md): architecture and milestones
 - [DIFFLOG.md](DIFFLOG.md): what each commit added and tested, and what comes next
-- [TESTING.md](TESTING.md): acceptance criteria mapped to tests
-- [questions.md](questions.md): open questions, defaults in use, and decisions
+- [TESTING.md](../TESTING.md): acceptance criteria mapped to tests
+- [questions.md](../questions.md): open questions, defaults in use, and decisions
 - [howto.md](howto.md): running and using the page
 
 Station data: City of Chicago Data Portal. Train data: CTA Train Tracker and

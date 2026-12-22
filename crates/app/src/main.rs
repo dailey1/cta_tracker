@@ -20,7 +20,7 @@ async fn main() {
         Ok(k) => k,
         Err(e) => {
             // Names the file and the problem; never its contents.
-            error!("{e}: {} (see howto.md)", opts.key_file.display());
+            error!("{e}: {} (see housekeeping/howto.md)", opts.key_file.display());
             std::process::exit(1);
         }
     };

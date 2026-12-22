@@ -609,3 +609,24 @@ denied deleting the link. The link is still in that worktree, which I've
 left in place for the owner to decide (see chat).
 
 **Next:** the owner reviews v2 live; then answers to the open questions.
+
+## Housekeeping: docs folder, hardware roadmap, Q35/Q36/Q38 closed
+
+**Added / changed**
+- New `housekeeping/` folder: `ROADMAP.md`, `DIFFLOG.md`, `howto.md` and
+  `README.md` moved in (git renames, history kept). Links and references
+  updated in README, TESTING.md, the agent definitions and the missing-key
+  log hint in `crates/app/src/main.rs`.
+- `housekeeping/active-work.md`: running and planned agents with status.
+- ROADMAP §6 "TRANSFERRING TO HARDWARE": ESP32-C5, RGB LEDs and driver,
+  occupancy API, LED map, firmware crate, risks.
+- questions.md: Q35 (30+ days = long term), Q36 (faint amber ring), Q38
+  (RGB, on roadmap) closed; Q37 updated.
+
+**Checked**
+- `cta-core` builds for `riscv32imac-unknown-none-elf` with no changes
+  (target installed locally; not yet a required check).
+- `cargo test`, clippy, thumbv7em build (below).
+
+**Next:** the owner settles Q3, Q5/Q23, Q32–Q34, Q37; then the next wave
+(map v3, page, alerts) starts.

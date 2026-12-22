@@ -3,7 +3,7 @@
 Maps each SPEC.md acceptance criterion to its test. Planned by the code-reviewer
 agent and kept up to date by the main agent.
 Status: **in place** = runs in `cargo test` today · **planned** = scheduled
-for the milestone shown (see ROADMAP.md) · **manual** = visual/browser check.
+for the milestone shown (see housekeeping/ROADMAP.md) · **manual** = visual/browser check.
 
 All tests use fake responses from `crates/core/tests/fixtures/`. No test
 needs the network or reads `api.key`. Any key-like value in a test is

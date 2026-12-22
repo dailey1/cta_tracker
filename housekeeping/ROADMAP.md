@@ -145,3 +145,31 @@ the id contract, not an approved one.
   unknown becomes a line note.
 - **Microcontroller heap** (positions JSON is ~60 KB) is acceptable for now.
   Streaming parse is a later option.
+
+## 6. TRANSFERRING TO HARDWARE
+
+Planned, not started. Decisions so far come from questions.md (Q7, Q25, Q26,
+Q37, Q38).
+
+- **Board:** ESP32-C5 (probably), RISC-V `riscv32imac-unknown-none-elf`.
+  `cta-core` already builds for it unchanged (checked 2026-12-21). Firmware
+  needs nothing from `artifacts/` or `crates/app`.
+- **LEDs:** RGB. Two per station and two per segment, one per direction.
+  Transfer-station layout (one pair per station or per line) to settle when
+  the board is drawn.
+- **Steps, in order:**
+  1. Add the RISC-V target to the required checks (Q37, needs Manager OK).
+  2. Core occupancy API: for each station and segment, per direction, which
+     line's train (if any) is there. Pure function of a placed snapshot, so
+     the web page and the board show the same thing. Tested on the host.
+  3. LED map: a generated table from station/segment + direction to LED
+     index, made by `tools/build_map.py` (same single source as the SVG).
+  4. RGB LED driver (e.g. WS2812-style chain over the RMT/SPI peripheral, or
+     an I²C/SPI LED driver chip; chosen with the PCB). Line colours from the
+     same palette as the map.
+  5. Firmware crate (`crates/firmware`, `no_std`, esp-hal): Wi-Fi, HTTPS to
+     the CTA, key in flash storage (never in source), poll, parse with core,
+     drive LEDs.
+- **Risks:** RAM for the ~60 KB positions JSON plus TLS buffers (a streaming
+  parse may be needed); HTTPS certificate handling on the device; keeping the
+  key off the source tree on the board too.

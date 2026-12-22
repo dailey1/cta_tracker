@@ -21,10 +21,7 @@ The default is what's built until you answer. To answer: tell me in chat
 | Q32 | Map v2 lines are at .62 opacity (v1 was .42). Too strong next to the train dots? (map agent) | Keep .62; drop to .55 if dots don't pop. |
 | Q33 | "Merchandise Mart" is shortened to "Merch. Mart" on v2 to fit. OK? (map agent) | Yes. |
 | Q34 | The lake area on the right of v2 is empty. Put a small legend there later (stopped / moving / delayed / closed)? (map agent) | Leave empty for now. |
-| Q35 | (from Q6) What counts as a "long-term" closure, drawn faded rather than ✕? | An alert with no end date or lasting ≥ 30 days, plus State/Lake (known closed to 2029). Shorter closures keep the ✕. |
-| Q36 | (from Q2) How should a station with an unclear service alert look (CTA says something's wrong there, but not what)? | A small amber ring around the station marker; the alert text in its popup. |
-| Q37 | (from Q25) The ESP32-C5 is RISC-V, but the required embedded build check (CLAUDE.md) targets ARM Cortex-M (thumbv7em). Switch the check to riscv32imac-unknown-none-elf (or check both)? This edits CLAUDE.md, so I need your OK. | Check both until the board is chosen for sure. |
-| Q38 | (from Q7/Q26) PCB LEDs: two per station and two per segment, one per direction. At transfer stations (e.g. Clark/Lake, 6 lines) is it one LED pair for the whole station or a pair per line? And single-colour or RGB (line colour)? | One RGB pair per station (shows the colour of the train there); one pair per segment per line. |
+| Q37 | (from Q25) The ESP32-C5 is RISC-V, but the required embedded build check (CLAUDE.md) targets ARM Cortex-M (thumbv7em). **You: explain what compiling to RISC-V needs.** Tried it 2026-12-21: core builds for riscv32imac-unknown-none-elf with no code changes (explained in chat). Add it to the checks (edits CLAUDE.md and rust-toolchain.toml)? | Check both until the board is chosen for sure. |
 
 ## CLOSED QUESTIONS
 
@@ -60,6 +57,9 @@ Questions are never deleted: once answered they move here with the answer.
 | Q29 | With moving trains drawn at the midpoint, two trains going opposite ways on the same stretch now sit side by side (one per lane). OK? | yea for now okay, might change in the future. | 2026-12-21 |
 | Q30 | A train stopped at a terminus shows its nose pointing the way it arrived, though it will reverse. Worth special-casing? | leave as is for now | 2026-12-21 |
 | Q31 | Comet-tail length: about 4 dot radii (grows with zoom). Longer or shorter once you've seen it live? | leave for now | 2026-12-21 |
+| Q35 | (from Q6) What counts as a "long-term" closure, drawn faded rather than ✕? | yes, 30+ days should be long term → To do: alerts with no end date or lasting 30+ days (plus State/Lake) draw the station faded. | 2026-12-21 |
+| Q36 | (from Q2) How should a station with an unclear service alert look (CTA says something's wrong there, but not what)? | yes, a small faint amber ring, so that the user isnt distracted by it as it is an uclear error, text in popup. → To do: faint amber ring + alert text in popup. | 2026-12-21 |
+| Q38 | (from Q7/Q26) PCB LEDs: two per station and two per segment, one per direction. At transfer stations (e.g. Clark/Lake, 6 lines) is it one LED pair for the whole station or a pair per line? And single-colour or RGB (line colour)? | for now i will plan for RGB, and will need a driver for that as well, but lets put that on the roadmap file, in a section that is titled - 'TRANSFERING TO HARDWARE' → Done: section added to housekeeping/ROADMAP.md. | 2026-12-21 |
 
 ## Decisions made (and why)
 
