@@ -10,11 +10,10 @@ questions.md, and the work itself to a commit (by the main agent only).
 
 | Agent | Work | Status |
 |---|---|---|
-| Architect | Reviews map v4 (EXP-1): single source, crossroads, maintainability. Report only. | Running |
-| Code reviewer | Reviews map v4: v1–v3 unchanged, id contract, page code can't hit new elements. Report only. | Running |
+| Map (pass 2) | Streets/landmarks follow stations automatically; build fails on overlaps; street code in its own file; Wrigley by Addison, Cicero via Midway, Michigan to Oak St, United Center east of Damen; calmer Circle Interchange. | Running |
 
-Map v4 (streets, landmarks, darker water) is built and merged into the
-`exp-1` working tree; all checks pass (123 tests). Not yet committed.
+Map v4 and review fixes pass 1 are committed on `exp-1` (`fa846e1`,
+`45da54b`; 124 tests).
 
 ## Next
 
@@ -23,4 +22,4 @@ Architect + code-reviewer check → main agent fixes and commits on `exp-1`
 
 ## Waiting on the Manager
 
-Q55–Q60 (EXP-1 judgment calls) in questions.md; defaults in use.
+Q55–Q65 (EXP-1 judgment calls) in questions.md; defaults in use.
