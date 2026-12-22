@@ -15,9 +15,7 @@ The default is what's built until you answer. To answer: tell me in chat
 
 | # | Question | Default in use |
 |---|----------|----------------|
-| Q39 | (from Q10) When is the Purple Express "active"? CTA reports express runs as ordinary Purple trains. | Band shows when any Purple train is placed south of Howard (on the Red/Purple trunk or the Loop); fades 10 min after the last one leaves. |
-| Q40 | (from Q34) What goes in the basic legend? | Five rows: moving train, stopped train, closed station, unclear alert (amber ring), no service (hatched). Small, grey text, lower right in the lake. |
-| Q41 | Before I commit the wave as checkpoint cp-10: run the architect and code-reviewer agents over it (they report only, never commit)? | Yes, then you check it live before the tag. |
+| — | None open. | — |
 
 ## CLOSED QUESTIONS
 
@@ -63,6 +61,9 @@ Questions are never deleted: once answered they move here with the answer.
 | Q33 | "Merchandise Mart" is shortened to "Merch. Mart" on v2 to fit. OK? (map agent) | i like it | 2026-12-21 |
 | Q34 | The lake area on the right of v2 is empty. Put a small legend there later (stopped / moving / delayed / closed)? (map agent) | lets incorporate it very basically for now → To do: small, basic legend in the lake area (stopped / moving / closed / alert). | 2026-12-21 |
 | Q37 | (from Q25) The ESP32-C5 is RISC-V, but the required embedded build check (CLAUDE.md) targets ARM Cortex-M (thumbv7em). **You: explain what compiling to RISC-V needs.** Tried it 2026-12-21: core builds for riscv32imac-unknown-none-elf with no code changes (explained in chat). Add it to the checks (edits CLAUDE.md and rust-toolchain.toml)? | yes → Done: riscv32imac-unknown-none-elf added to CLAUDE.md checks, rust-toolchain.toml, pre-commit hook, TESTING.md, README, howto, reviewer agent. | 2026-12-21 |
+| Q39 | (from Q10) When is the Purple Express "active"? CTA reports express runs as ordinary Purple trains. | your suggestions are fine → default adopted: Band shows when any Purple train is placed south of Howard (on the Red/Purple trunk or the Loop); fades 10 min after the last one leaves. | 2026-12-21 |
+| Q40 | (from Q34) What goes in the basic legend? | your suggestions are fine → default adopted: Five rows: moving train, stopped train, closed station, unclear alert (amber ring), no service (hatched). Small, grey text, lower right in the lake. | 2026-12-21 |
+| Q41 | Before I commit the wave as checkpoint cp-10: run the architect and code-reviewer agents over it (they report only, never commit)? | your suggestions are fine → default adopted: Yes, then you check it live before the tag. | 2026-12-21 |
 
 ## Decisions made (and why)
 
