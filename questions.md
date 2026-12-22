@@ -41,6 +41,9 @@ The default is what's built until you answer. To answer: tell me in chat
 | Q26 | For the PCB: LEDs per station, per segment-lane, or both? This decides the occupancy API core should grow. (architect) | Both. |
 | Q27 | Flash rates: you asked for a slower flash at stations and a quicker one while moving (0.1 Hz was too slow). Exact rates? | 3 s cycle (~0.33 Hz) at a station, 1 s (1 Hz) moving; soft pulse, not hard blink. One-line change. |
 | Q28 | "Darker for each of the dots in the station": I read this as the station markers (white circles) getting a darker outline. Did you mean train dots stopped at a station instead? | Darker station-marker outline. |
+| Q29 | With moving trains drawn at the midpoint, two trains going opposite ways on the same stretch now sit side by side (one per lane). OK? | Keep: they're in separate lanes, so both stay visible. |
+| Q30 | A train stopped at a terminus shows its nose pointing the way it arrived, though it will reverse. Worth special-casing? | Leave as is. |
+| Q31 | Comet-tail length: about 4 dot radii (grows with zoom). Longer or shorter once you've seen it live? | ~4 dot radii. One-line change. |
 
 ## CLOSED QUESTIONS
 
