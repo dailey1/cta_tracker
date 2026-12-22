@@ -10,7 +10,10 @@ questions.md, and the work itself to a commit (by the main agent only).
 
 | Agent | Work | Status |
 |---|---|---|
-| — | No agents running. | — |
+| Neighbourhoods | Map v6 pass: all names horizontal; two-word names wrap to two lines | running (worktree) |
+| Landmarks | Bigger icons/labels, drop minor ones (keep every stadium), airport runways on a light-grey squircle, Chinatown back on the map | running (worktree) |
+| Chinatown gate | Redraw the `gate` icon in a Chinese paifang style | running (worktree) |
+| Navy Pier | Pier size + surrounding-land style hybrid | waiting on the Manager (reference images) |
 
 Map v5 is committed on `exp-1` and served by the app on that branch (130
 tests). Main is still at cp-10.
