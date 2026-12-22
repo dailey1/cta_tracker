@@ -39,10 +39,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # --------------------------------------------------------------------------
 HOOD_FONT_SIZE = 18          # map units; station labels are 9.5
 HOOD_FILL = "#3E4C59"        # slate: reads as a cool grey wash on the #F6F4EF land
-HOOD_OPACITY = 0.13
-HOOD_LETTER_SPACING = 3.5    # map units, i.e. ~0.2 em: wide tracking
-HOOD_WEIGHT = "600"
-HOOD_CAP_W = 0.68            # rough Helvetica capital advance, em (for the checks)
+HOOD_OPACITY = 0.11          # a touch lower: the heavier face carries more ink
+HOOD_LETTER_SPACING = 2.4    # map units: the heavy face is wider, so tracking is tighter (same total width)
+HOOD_WEIGHT = "800"          # heavier than station names (owner, 2026-12-22)
+HOOD_FONT_FAMILY = "'Avenir Next', Futura, 'Trebuchet MS', sans-serif"  # a different face from the station labels
+HOOD_CAP_W = 0.74            # rough heavy Avenir capital advance, em (for the checks; generous)
 HOOD_CAP_H = 0.72            # cap height, em
 
 # Blue O'Hare diagonal (Montrose -> Grand) runs at ~36.8 degrees.
@@ -55,15 +56,20 @@ NEIGHBORHOODS = [
     dict(name="Skokie", near="Dempster-Skokie|Y", dx=-80, dy=-42),
     dict(name="Evanston", near="Davis|P", dx=-82, dy=-24),
     dict(name="Rogers Park", near="Howard|Red", dx=88, dy=-24, angle=-90, size=15),
-    dict(name="Edgewater", near="Thorndale|Red", dx=-60, dy=2, angle=-90, size=14, spacing=2.5),
+    dict(name="Edgewater", near="Thorndale|Red", dx=-60, dy=2, angle=-90, size=14, spacing=1.4),
     dict(name="Uptown", near="Wilson|Red", dx=88, dy=-27, angle=-90, size=15),
     dict(name="Lakeview", near="Belmont|Red", dx=66, dy=18, size=16),
-    dict(name="Lincoln Park", near="Fullerton|Red", dx=162, dy=32, angle=41, size=15, spacing=2.5),
+    dict(name="Lincoln Park", near="Fullerton|Red", dx=162, dy=32, angle=41, size=15, spacing=1.4),
     # ---- northwest: Brown, Blue (O'Hare) --------------------------------
     dict(name="Albany Park", near="Kedzie|Brn", dx=-21, dy=-60, size=16),
     dict(name="Norwood Park", near="Harlem|N|Blue", dx=-40, dy=30, size=16),
-    dict(name="Avondale", near="Belmont|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
-    dict(name="Wicker Park", near="Damen|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
+    # Owner (2026-12-22): keep names that repeat a station name too; the
+    # faint heavy face reads as a different layer from the station label.
+    dict(name="Rosemont", near="Rosemont|Blue", dx=-40, dy=38, size=15),
+    dict(name="Jefferson Park", near="Jefferson Park|Blue", dx=-60, dy=50, size=14),
+    dict(name="Logan Square", near="California|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
+    dict(name="Avondale", near="Irving Park|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
+    dict(name="Wicker Park", near="Chicago|Blue", dx=-24, dy=32, angle=_DIAG, size=16),
     # ---- west: Green (Lake), Blue (Forest Park), Pink --------------------
     dict(name="Oak Park", near="Oak Park|G", dx=-20, dy=34),
     dict(name="Austin", near="Austin|G", dx=20, dy=90),
@@ -75,8 +81,9 @@ NEIGHBORHOODS = [
     dict(name="Pilsen", near="18th|Pink", dx=45.5, dy=-1, size=14),
     # ---- south: Orange, Red, Green --------------------------------------
     dict(name="Bridgeport", near="Halsted|Org", dx=-25, dy=74, size=16),
-    dict(name="Bronzeville", near="47th|Red", dx=75, dy=17, angle=-90, size=13, spacing=2),
+    dict(name="Bronzeville", near="47th|Red", dx=75, dy=17, angle=-90, size=13, spacing=0.9),
     dict(name="Englewood", near="Ashland/63rd|G", dx=-25, dy=45, size=15),
+    dict(name="Chinatown", near="Cermak-Chinatown|Red", dx=-60, dy=6, size=14),
     dict(name="Chatham", near="87th|Red", dx=73, dy=44, size=16),
     dict(name="Woodlawn", near="Cottage Grove|G", dx=-10, dy=55, size=16),
     # ---- the Loop: the base map may letter it itself --------------------
@@ -147,7 +154,7 @@ def svg_group(L, hoods=None, include_optional=True):
     hooks; draw it after the water and before the lines."""
     hoods = NEIGHBORHOODS if hoods is None else hoods
     o = [f'<g id="neighborhoods" pointer-events="none" font-size="{_f(HOOD_FONT_SIZE)}" '
-         f'font-weight="{HOOD_WEIGHT}" fill="{HOOD_FILL}" fill-opacity="{HOOD_OPACITY}" '
+         f'font-family="{HOOD_FONT_FAMILY}" font-weight="{HOOD_WEIGHT}" fill="{HOOD_FILL}" fill-opacity="{HOOD_OPACITY}" '
          f'letter-spacing="{_f(HOOD_LETTER_SPACING)}" text-anchor="middle">']
     o += [text_svg(L, h) for h in hoods if include_optional or not h.get("optional")]
     o.append("</g>")
@@ -157,7 +164,10 @@ def svg_group(L, hoods=None, include_optional=True):
 # --------------------------------------------------------------------------
 # Checks
 # --------------------------------------------------------------------------
-GAPS = dict(labels=3, markers=3, lanes=3, river=2, lake=3, fixed=4, landmarks=3, hoods=8)
+# Owner (2026-12-22): names live in the background, so they may sit behind
+# station labels, markers and train lines (faint, drawn underneath). They
+# must still stay off the water, fixed text, landmarks and each other.
+GAPS = dict(labels=-math.inf, markers=-math.inf, lanes=-math.inf, river=2, lake=3, fixed=4, landmarks=3, hoods=8)
 
 
 def check(L, include_optional=True):

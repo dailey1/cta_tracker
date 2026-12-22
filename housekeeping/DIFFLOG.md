@@ -799,3 +799,18 @@ byte-identical; network tables unchanged.
   (18) and very faint (13% opacity); `--check` tests overlaps against the
   map. Placement was tuned on the v4 geometry; to be re-checked on v5 when
   the map agent integrates it.
+
+## Map v5 (in progress): neighbourhood names, owner revisions
+
+- Heavier, different face for neighbourhood names (Avenir Next / Futura,
+  weight 800, 11% opacity, tighter tracking so widths are unchanged), so they
+  read as a separate background layer from the station names.
+- Names that repeat a station name are back: Rosemont, Jefferson Park, Logan
+  Square, Chinatown (29 names in all). Avondale and Wicker Park moved to make
+  room.
+- Names may sit behind station labels, markers and train lines (owner: they
+  live in the background); the check still keeps them off the water, the
+  title/legend, landmarks and each other.
+
+**Checked:** `neighborhoods_v5.py --check`: 29 names, 0 problems; preview
+render on the v4 map (station names stay readable).
