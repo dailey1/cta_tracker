@@ -107,8 +107,19 @@ can reuse it. `app` only moves bytes and draws the web page.
       per 30 s (server cache).
 
 ## Stoppages / blockages
-- [ ] A station named as closed/affected by an alert is drawn as a hollow
-      ring with a small ✕. Its popup says why.
+- [ ] Only train-service alerts count; elevator, escalator and facility
+      notices are ignored everywhere (Q9).
+- [ ] A station closed by an alert is drawn as a hollow dashed marker with a
+      small ✕ (Q18). Its popup says why.
+- [ ] A long-term closure is drawn faded into the background instead
+      (Q6/Q35/Q47): an end date 30+ days from its start, or no end date and
+      active for 30+ days, plus State/Lake. No-end-date closures and
+      incidents keep the ✕ until then.
+- [ ] A station named by a service alert that can't be classified gets a
+      small, faint amber ring; its popup gives the headline and CTA's short
+      description of what is wrong (Q2/Q36/Q48).
+- [ ] The Purple Express band (Howard to the Loop) fades when no express
+      train has run for 10 minutes (Q10/Q39).
 - [ ] A stretch with partial blockage / major delays (alert covering a range
       of stations) is drawn **dashed**.
 - [ ] A stretch with no service / complete blockage is drawn **hatched and
@@ -121,12 +132,12 @@ can reuse it. `app` only moves bytes and draws the web page.
 
 ## Refresh
 - [ ] While the tab is visible, the page asks the server for positions every
-      30 s.
+      15 s (Q5).
 - [ ] When the tab is hidden (`visibilitychange`), polling stops. When it is
-      shown again, the page refreshes right away and resumes the 30 s cycle.
-- [ ] Server caches: positions 30 s, arrivals per station 30 s, alerts 5 min.
+      shown again, the page refreshes right away and resumes the 15 s cycle.
+- [ ] Server caches: positions 15 s, arrivals per station 30 s, alerts 5 min.
       The server makes no CTA calls when no page is asking.
-- [ ] "Last updated HH:MM:SS CST/CDT" appears in small, translucent text in
+- [ ] "Last updated 3:09p CST/CDT" (12-hour with a/p, Q20) appears in small, translucent text in
       the lower-right corner, and updates only on successful data.
 
 ## Failure behavior
@@ -138,7 +149,7 @@ can reuse it. `app` only moves bytes and draws the web page.
       small, unobtrusive "CTA responding slowly" note until a fast response
       arrives.
 - [ ] **Local server unreachable:** a banner says "Can't reach local server
-      — showing data from HH:MM CST". The last dots stay, dimmed and frozen,
+      — showing data from 3:09p CST". The last dots stay, dimmed and frozen,
       and the page retries every 30 s.
 - [ ] Each failure type has a distinct message. Tests prove core classifies
       timeout, HTTP error, CTA `errCd`, and malformed body correctly.

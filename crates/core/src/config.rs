@@ -18,16 +18,16 @@ pub const IN_TRANSIT_DRAW_T: f32 = 0.5;
 /// Trains whose prediction is older than this are hidden (ghost trains).
 pub const STALE_TRAIN_S: i64 = 300;
 /// Server cache lifetimes.
-pub const POSITIONS_TTL_S: u32 = 30;
+pub const POSITIONS_TTL_S: u32 = 15;
 pub const ARRIVALS_TTL_S: u32 = 30;
 pub const ALERTS_TTL_S: u32 = 300;
 /// How long a failed CTA call is remembered (so waiting requests share it).
 pub const FAIL_TTL_S: u32 = 10;
 pub const ALERTS_FAIL_TTL_S: u32 = 60;
 /// Global cap on arrivals calls (station popups), however many are hovered.
-pub const ARRIVALS_PER_MINUTE: u32 = 20;
-pub const ARRIVALS_BURST: u32 = 8;
+pub const ARRIVALS_PER_MINUTE: u32 = 45; // Q50: ~71k/day worst case
+pub const ARRIVALS_BURST: u32 = 12;
 /// Browser poll interval while visible.
-pub const POLL_S: u32 = 30;
+pub const POLL_S: u32 = 15;
 /// Arrivals shown in a station popup.
 pub const ARRIVALS_SHOWN: usize = 3;

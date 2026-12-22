@@ -20,6 +20,9 @@ pub struct Alert {
     pub major: bool,
     pub start: Option<CtaTime>,
     pub end: Option<CtaTime>,
+    /// CTA sent an EventEnd we could not read (so `end` is None but the
+    /// alert is not open-ended).
+    pub end_unreadable: bool,
     /// 'L' lines named in the alert.
     pub lines: Vec<LineId>,
     /// 'L' stations named in the alert, in the order given.
@@ -133,6 +136,7 @@ pub fn parse_alerts(body: &[u8]) -> Result<Alerts, ErrorClass> {
                 major: a.major_alert.flag(),
                 start: a.event_start.time(),
                 end: a.event_end.time(),
+                end_unreadable: !a.event_end.str().is_empty() && a.event_end.time().is_none(),
                 lines,
                 stations,
             }

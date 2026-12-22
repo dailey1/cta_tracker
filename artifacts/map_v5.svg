@@ -1,0 +1,1420 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="cta-map" viewBox="-1021 -577 1567 979" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" data-map-version="5">
+<title>Chicago 'L' schematic</title>
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F6F4EF"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9A9A9A" stroke-width="2"/></pattern><style>.lbl{fill:#454545;font-size:9.5px;letter-spacing:.15px;font-weight:500}.lname{font-size:13px;font-weight:700;letter-spacing:.4px}.st{fill:#fff;stroke:#3A3A3A;stroke-width:1.35}.lane{fill:none;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+<rect id="land" x="-5021" y="-4577" width="9567" height="8979" fill="#F6F4EF"/>
+<g id="water">
+<path d="M40 -2940L40 -390Q40 -330 61.86 -274.13L66.92 -261.21Q85 -215 122.5 -182.5L127.44 -178.22Q160 -150 200 -134L200 -134Q240 -118 243.26 -75.04L247.82 -15.07Q252 40 257 95L257 95Q262 150 278.23 202.79L327.37 362.65Q345 420 346.98 479.97L428.02 2940.03Q430 3000 490 3000L5940 3000Q6000 3000 6000 2940L6000 -2940Q6000 -3000 5940 -3000L100 -3000Q40 -3000 40 -2940Z" fill="#81A9C9"/>
+<path d="M262 -109L-143 -109" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-143 -109L-146.5 -129.5Q-150 -150 -158.86 -168.82L-172.97 -198.81Q-190 -235 -211.36 -268.82L-228.64 -296.18Q-250 -330 -258.16 -369.16L-266.84 -410.84Q-275 -450 -275.24 -490L-290 -3000" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-143 -109L-143 136.13Q-143 170 -160.5 199L-160.5 199Q-178 228 -207.15 245.26L-295.58 297.62Q-330 318 -369.37 325.05L-480.63 344.95Q-520 352 -560 352.45L-3000 380" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="neighborhoods" pointer-events="none" font-size="18" font-family="'Avenir Next', Futura, 'Trebuchet MS', sans-serif" font-weight="800" fill="#3E4C59" fill-opacity="0.11" letter-spacing="2.4" text-anchor="middle">
+<text x="-348.8" y="-527.52">SKOKIE</text>
+<text x="-154.8" y="-492.02">EVANSTON</text>
+<text x="-125.5" y="-413.18" font-size="12" letter-spacing="1"><tspan x="-125.5">ROGERS</tspan><tspan x="-125.5" dy="12">PARK</tspan></text>
+<text x="-118.6" y="-380.04" font-size="11" letter-spacing="0.8">EDGEWATER</text>
+<text x="-121.4" y="-305.82" font-size="13" letter-spacing="1.2">UPTOWN</text>
+<text x="5.2" y="-238.24" font-size="16">LAKEVIEW</text>
+<text x="88.5" y="-166.68" font-size="12" letter-spacing="1"><tspan x="88.5">LINCOLN</tspan><tspan x="88.5" dy="12">PARK</tspan></text>
+<text x="-410.8" y="-447.24" font-size="16"><tspan x="-410.8">ALBANY</tspan><tspan x="-410.8" dy="16">PARK</tspan></text>
+<text x="-678.8" y="-359.24" font-size="16"><tspan x="-678.8">NORWOOD</tspan><tspan x="-678.8" dy="16">PARK</tspan></text>
+<text x="-818.8" y="-358.6" font-size="15">ROSEMONT</text>
+<text x="-553.8" y="-333.96" font-size="14"><tspan x="-553.8">JEFFERSON</tspan><tspan x="-553.8" dy="14">PARK</tspan></text>
+<text x="-488.36" y="-288.57" font-size="16">AVONDALE</text>
+<text x="-416.58" y="-224.91" font-size="16"><tspan x="-416.58">LOGAN</tspan><tspan x="-416.58" dy="16">SQUARE</tspan></text>
+<text x="-315.24" y="-159.91" font-size="16"><tspan x="-315.24">WICKER</tspan><tspan x="-315.24" dy="16">PARK</tspan></text>
+<text x="-753.8" y="-24.52"><tspan x="-753.8">OAK</tspan><tspan x="-753.8" dy="18">PARK</tspan></text>
+<text x="-613.8" y="16.48">AUSTIN</text>
+<text x="-413.8" y="26.48"><tspan x="-413.8">GARFIELD</tspan><tspan x="-413.8" dy="18">PARK</tspan></text>
+<text x="-226.8" y="13.04" font-size="14"><tspan x="-226.8">WEST</tspan><tspan x="-226.8" dy="14">LOOP</tspan></text>
+<text x="-828.8" y="189.76" font-size="16"><tspan x="-828.8">FOREST</tspan><tspan x="-828.8" dy="16">PARK</tspan></text>
+<text x="-648.8" y="287.76" font-size="16">CICERO</text>
+<text x="-448.8" y="269.76" font-size="16"><tspan x="-448.8">LITTLE</tspan><tspan x="-448.8" dy="16">VILLAGE</tspan></text>
+<text x="-217.2" y="217.68" font-size="13" letter-spacing="1.6">PILSEN</text>
+<text x="-63.8" y="245.76" font-size="16">BRIDGEPORT</text>
+<text x="167.5" y="213.32" font-size="12" letter-spacing="1">BRONZEVILLE</text>
+<text x="-113.8" y="340.4" font-size="15">ENGLEWOOD</text>
+<text x="-27.4" y="159.32" font-size="12" letter-spacing="1.2">CHINATOWN</text>
+<text x="96.2" y="377.76" font-size="16">CHATHAM</text>
+<text x="226.2" y="350.76" font-size="16">WOODLAWN</text>
+<text x="161.2" y="62.04" font-size="14"><tspan x="161.2">THE</tspan><tspan x="161.2" dy="14">LOOP</tspan></text>
+</g>
+<g id="landmarks" pointer-events="none" color="#6E6A62">
+<g id="lm-ohare" data-name="O&#39;Hare" stroke="#6B675F" stroke-width="1.7" fill="none">
+<path id="lm-ohare-apron" d="M-882.51 -401.71L-882.57 -396.26L-882.71 -392.8L-882.91 -390.13L-883.18 -387.91L-883.52 -386.01L-883.92 -384.33L-884.4 -382.84L-884.96 -381.51L-885.59 -380.3L-886.3 -379.22L-887.1 -378.23L-887.98 -377.35L-888.97 -376.55L-890.05 -375.84L-891.26 -375.21L-892.59 -374.65L-894.08 -374.17L-895.76 -373.77L-897.66 -373.43L-899.88 -373.16L-902.55 -372.96L-906.01 -372.82L-911.46 -372.76L-935.46 -372.76L-940.91 -372.82L-944.37 -372.96L-947.04 -373.16L-949.26 -373.43L-951.16 -373.77L-952.84 -374.17L-954.33 -374.65L-955.66 -375.21L-956.87 -375.84L-957.95 -376.55L-958.94 -377.35L-959.82 -378.23L-960.62 -379.22L-961.33 -380.3L-961.96 -381.51L-962.52 -382.84L-963 -384.33L-963.4 -386.01L-963.74 -387.91L-964.01 -390.13L-964.21 -392.8L-964.35 -396.26L-964.41 -401.71L-964.41 -421.49L-964.35 -426.94L-964.21 -430.4L-964.01 -433.07L-963.74 -435.29L-963.4 -437.19L-963 -438.87L-962.52 -440.36L-961.96 -441.69L-961.33 -442.9L-960.62 -443.98L-959.82 -444.97L-958.94 -445.85L-957.95 -446.65L-956.87 -447.36L-955.66 -447.99L-954.33 -448.55L-952.84 -449.03L-951.16 -449.43L-949.26 -449.77L-947.04 -450.04L-944.37 -450.24L-940.91 -450.38L-935.46 -450.44L-911.46 -450.44L-906.01 -450.38L-902.55 -450.24L-899.88 -450.04L-897.66 -449.77L-895.76 -449.43L-894.08 -449.03L-892.59 -448.55L-891.26 -447.99L-890.05 -447.36L-888.97 -446.65L-887.98 -445.85L-887.1 -444.97L-886.3 -443.98L-885.59 -442.9L-884.96 -441.69L-884.4 -440.36L-883.92 -438.87L-883.52 -437.19L-883.18 -435.29L-882.91 -433.07L-882.71 -430.4L-882.57 -426.94L-882.51 -421.49Z" fill="#E3E0D9" stroke="none"/>
+<path id="lm-ohare-rwy-9L-27R" d="M-935.75 -444.6L-898.25 -444.6"/>
+<path id="lm-ohare-rwy-9C-27C" d="M-951 -437.1L-895 -437.1"/>
+<path id="lm-ohare-rwy-9R-27L" d="M-941 -429.6L-901 -429.6"/>
+<path id="lm-ohare-rwy-10L-28R" d="M-952.5 -395.6L-887.5 -395.6"/>
+<path id="lm-ohare-rwy-10C-28C" d="M-944 -387.1L-890 -387.1"/>
+<path id="lm-ohare-rwy-10R-28L" d="M-941.75 -378.6L-904.25 -378.6"/>
+<path id="lm-ohare-rwy-4L-22R" d="M-931.76 -399.34L-905.24 -425.86"/>
+<path id="lm-ohare-rwy-4R-22L" d="M-958.82 -398.28L-930.18 -426.92"/>
+</g>
+<g id="lm-midway" data-name="Midway" stroke="#6B675F" stroke-width="1.7" fill="none">
+<path id="lm-midway-apron" d="M-437.14 312.13L-437.17 314.72L-437.23 316.37L-437.33 317.64L-437.46 318.7L-437.62 319.6L-437.81 320.4L-438.04 321.11L-438.3 321.75L-438.6 322.32L-438.94 322.84L-439.32 323.3L-439.74 323.73L-440.21 324.1L-440.73 324.44L-441.3 324.74L-441.94 325.01L-442.65 325.24L-443.44 325.43L-444.35 325.59L-445.41 325.72L-446.68 325.82L-448.32 325.88L-450.92 325.91L-461.29 325.91L-463.88 325.88L-465.53 325.82L-466.8 325.72L-467.86 325.59L-468.76 325.43L-469.56 325.24L-470.27 325.01L-470.91 324.74L-471.48 324.44L-472 324.1L-472.46 323.73L-472.88 323.3L-473.26 322.84L-473.6 322.32L-473.9 321.75L-474.17 321.11L-474.4 320.4L-474.59 319.6L-474.75 318.7L-474.88 317.64L-474.97 316.37L-475.04 314.72L-475.07 312.13L-475.07 302.71L-475.04 300.12L-474.97 298.47L-474.88 297.2L-474.75 296.14L-474.59 295.24L-474.4 294.44L-474.17 293.73L-473.9 293.09L-473.6 292.52L-473.26 292L-472.88 291.54L-472.46 291.12L-472 290.74L-471.48 290.4L-470.91 290.1L-470.27 289.83L-469.56 289.6L-468.76 289.41L-467.86 289.25L-466.8 289.12L-465.53 289.03L-463.88 288.96L-461.29 288.93L-450.92 288.93L-448.32 288.96L-446.68 289.03L-445.41 289.12L-444.35 289.25L-443.44 289.41L-442.65 289.6L-441.94 289.83L-441.3 290.1L-440.73 290.4L-440.21 290.74L-439.74 291.12L-439.32 291.54L-438.94 292L-438.6 292.52L-438.3 293.09L-438.04 293.73L-437.81 294.44L-437.62 295.24L-437.46 296.14L-437.33 297.2L-437.23 298.47L-437.17 300.12L-437.14 302.71Z" fill="#E3E0D9" stroke="none"/>
+<path id="lm-midway-rwy-4L-22R" d="M-469.47 313.97L-450.03 294.53"/>
+<path id="lm-midway-rwy-4R-22L" d="M-466.31 320.31L-443.69 297.69"/>
+<path id="lm-midway-rwy-13C-31C" d="M-467.49 296.51L-444.51 319.49"/>
+<path id="lm-midway-rwy-13L-31R" d="M-460.77 294.73L-442.73 312.77"/>
+<path id="lm-midway-rwy-13R-31L" d="M-467.39 305.61L-453.61 319.39"/>
+</g>
+<clipPath id="lm-lakefront-clip"><path d="M40 -2940L40 -390Q40 -330 61.86 -274.13L66.92 -261.21Q85 -215 122.5 -182.5L127.44 -178.22Q160 -150 200 -134L200 -134Q240 -118 243.26 -75.04L247.82 -15.07Q252 40 257 95L257 95Q262 150 278.23 202.79L327.37 362.65Q345 420 346.98 479.97L428.02 2940.03Q430 3000 490 3000L5940 3000Q6000 3000 6000 2940L6000 -2940Q6000 -3000 5940 -3000L100 -3000Q40 -3000 40 -2940Z"/></clipPath>
+<g id="lm-navy-pier" data-name="Navy Pier">
+<g id="lm-navy-pier-land">
+<g fill="none" stroke="#6E6A62" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round" clip-path="url(#lm-lakefront-clip)">
+<path d="M216.41 -122L213.96 -124.1L210.74 -126.2L207.44 -128.3L203.68 -130.4L199.2 -132.5L194.58 -134.6L189.63 -136.7L184.83 -138.8L180.4 -140.9L176.02 -143L396.25 -143L396.77 -143.03L397.24 -143.11L397.65 -143.25L398.01 -143.44L398.31 -143.69L398.56 -143.99L398.75 -144.35L398.89 -144.76L398.97 -145.23L399 -145.75L399 -145.75L399.03 -146.27L399.11 -146.74L399.25 -147.15L399.44 -147.51L399.69 -147.81L399.99 -148.06L400.35 -148.25L400.76 -148.39L401.23 -148.47L401.75 -148.5L412.2 -148.5L414.63 -148.37L416.81 -147.99L418.73 -147.35L420.39 -146.45L421.8 -145.3L422.95 -143.89L423.85 -142.23L424.49 -140.31L424.87 -138.13L425 -135.7L425 -129.3L424.87 -126.87L424.49 -124.69L423.85 -122.77L422.95 -121.11L421.8 -119.7L420.39 -118.55L418.73 -117.65L416.81 -117.01L414.63 -116.63L412.2 -116.5L401.75 -116.5L401.23 -116.53L400.76 -116.61L400.35 -116.75L399.99 -116.94L399.69 -117.19L399.44 -117.49L399.25 -117.85L399.11 -118.26L399.03 -118.73L399 -119.25L399 -119.25L398.97 -119.77L398.89 -120.24L398.75 -120.65L398.56 -121.01L398.31 -121.31L398.01 -121.56L397.65 -121.75L397.24 -121.89L396.77 -121.97L396.25 -122Z"/>
+<path d="M219.56 -119.3L217.11 -121.4L214.66 -123.5L211.68 -125.6L208.38 -127.7L204.95 -129.8L200.48 -131.9L196 -134L191.05 -136.1L186.1 -138.2L181.66 -140.3L177.23 -142.4L173.16 -144.5L169.17 -146.6L165.36 -148.7L161.74 -150.8L158.13 -152.9L154.81 -155L242 -155L242 -122.3L241.97 -121.73L241.88 -121.22L241.73 -120.77L241.52 -120.38L241.25 -120.05L240.92 -119.78L240.53 -119.57L240.08 -119.42L239.57 -119.33L239 -119.3Z"/>
+<path d="M163.12 -150L159.68 -152L156.38 -154L153.25 -156L150.12 -158L148.63 -159L148.37 -159.2L148.17 -159.39L148.02 -159.58L147.95 -159.76L147.93 -159.94L147.97 -160.11L148.08 -160.27L148.25 -160.44L148.48 -160.59L148.78 -160.74L221.45 -193.92L222.37 -194.32L223.29 -194.67L224.22 -194.98L225.16 -195.25L226.11 -195.48L227.07 -195.67L228.04 -195.81L229.02 -195.92L230 -195.98L231 -196L295 -196L295.95 -195.95L296.8 -195.8L297.55 -195.55L298.2 -195.2L298.75 -194.75L299.2 -194.2L299.55 -193.55L299.8 -192.8L299.95 -191.95L300 -191L300 -156L299.97 -155.43L299.88 -154.92L299.73 -154.47L299.52 -154.08L299.25 -153.75L298.92 -153.48L298.53 -153.27L298.08 -153.12L297.57 -153.03L297 -153L242 -153L242 -150Z"/>
+</g>
+<path id="lm-navy-pier-pier" d="M216.41 -122L213.96 -124.1L210.74 -126.2L207.44 -128.3L203.68 -130.4L199.2 -132.5L194.58 -134.6L189.63 -136.7L184.83 -138.8L180.4 -140.9L176.02 -143L396.25 -143L396.77 -143.03L397.24 -143.11L397.65 -143.25L398.01 -143.44L398.31 -143.69L398.56 -143.99L398.75 -144.35L398.89 -144.76L398.97 -145.23L399 -145.75L399 -145.75L399.03 -146.27L399.11 -146.74L399.25 -147.15L399.44 -147.51L399.69 -147.81L399.99 -148.06L400.35 -148.25L400.76 -148.39L401.23 -148.47L401.75 -148.5L412.2 -148.5L414.63 -148.37L416.81 -147.99L418.73 -147.35L420.39 -146.45L421.8 -145.3L422.95 -143.89L423.85 -142.23L424.49 -140.31L424.87 -138.13L425 -135.7L425 -129.3L424.87 -126.87L424.49 -124.69L423.85 -122.77L422.95 -121.11L421.8 -119.7L420.39 -118.55L418.73 -117.65L416.81 -117.01L414.63 -116.63L412.2 -116.5L401.75 -116.5L401.23 -116.53L400.76 -116.61L400.35 -116.75L399.99 -116.94L399.69 -117.19L399.44 -117.49L399.25 -117.85L399.11 -118.26L399.03 -118.73L399 -119.25L399 -119.25L398.97 -119.77L398.89 -120.24L398.75 -120.65L398.56 -121.01L398.31 -121.31L398.01 -121.56L397.65 -121.75L397.24 -121.89L396.77 -121.97L396.25 -122Z" fill="#F6F4EF"/>
+<path id="lm-navy-pier-polk-bros-park" d="M219.56 -119.3L217.11 -121.4L214.66 -123.5L211.68 -125.6L208.38 -127.7L204.95 -129.8L200.48 -131.9L196 -134L191.05 -136.1L186.1 -138.2L181.66 -140.3L177.23 -142.4L173.16 -144.5L169.17 -146.6L165.36 -148.7L161.74 -150.8L158.13 -152.9L154.81 -155L242 -155L242 -122.3L241.97 -121.73L241.88 -121.22L241.73 -120.77L241.52 -120.38L241.25 -120.05L240.92 -119.78L240.53 -119.57L240.08 -119.42L239.57 -119.33L239 -119.3Z" fill="#F6F4EF"/>
+<path id="lm-navy-pier-olive-park" d="M163.12 -150L159.68 -152L156.38 -154L153.25 -156L150.12 -158L148.63 -159L148.37 -159.2L148.17 -159.39L148.02 -159.58L147.95 -159.76L147.93 -159.94L147.97 -160.11L148.08 -160.27L148.25 -160.44L148.48 -160.59L148.78 -160.74L221.45 -193.92L222.37 -194.32L223.29 -194.67L224.22 -194.98L225.16 -195.25L226.11 -195.48L227.07 -195.67L228.04 -195.81L229.02 -195.92L230 -195.98L231 -196L295 -196L295.95 -195.95L296.8 -195.8L297.55 -195.55L298.2 -195.2L298.75 -194.75L299.2 -194.2L299.55 -193.55L299.8 -192.8L299.95 -191.95L300 -191L300 -156L299.97 -155.43L299.88 -154.92L299.73 -154.47L299.52 -154.08L299.25 -153.75L298.92 -153.48L298.53 -153.27L298.08 -153.12L297.57 -153.03L297 -153L242 -153L242 -150Z" fill="#F6F4EF"/>
+</g>
+<g id="lm-navy-pier-ferris-wheel"><g transform="translate(332 -134) scale(26)" fill="#5A564F" stroke="#5A564F" stroke-width="0.072" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><circle cx="0" cy="-0.1" r="0.38" fill="none"/><path d="M-.27 .5L0 -0.1L.27 .5M-.36 .5H.36" fill="none"/><circle cx="0" cy="-0.1" r="0.07" stroke="none"/><path d="M-0.38 -0.1L0.38 -0.1M-0.269 -0.369L0.269 0.169M0 -0.48L0 0.28M0.269 -0.369L-0.269 0.169" stroke-width="0.043" fill="none"/><circle cx="0.351" cy="0.045" r="0.055" stroke="none"/><circle cx="0.145" cy="0.251" r="0.055" stroke="none"/><circle cx="-0.145" cy="0.251" r="0.055" stroke="none"/><circle cx="-0.351" cy="0.045" r="0.055" stroke="none"/><circle cx="-0.351" cy="-0.245" r="0.055" stroke="none"/><circle cx="-0.145" cy="-0.451" r="0.055" stroke="none"/><circle cx="0.145" cy="-0.451" r="0.055" stroke="none"/><circle cx="0.351" cy="-0.245" r="0.055" stroke="none"/></g></g>
+<text x="377" y="-129" text-anchor="middle" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Navy Pier</text>
+</g>
+<g id="lm-museum-campus" data-name="Museum Campus">
+<g id="lm-museum-campus-land">
+<g fill="none" stroke="#6E6A62" stroke-opacity=".5" stroke-width="1.6" stroke-linejoin="round" clip-path="url(#lm-lakefront-clip)">
+<path d="M333.25 137.97L333.48 136.45L333.84 135.1L334.35 133.9L335.01 132.87L335.81 131.99L336.76 131.27L337.85 130.72L339.09 130.32L340.47 130.08L342 130L358 130L359.55 130.07L361 130.3L362.35 130.67L363.6 131.19L364.74 131.86L365.79 132.67L366.74 133.64L367.58 134.75L368.33 136.02L368.97 137.43L375.03 152.57L375.6 154.06L376.12 155.57L376.59 157.08L377.01 158.6L377.39 160.14L377.71 161.69L377.98 163.24L378.21 164.81L378.39 166.39L378.52 167.98L381.5 214.21L381.54 215.75L381.48 217.25L381.3 218.72L381.02 220.15L380.62 221.55L380.12 222.91L379.5 224.24L378.78 225.53L377.94 226.78L377 228L377 228L375.97 229.13L374.89 230.12L373.75 230.97L372.56 231.69L371.31 232.26L370.01 232.69L368.65 232.99L367.24 233.14L365.77 233.16L364.25 233.03L363.94 232.99L362.4 232.73L360.97 232.34L359.63 231.81L358.4 231.16L357.27 230.38L356.24 229.47L355.31 228.43L354.48 227.26L353.75 225.96L353.13 224.53L348.87 213.47L348.3 211.97L347.73 210.48L347.17 208.98L346.62 207.48L346.07 205.97L345.53 204.47L344.99 202.96L344.46 201.45L343.94 199.94L343.42 198.43L333.58 169.57L333.1 168.05L332.68 166.53L332.33 164.99L332.05 163.45L331.83 161.9L331.68 160.34L331.6 158.78L331.58 157.21L331.63 155.62L331.75 154.03Z"/>
+<path d="M259.07 140L258.71 138L258.34 136L258.03 134L257.71 132L257.4 130L257.09 128L352 128L352 140Z"/>
+<path d="M375 133L374.8 135.26L374.22 137.45L373.26 139.5L371.96 141.36L370.36 142.96L368.5 144.26L366.45 145.22L364.26 145.8L362 146L359.74 145.8L357.55 145.22L355.5 144.26L353.64 142.96L352.04 141.36L350.74 139.5L349.78 137.45L349.2 135.26L349 133L349.2 130.74L349.78 128.55L350.74 126.5L352.04 124.64L353.64 123.04L355.5 121.74L357.55 120.78L359.74 120.2L362 120L364.26 120.2L366.45 120.78L368.5 121.74L370.36 123.04L371.96 124.64L373.26 126.5L374.22 128.55L374.8 130.74Z"/>
+</g>
+<path id="lm-museum-campus-northerly-island" d="M333.25 137.97L333.48 136.45L333.84 135.1L334.35 133.9L335.01 132.87L335.81 131.99L336.76 131.27L337.85 130.72L339.09 130.32L340.47 130.08L342 130L358 130L359.55 130.07L361 130.3L362.35 130.67L363.6 131.19L364.74 131.86L365.79 132.67L366.74 133.64L367.58 134.75L368.33 136.02L368.97 137.43L375.03 152.57L375.6 154.06L376.12 155.57L376.59 157.08L377.01 158.6L377.39 160.14L377.71 161.69L377.98 163.24L378.21 164.81L378.39 166.39L378.52 167.98L381.5 214.21L381.54 215.75L381.48 217.25L381.3 218.72L381.02 220.15L380.62 221.55L380.12 222.91L379.5 224.24L378.78 225.53L377.94 226.78L377 228L377 228L375.97 229.13L374.89 230.12L373.75 230.97L372.56 231.69L371.31 232.26L370.01 232.69L368.65 232.99L367.24 233.14L365.77 233.16L364.25 233.03L363.94 232.99L362.4 232.73L360.97 232.34L359.63 231.81L358.4 231.16L357.27 230.38L356.24 229.47L355.31 228.43L354.48 227.26L353.75 225.96L353.13 224.53L348.87 213.47L348.3 211.97L347.73 210.48L347.17 208.98L346.62 207.48L346.07 205.97L345.53 204.47L344.99 202.96L344.46 201.45L343.94 199.94L343.42 198.43L333.58 169.57L333.1 168.05L332.68 166.53L332.33 164.99L332.05 163.45L331.83 161.9L331.68 160.34L331.6 158.78L331.58 157.21L331.63 155.62L331.75 154.03Z" fill="#F6F4EF"/>
+<path id="lm-museum-campus-causeway" d="M259.07 140L258.71 138L258.34 136L258.03 134L257.71 132L257.4 130L257.09 128L352 128L352 140Z" fill="#F6F4EF"/>
+<path id="lm-museum-campus-adler-point" d="M375 133L374.8 135.26L374.22 137.45L373.26 139.5L371.96 141.36L370.36 142.96L368.5 144.26L366.45 145.22L364.26 145.8L362 146L359.74 145.8L357.55 145.22L355.5 144.26L353.64 142.96L352.04 141.36L350.74 139.5L349.78 137.45L349.2 135.26L349 133L349.2 130.74L349.78 128.55L350.74 126.5L352.04 124.64L353.64 123.04L355.5 121.74L357.55 120.78L359.74 120.2L362 120L364.26 120.2L366.45 120.78L368.5 121.74L370.36 123.04L371.96 124.64L373.26 126.5L374.22 128.55L374.8 130.74Z" fill="#F6F4EF"/>
+</g>
+<text id="lm-burnham-harbor" data-name="Burnham Harbor" x="303" y="186" text-anchor="middle" font-size="7.5" fill="#3B6A91" fill-opacity="0.8" letter-spacing="1.6">BURNHAM<tspan x="303" dy="9.38">HARBOR</tspan></text>
+</g>
+<g id="lm-sears-tower" data-name="Sears Tower">
+<g transform="translate(-125 0) scale(20.8)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.077" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.27 .5V-.12H-.13V-.3H.13V0H.27V.5Z" fill-opacity="0.3"/><path d="M-.06 -.3V-.5M.06 -.3V-.5M-.27 .2H.27" fill="none"/></g>
+<text x="-133.91" y="3.5" text-anchor="end" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Sears Tower</text>
+</g>
+<g id="lm-millennium-park" data-name="Millennium Park">
+<g transform="translate(164 -3) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.4 .3C-.56 .1 -.46 -.3 0 -.3C.46 -.3 .56 .1 .4 .3C.3 .3 .26 .04 0 .04C-.26 .04 -.3 .3 -.4 .3Z" fill-opacity="0.3"/></g>
+<text x="176.85" y="0.5" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Millennium Park</text>
+</g>
+<g id="lm-art-institute" data-name="Art Institute">
+<g transform="translate(162 43) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.17L0 -.46L.5 -.17Z" stroke="none"/><path d="M-.33 -.08V.28M-.11 -.08V.28M.11 -.08V.28M.33 -.08V.28" fill="none"/><rect x="-0.5" y="0.32" width="1" height="0.12" stroke="none"/></g>
+<text x="174.85" y="46.3" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Art Institute</text>
+</g>
+<g id="lm-hancock" data-name="Hancock Center">
+<g transform="translate(116 -142) scale(20.8)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.077" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.27 .5V-.12H-.13V-.3H.13V0H.27V.5Z" fill-opacity="0.3"/><path d="M-.06 -.3V-.5M.06 -.3V-.5M-.27 .2H.27" fill="none"/></g>
+<text x="116" y="-120.5" text-anchor="middle" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Hancock Center</text>
+</g>
+<g id="lm-field-museum" data-name="Field Museum">
+<g transform="translate(206 140) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.17L0 -.46L.5 -.17Z" stroke="none"/><path d="M-.33 -.08V.28M-.11 -.08V.28M.11 -.08V.28M.33 -.08V.28" fill="none"/><rect x="-0.5" y="0.32" width="1" height="0.12" stroke="none"/></g>
+<text x="193.15" y="137.81" text-anchor="end" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Field<tspan x="193.15" dy="11">Museum</tspan></text>
+</g>
+<g id="lm-shedd-aquarium" data-name="Shedd Aquarium">
+<g transform="translate(240 120) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M.5 0C.3 -.32 -.05 -.32 -.2 0C-.05 .32 .3 .32 .5 0Z" fill-opacity="0.3"/><path d="M-.2 0L-.5 -.24V.24Z" stroke="none"/><circle cx="0.26" cy="-0.05" r="0.05" stroke="none"/></g>
+<text x="252.85" y="123.5" font-size="10" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Shedd Aquarium</text>
+</g>
+<g id="lm-adler-planetarium" data-name="Adler Planetarium">
+<g transform="translate(362 133) scale(17.6)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.081" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><circle cx="0" cy="0" r="0.3" fill-opacity="0.3"/><ellipse cx="0" cy="0" rx="0.5" ry="0.13" transform="rotate(-18)" fill="none"/></g>
+<text x="379.51" y="131" font-size="10" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Adler<tspan x="379.51" dy="11">Planetarium</tspan></text>
+</g>
+<g id="lm-soldier-field" data-name="Soldier Field">
+<g transform="translate(251 178) scale(27.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.072" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><rect x="-0.33" y="-0.5" width="0.66" height="1" rx="0.2" fill-opacity="0.3"/><rect x="-0.17" y="-0.3" width="0.34" height="0.6" fill="none"/><path d="M-.17 0H.17" fill="none"/></g>
+<text x="251" y="202.87" text-anchor="middle" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Soldier<tspan x="251" dy="11">Field</tspan></text>
+</g>
+<g id="lm-lincoln-park-zoo" data-name="Lincoln Park Zoo">
+<g transform="translate(18 -200) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M0 .02C.17 .02 .3 .2 .3 .32C.3 .44 .17 .46 0 .42C-.17 .46 -.3 .44 -.3 .32C-.3 .2 -.17 .02 0 .02Z" stroke="none"/><ellipse cx="-0.36" cy="-0.06" rx="0.1" ry="0.13" transform="rotate(-20 -0.36 -0.06)" stroke="none"/><ellipse cx="-0.14" cy="-0.3" rx="0.1" ry="0.14" transform="rotate(-8 -0.14 -0.3)" stroke="none"/><ellipse cx="0.14" cy="-0.3" rx="0.1" ry="0.14" transform="rotate(8 0.14 -0.3)" stroke="none"/><ellipse cx="0.36" cy="-0.06" rx="0.1" ry="0.13" transform="rotate(20 0.36 -0.06)" stroke="none"/></g>
+<text x="30.28" y="-196.4" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Lincoln Park Zoo</text>
+</g>
+<g id="lm-depaul" data-name="DePaul">
+<g transform="translate(-116 -208) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="-128.85" y="-204.88" text-anchor="end" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">DePaul</text>
+</g>
+<g id="lm-wrigley-field" data-name="Wrigley Field">
+<g transform="translate(-2 -271.5) scale(20.8)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.077" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M0 .4L-.495 -.095A.7 .7 0 0 1 .495 -.095Z" fill-opacity="0.3"/><path d="M0 .3L.15 .15L0 0L-.15 .15Z" stroke="none"/></g>
+<text x="11.7" y="-272.25" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Wrigley<tspan x="11.7" dy="11">Field</tspan></text>
+</g>
+<g id="lm-uptown-theatres" data-name="Uptown Theatres">
+<g transform="translate(-118 -352) scale(17.6)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.081" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><rect x="-0.11" y="-0.5" width="0.22" height="0.42" fill-opacity="0.3"/><path d="M-.5 -.08H.5L.42 .14H-.42Z" stroke="none"/><path d="M-.34 .14V.48H.34V.14M0 .26V.48" fill="none"/></g>
+<text x="-118" y="-332.54" text-anchor="middle" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Uptown<tspan x="-118" dy="11">Theatres</tspan></text>
+</g>
+<g id="lm-loyola" data-name="Loyola">
+<g transform="translate(18 -387) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="18" y="-369.8" text-anchor="middle" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Loyola</text>
+</g>
+<g id="lm-northwestern" data-name="Northwestern">
+<g transform="translate(16 -487) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="28.85" y="-483.88" font-size="10" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Northwestern</text>
+</g>
+<g id="lm-bahai-temple" data-name="Bahá&#39;í Temple">
+<g transform="translate(8 -528.5) scale(20.8)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.077" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.4 .26C-.4 -.12 -.18 -.36 0 -.5C.18 -.36 .4 -.12 .4 .26Z" fill-opacity="0.3"/><path d="M0 -.5C-.12 -.3 -.2 -.05 -.2 .26M0 -.5V.26M0 -.5C.12 -.3 .2 -.05 .2 .26" fill="none"/><rect x="-0.5" y="0.26" width="1" height="0.14" stroke="none"/></g>
+<text x="21.7" y="-526.04" font-size="10" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Bahá&#39;í Temple</text>
+</g>
+<g id="lm-holocaust-museum" data-name="Holocaust Museum">
+<g transform="translate(-300 -462) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.17L0 -.46L.5 -.17Z" stroke="none"/><path d="M-.33 -.08V.28M-.11 -.08V.28M.11 -.08V.28M.33 -.08V.28" fill="none"/><rect x="-0.5" y="0.32" width="1" height="0.12" stroke="none"/></g>
+<text x="-312.85" y="-464.19" text-anchor="end" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Holocaust<tspan x="-312.85" dy="11">Museum</tspan></text>
+</g>
+<g id="lm-uic" data-name="UIC">
+<g transform="translate(-178 98) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="-178" y="85.43" text-anchor="middle" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">UIC</text>
+</g>
+<g id="lm-united-center" data-name="United Center">
+<g transform="translate(-270 4) scale(24)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.074" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><rect x="-0.5" y="-0.36" width="1" height="0.72" rx="0.36" fill-opacity="0.3"/><rect x="-0.22" y="-0.13" width="0.44" height="0.26" rx="0.03" fill="none"/></g>
+<text x="-285.38" y="7.5" text-anchor="end" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">United Center</text>
+</g>
+<g id="lm-chinatown" data-name="Chinatown">
+<g transform="translate(-12 183) scale(16)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.083" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.32 -.42C-.28 -.32 -.18 -.33 -.09 -.41H.09C.18 -.33 .28 -.32 .32 -.42Q.31 -.3 .22 -.28H-.22Q-.31 -.3 -.32 -.42Z" stroke="none"/><rect x="-0.07" y="-0.3" width="0.14" height="0.07" stroke="none"/><path d="M-.5 -.27C-.44 -.15 -.3 -.15 -.15 -.25H.15C.3 -.15 .44 -.15 .5 -.27Q.48 -.12 .38 -.09H-.38Q-.48 -.12 -.5 -.27Z" stroke="none"/><rect x="-0.38" y="0" width="0.76" height="0.12" fill-opacity="0.3"/><rect x="-0.1" y="-0.05" width="0.2" height="0.22" stroke="none"/><path d="M-.3 -.09V.38M.3 -.09V.38" fill="none"/><path d="M-.37 .35H-.23V.44H-.37ZM.23 .35H.37V.44H.23Z" stroke="none"/></g>
+<text x="-12" y="201" text-anchor="middle" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Chinatown</text>
+</g>
+<g id="lm-rate-field" data-name="Rate Field">
+<g transform="translate(4 220) scale(20.8)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.077" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M0 .4L-.495 -.095A.7 .7 0 0 1 .495 -.095Z" fill-opacity="0.3"/><path d="M0 .3L.15 .15L0 0L-.15 .15Z" stroke="none"/></g>
+<text x="-9.7" y="224.75" text-anchor="end" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Rate Field</text>
+</g>
+<g id="lm-uchicago" data-name="UChicago">
+<g transform="translate(215 264) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="227.85" y="267.12" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">UChicago</text>
+</g>
+<g id="lm-msi" data-name="Sci. &amp; Industry Museum">
+<g transform="translate(269 236) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.17L0 -.46L.5 -.17Z" stroke="none"/><path d="M-.33 -.08V.28M-.11 -.08V.28M.11 -.08V.28M.33 -.08V.28" fill="none"/><rect x="-0.5" y="0.32" width="1" height="0.12" stroke="none"/></g>
+<text x="256.15" y="233.81" text-anchor="end" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Sci. &amp; Industry<tspan x="256.15" dy="11">Museum</tspan></text>
+</g>
+</g>
+<text x="-991" y="-527" fill="#7A8590" font-size="34" font-weight="300" letter-spacing="1">Chicago &#8216;L&#8217;</text>
+<text x="-988" y="-502" fill="#7A8590" font-size="15" letter-spacing="2.4">THE LOOP</text>
+<text x="-987" y="-485" fill="#7A8590" font-size="9" letter-spacing="2.4">LIVE TRAIN MAP</text>
+<text x="290" y="-260" fill="#3B6A91" font-size="18" font-weight="300" letter-spacing="3">LAKE MICHIGAN</text>
+<g id="compass" pointer-events="none" transform="translate(486 -508)" fill="#5B6873" stroke="#5B6873" stroke-width=".9" stroke-linejoin="round">
+<path d="M0 -17L5.44 0H-5.44Z"/>
+<path d="M0 17L5.44 0H-5.44Z" fill="none"/>
+<text y="-21" text-anchor="middle" font-size="10" font-weight="500" stroke="none" letter-spacing=".5">N</text>
+</g>
+<g id="lines">
+<g id="line-Red" class="line" stroke="#C60C30" opacity="0.62">
+<path class="lane" d="M-59.1 -424.5L-59.1 -412L-59.1 -399.5L-59.1 -387L-59.1 -374.5L-59.1 -362L-59.1 -349.5L-59.1 -337L-59.1 -324.5L-59.1 -312L-59.1 -299.5L-59.1 -287L-59.1 -274.5L-59.1 -262L-59.1 -208L-59.1 -202.85Q-59.1 -197.7 -54.61 -195.17L-43.93 -189.16Q-28.76 -180.63 -12.52 -174.38L20.24 -161.79Q24.9 -159.99 24.9 -155L24.9 -150L24.9 -134L24.9 -123L24.9 -18L24.9 0L24.9 18L24.9 100L24.9 122L24.9 153L24.9 180L24.9 204L24.9 228L24.9 252L24.9 274L24.9 306L24.9 328L24.9 350"/>
+<path class="lane" d="M-64.9 -424.5L-64.9 -412L-64.9 -399.5L-64.9 -387L-64.9 -374.5L-64.9 -362L-64.9 -349.5L-64.9 -337L-64.9 -324.5L-64.9 -312L-64.9 -299.5L-64.9 -287L-64.9 -274.5L-64.9 -262L-64.9 -208L-64.9 -201.15Q-64.9 -194.3 -58.93 -190.95L-48.07 -184.84Q-31.24 -175.37 -13.21 -168.44L16.3 -157.09Q19.1 -156.01 19.1 -153L19.1 -150L19.1 -134L19.1 -123L19.1 -18L19.1 0L19.1 18L19.1 100L19.1 122L19.1 153L19.1 180L19.1 204L19.1 228L19.1 252L19.1 274L19.1 306L19.1 328L19.1 350"/>
+</g>
+<g id="line-Blue" class="line" stroke="#00A1DE" opacity="0.62">
+<path class="lane" d="M-900 -414.9L-820 -414.9L-740 -414.9L-660 -414.9L-580 -414.9L-561.96 -414.9Q-543.92 -414.9 -530.28 -403.08L-528.55 -401.58Q-513.18 -388.26 -496.92 -376.03L-495.4 -374.88Q-477.82 -361.65 -460.23 -348.42L-459.95 -348.21Q-442.37 -334.99 -424.79 -321.76L-424.5 -321.55Q-406.93 -308.32 -389.35 -295.09L-389.06 -294.87Q-371.48 -281.65 -353.9 -268.42L-353.62 -268.21Q-336.04 -254.99 -318.46 -241.76L-318.17 -241.54Q-300.59 -228.32 -283.01 -215.09L-282.73 -214.88Q-265.15 -201.65 -247.56 -188.42L-247.28 -188.21Q-229.7 -174.99 -212.12 -161.76L-209.92 -160.11Q-194.31 -148.35 -178.2 -137.28L-178.2 -137.28Q-162.1 -126.21 -148.73 -111.96L-147.42 -110.56Q-132.74 -94.9 -111.28 -94.9L-40 -94.9L-22.55 -94.9Q-5.1 -94.9 -5.1 -77.45L-5.1 -18L-5.1 0L-5.1 18L-5.1 100.9Q-5.1 122.9 -27.1 122.9L-50 122.9L-158 122.9L-194 122.9L-222 122.9L-285 122.9L-340 122.9L-390 122.9L-460 122.9L-515 122.9L-590 122.9L-640 122.9L-690 122.9L-740 122.9"/>
+<path class="lane" d="M-900 -409.1L-820 -409.1L-740 -409.1L-660 -409.1L-580 -409.1L-563.04 -409.1Q-546.08 -409.1 -533.27 -397.99L-531.45 -396.42Q-516.82 -383.74 -501.36 -372.1L-498.88 -370.24Q-481.3 -357.01 -463.72 -343.79L-463.44 -343.58Q-445.85 -330.35 -428.27 -317.12L-427.99 -316.91Q-410.41 -303.68 -392.83 -290.46L-392.54 -290.24Q-374.96 -277.01 -357.38 -263.79L-357.1 -263.58Q-339.52 -250.35 -321.94 -237.13L-321.65 -236.91Q-304.07 -223.68 -286.5 -210.45L-286.21 -210.24Q-268.63 -197.01 -251.05 -183.79L-250.77 -183.58Q-233.18 -170.35 -215.6 -157.12L-213.11 -155.24Q-197.69 -143.65 -181.8 -132.72L-181.8 -132.72Q-165.9 -121.79 -152.71 -107.71L-150.3 -105.15Q-135.26 -89.1 -113.26 -89.1L-40 -89.1L-25.45 -89.1Q-10.9 -89.1 -10.9 -74.55L-10.9 -18L-10.9 0L-10.9 18L-10.9 97.55Q-10.9 117.1 -30.45 117.1L-50 117.1L-158 117.1L-194 117.1L-222 117.1L-285 117.1L-340 117.1L-390 117.1L-460 117.1L-515 117.1L-590 117.1L-640 117.1L-690 117.1L-740 117.1"/>
+</g>
+<g id="line-Brn" class="line" stroke="#62361B" opacity="0.62">
+<path class="lane" d="M-380 -394.9L-344 -394.9L-308 -394.9L-272 -394.9L-236 -394.9L-200 -394.9L-171.55 -394.9Q-159.1 -394.9 -159.1 -382.45L-159.1 -370L-159.1 -350L-159.1 -330L-159.1 -324.81Q-159.1 -319.62 -154.68 -316.9L-146.76 -312.02Q-134.41 -304.43 -122.5 -296.18L-120.2 -294.59Q-108.52 -286.5 -95.81 -280.15L-88.37 -276.43Q-83.1 -273.79 -83.1 -267.9L-83.1 -262L-83.1 -244L-83.1 -226L-83.1 -208L-83.1 -186L-83.1 -162L-83.1 -140L-83.1 -123L-83.1 -44"/>
+<path class="lane" d="M-380 -389.1L-344 -389.1L-308 -389.1L-272 -389.1L-236 -389.1L-200 -389.1L-174.45 -389.1Q-164.9 -389.1 -164.9 -379.55L-164.9 -370L-164.9 -350L-164.9 -330L-164.9 -323.19Q-164.9 -316.38 -159.1 -312.81L-151.11 -307.89Q-137.59 -299.57 -124.53 -290.53L-121.86 -288.68Q-111.48 -281.5 -100.19 -275.85L-92.57 -272.04Q-88.9 -270.21 -88.9 -266.1L-88.9 -262L-88.9 -244L-88.9 -226L-88.9 -208L-88.9 -186L-88.9 -162L-88.9 -140L-88.9 -123L-88.9 -44"/>
+<path class="lane" d="M-77.95 -46.9L-40 -46.9L58 -46.9L77.95 -46.9Q88.9 -46.9 88.9 -35.95L88.9 -25L88.9 25L88.9 35.95Q88.9 46.9 77.95 46.9L60 46.9L-62 46.9L-77.95 46.9Q-88.9 46.9 -88.9 35.95L-88.9 25L-88.9 -25L-88.9 -35.95Q-88.9 -46.9 -77.95 -46.9Z"/>
+<path class="lane" d="M-75.05 -41.1L-40 -41.1L58 -41.1L75.05 -41.1Q83.1 -41.1 83.1 -33.05L83.1 -25L83.1 25L83.1 33.05Q83.1 41.1 75.05 41.1L60 41.1L-62 41.1L-75.05 41.1Q-83.1 41.1 -83.1 33.05L-83.1 25L-83.1 -25L-83.1 -33.05Q-83.1 -41.1 -75.05 -41.1Z"/>
+</g>
+<g id="line-G" class="line" stroke="#009B3A" opacity="0.62">
+<path class="lane" d="M-770 -82.9L-725 -82.9L-680 -82.9L-635 -82.9L-590 -82.9L-545 -82.9L-500 -82.9L-455 -82.9L-410 -82.9L-365 -82.9L-320 -82.9L-275 -82.9L-230 -82.9L-196 -82.9L-158 -82.9L-40 -82.9L58 -82.9L102.9 -82.9Q124.9 -82.9 124.9 -60.9L124.9 -25L124.9 25L124.9 122L124.9 163L124.9 185L124.9 202L124.9 219L124.9 236L124.9 252L124.9 270"/>
+<path class="lane" d="M-770 -77.1L-725 -77.1L-680 -77.1L-635 -77.1L-590 -77.1L-545 -77.1L-500 -77.1L-455 -77.1L-410 -77.1L-365 -77.1L-320 -77.1L-275 -77.1L-230 -77.1L-196 -77.1L-158 -77.1L-40 -77.1L58 -77.1L97.1 -77.1Q119.1 -77.1 119.1 -55.1L119.1 -25L119.1 25L119.1 122L119.1 163L119.1 185L119.1 202L119.1 219L119.1 236L119.1 252L119.1 270"/>
+<path class="lane" d="M124.9 270L124.9 281.45Q124.9 292.9 113.45 292.9L-30 292.9L-90 292.9"/>
+<path class="lane" d="M119.1 270L119.1 278.55Q119.1 287.1 110.55 287.1L-30 287.1L-90 287.1"/>
+<path class="lane" d="M124.9 270L124.9 278.55Q124.9 287.1 133.45 287.1L165 287.1L235 287.1"/>
+<path class="lane" d="M119.1 270L119.1 281.45Q119.1 292.9 130.55 292.9L165 292.9L235 292.9"/>
+</g>
+<g id="line-Org" class="line" stroke="#F9461C" opacity="0.62">
+<path class="lane" d="M-420.75 307.2L-352.08 288.89Q-330.83 283.22 -309.93 276.35L-281.89 267.14Q-260.99 260.27 -240.57 252.1L-226.57 246.5Q-206.14 238.33 -186.11 229.23L-151.2 213.36L-96.2 188.36L-61.3 172.5Q-41.27 163.39 -21.75 153.24L-10.28 147.28Q9.24 137.13 31.22 136.25L101.5 133.44Q107.1 133.21 107.1 127.61L107.1 122L107.1 114.37Q107.1 106.74 103.45 100.04L101.1 95.74Q95.1 84.74 95.1 72.21L95.1 56"/>
+<path class="lane" d="M-419.25 312.8L-350.43 294.45Q-329.17 288.78 -308.27 281.91L-279.91 272.59Q-259.01 265.73 -238.58 257.56L-224.29 251.84Q-203.86 243.67 -183.83 234.56L-148.8 218.64L-93.8 193.64L-58.76 177.71Q-38.73 168.61 -19.21 158.46L-8.76 153.02Q10.76 142.87 32.75 141.99L104.51 139.12Q112.9 138.79 112.9 130.39L112.9 122L112.9 113.63Q112.9 105.26 108.89 97.91L106.9 94.26Q100.9 83.26 100.9 70.73L100.9 56"/>
+<path class="lane" d="M83.95 58.9L60 58.9L-62 58.9L-83.95 58.9Q-100.9 58.9 -100.9 41.95L-100.9 25L-100.9 -25L-100.9 -41.95Q-100.9 -58.9 -83.95 -58.9L-40 -58.9L58 -58.9L83.95 -58.9Q100.9 -58.9 100.9 -41.95L100.9 -25L100.9 25L100.9 41.95Q100.9 58.9 83.95 58.9Z"/>
+<path class="lane" d="M81.05 53.1L60 53.1L-62 53.1L-81.05 53.1Q-95.1 53.1 -95.1 39.05L-95.1 25L-95.1 -25L-95.1 -39.05Q-95.1 -53.1 -81.05 -53.1L-40 -53.1L58 -53.1L81.05 -53.1Q95.1 -53.1 95.1 -39.05L95.1 -25L95.1 25L95.1 39.05Q95.1 53.1 81.05 53.1Z"/>
+</g>
+<g id="line-P" class="line" stroke="#522398" opacity="0.62">
+<path class="lane" d="M-71.1 -524.5L-71.1 -512L-71.1 -499.5L-71.1 -487L-71.1 -474.5L-71.1 -462L-71.1 -449.5L-71.1 -437L-71.1 -424.5"/>
+<path class="lane" d="M-76.9 -524.5L-76.9 -512L-76.9 -499.5L-76.9 -487L-76.9 -474.5L-76.9 -462L-76.9 -449.5L-76.9 -437L-76.9 -424.5"/>
+<path class="lane pexp" d="M-71.1 -424.5L-71.1 -299.5L-71.1 -262L-71.1 -244L-71.1 -226L-71.1 -208L-71.1 -186L-71.1 -162L-71.1 -140L-71.1 -123L-71.1 -32"/>
+<path class="lane pexp" d="M-76.9 -424.5L-76.9 -299.5L-76.9 -262L-76.9 -244L-76.9 -226L-76.9 -208L-76.9 -186L-76.9 -162L-76.9 -140L-76.9 -123L-76.9 -32"/>
+<path class="lane pexp" d="M-71.95 -34.9L-40 -34.9L58 -34.9L71.95 -34.9Q76.9 -34.9 76.9 -29.95L76.9 -25L76.9 25L76.9 29.95Q76.9 34.9 71.95 34.9L60 34.9L-62 34.9L-71.95 34.9Q-76.9 34.9 -76.9 29.95L-76.9 25L-76.9 -25L-76.9 -29.95Q-76.9 -34.9 -71.95 -34.9Z"/>
+<path class="lane pexp" d="M-69.05 -29.1L-40 -29.1L58 -29.1L69.05 -29.1Q71.1 -29.1 71.1 -27.05L71.1 -25L71.1 25L71.1 27.05Q71.1 29.1 69.05 29.1L60 29.1L-62 29.1L-69.05 29.1Q-71.1 29.1 -71.1 27.05L-71.1 25L-71.1 -25L-71.1 -27.05Q-71.1 -29.1 -69.05 -29.1Z"/>
+</g>
+<g id="line-Pink" class="line" stroke="#E27EA6" opacity="0.62">
+<path class="lane" d="M-640 207.1L-595 207.1L-550 207.1L-505 207.1L-460 207.1L-415 207.1L-370 207.1L-325 207.1L-280 207.1L-263.45 207.1Q-252.9 207.1 -252.9 196.55L-252.9 186L-252.9 160L-252.9 -59.45Q-252.9 -70.9 -241.45 -70.9L-230 -70.9L-196 -70.9L-158 -70.9L-110 -70.9"/>
+<path class="lane" d="M-640 212.9L-595 212.9L-550 212.9L-505 212.9L-460 212.9L-415 212.9L-370 212.9L-325 212.9L-280 212.9L-260.55 212.9Q-247.1 212.9 -247.1 199.45L-247.1 186L-247.1 160L-247.1 -56.55Q-247.1 -65.1 -238.55 -65.1L-230 -65.1L-196 -65.1L-158 -65.1L-110 -65.1"/>
+<path class="lane" d="M-90.9 -70.9L-40 -70.9L58 -70.9L90.9 -70.9Q112.9 -70.9 112.9 -48.9L112.9 -25L112.9 25L112.9 48.9Q112.9 70.9 90.9 70.9L60 70.9L-62 70.9L-90.9 70.9Q-112.9 70.9 -112.9 48.9L-112.9 25L-112.9 -25L-112.9 -48.9Q-112.9 -70.9 -90.9 -70.9Z"/>
+<path class="lane" d="M-87.05 -65.1L-40 -65.1L58 -65.1L87.05 -65.1Q107.1 -65.1 107.1 -45.05L107.1 -25L107.1 25L107.1 45.05Q107.1 65.1 87.05 65.1L60 65.1L-62 65.1L-87.05 65.1Q-107.1 65.1 -107.1 45.05L-107.1 25L-107.1 -25L-107.1 -45.05Q-107.1 -65.1 -87.05 -65.1Z"/>
+</g>
+<g id="line-Y" class="line" stroke="#F9E300" opacity="0.62">
+<path class="lane" d="M-268.55 -494.51L-249.62 -483.55Q-230.7 -472.6 -210.6 -463.98L-209.05 -463.32Q-188.82 -454.65 -168.83 -445.48L-143.62 -433.93Q-129.37 -427.4 -113.68 -427.4L-98 -427.4"/>
+<path class="lane" d="M-271.45 -489.49L-252.34 -478.43Q-233.3 -467.4 -213.08 -458.74L-211.4 -458.01Q-191.18 -449.35 -171.18 -440.18L-145.47 -428.4Q-130.63 -421.6 -114.32 -421.6L-98 -421.6"/>
+</g>
+</g>
+<g id="status"></g>
+<g id="segments" fill="none" stroke="none" visibility="hidden">
+<path id="segc-Blue-40010-40180" d="M-590 120L-640 120"/>
+<path id="seg-Blue-40010-40180-f" d="M-590 117.1L-640 117.1"/>
+<path id="seg-Blue-40010-40180-r" d="M-640 122.9L-590 122.9"/>
+<path id="segc-Blue-40010-40970" d="M-590 120L-515 120"/>
+<path id="seg-Blue-40010-40970-f" d="M-590 122.9L-515 122.9"/>
+<path id="seg-Blue-40010-40970-r" d="M-515 117.1L-590 117.1"/>
+<path id="segc-Blue-40060-41020" d="M-408.67 -306L-373.22 -279.33"/>
+<path id="seg-Blue-40060-41020-f" d="M-410.41 -303.68L-374.96 -277.01"/>
+<path id="seg-Blue-40060-41020-r" d="M-371.48 -281.65L-406.93 -308.32"/>
+<path id="segc-Blue-40060-41240" d="M-408.67 -306L-444.11 -332.67"/>
+<path id="seg-Blue-40060-41240-f" d="M-406.93 -308.32L-442.37 -334.99"/>
+<path id="seg-Blue-40060-41240-r" d="M-445.85 -330.35L-410.41 -303.68"/>
+<path id="segc-Blue-40070-40790" d="M-8 18L-8 0"/>
+<path id="seg-Blue-40070-40790-f" d="M-5.1 18L-5.1 0"/>
+<path id="seg-Blue-40070-40790-r" d="M-10.9 0L-10.9 18"/>
+<path id="segc-Blue-40070-41340" d="M-8 18L-8 99Q-8 120 -29 120L-50 120"/>
+<path id="seg-Blue-40070-41340-f" d="M-10.9 18L-10.9 97.55Q-10.9 117.1 -30.45 117.1L-50 117.1"/>
+<path id="seg-Blue-40070-41340-r" d="M-50 122.9L-27.1 122.9Q-5.1 122.9 -5.1 100.9L-5.1 18"/>
+<path id="segc-Blue-40180-40980" d="M-640 120L-690 120"/>
+<path id="seg-Blue-40180-40980-f" d="M-640 117.1L-690 117.1"/>
+<path id="seg-Blue-40180-40980-r" d="M-690 122.9L-640 122.9"/>
+<path id="segc-Blue-40220-40250" d="M-340 120L-390 120"/>
+<path id="seg-Blue-40220-40250-f" d="M-340 117.1L-390 117.1"/>
+<path id="seg-Blue-40220-40250-r" d="M-390 122.9L-340 122.9"/>
+<path id="segc-Blue-40220-40810" d="M-340 120L-285 120"/>
+<path id="seg-Blue-40220-40810-f" d="M-340 122.9L-285 122.9"/>
+<path id="seg-Blue-40220-40810-r" d="M-285 117.1L-340 117.1"/>
+<path id="segc-Blue-40230-40750" d="M-740 -412L-660 -412"/>
+<path id="seg-Blue-40230-40750-f" d="M-740 -409.1L-660 -409.1"/>
+<path id="seg-Blue-40230-40750-r" d="M-660 -414.9L-740 -414.9"/>
+<path id="segc-Blue-40230-40820" d="M-740 -412L-820 -412"/>
+<path id="seg-Blue-40230-40820-f" d="M-740 -414.9L-820 -414.9"/>
+<path id="seg-Blue-40230-40820-r" d="M-820 -409.1L-740 -409.1"/>
+<path id="segc-Blue-40250-40920" d="M-390 120L-460 120"/>
+<path id="seg-Blue-40250-40920-f" d="M-390 117.1L-460 117.1"/>
+<path id="seg-Blue-40250-40920-r" d="M-460 122.9L-390 122.9"/>
+<path id="segc-Blue-40320-40590" d="M-231.44 -172.67L-266.89 -199.33"/>
+<path id="seg-Blue-40320-40590-f" d="M-229.7 -174.99L-265.15 -201.65"/>
+<path id="seg-Blue-40320-40590-r" d="M-268.63 -197.01L-233.18 -170.35"/>
+<path id="segc-Blue-40320-41410" d="M-231.44 -172.67L-196 -146"/>
+<path id="seg-Blue-40320-41410-f" d="M-233.18 -170.35L-197.74 -143.68"/>
+<path id="seg-Blue-40320-41410-r" d="M-194.26 -148.32L-229.7 -174.99"/>
+<path id="segc-Blue-40350-40430" d="M-194 120L-158 120"/>
+<path id="seg-Blue-40350-40430-f" d="M-194 122.9L-158 122.9"/>
+<path id="seg-Blue-40350-40430-r" d="M-158 117.1L-194 117.1"/>
+<path id="segc-Blue-40350-40470" d="M-194 120L-222 120"/>
+<path id="seg-Blue-40350-40470-f" d="M-194 117.1L-222 117.1"/>
+<path id="seg-Blue-40350-40470-r" d="M-222 122.9L-194 122.9"/>
+<path id="segc-Blue-40370-40380" d="M-8 -18L-8 -76Q-8 -92 -24 -92L-40 -92"/>
+<path id="seg-Blue-40370-40380-f" d="M-5.1 -18L-5.1 -77.45Q-5.1 -94.9 -22.55 -94.9L-40 -94.9"/>
+<path id="seg-Blue-40370-40380-r" d="M-40 -89.1L-25.45 -89.1Q-10.9 -89.1 -10.9 -74.55L-10.9 -18"/>
+<path id="segc-Blue-40370-40790" d="M-8 -18L-8 0"/>
+<path id="seg-Blue-40370-40790-f" d="M-10.9 -18L-10.9 0"/>
+<path id="seg-Blue-40370-40790-r" d="M-5.1 0L-5.1 -18"/>
+<path id="segc-Blue-40380-40490" d="M-40 -92L-112.07 -92Q-134 -92 -149 -108L-164 -124"/>
+<path id="seg-Blue-40380-40490-f" d="M-40 -94.9L-111.44 -94.9Q-132.74 -94.9 -147.31 -110.44L-161.88 -125.98"/>
+<path id="seg-Blue-40380-40490-r" d="M-166.12 -122.02L-150.3 -105.15Q-135.26 -89.1 -113.26 -89.1L-40 -89.1"/>
+<path id="segc-Blue-40390-40980" d="M-740 120L-690 120"/>
+<path id="seg-Blue-40390-40980-f" d="M-740 122.9L-690 122.9"/>
+<path id="seg-Blue-40390-40980-r" d="M-690 117.1L-740 117.1"/>
+<path id="segc-Blue-40430-41340" d="M-158 120L-50 120"/>
+<path id="seg-Blue-40430-41340-f" d="M-158 122.9L-50 122.9"/>
+<path id="seg-Blue-40430-41340-r" d="M-50 117.1L-158 117.1"/>
+<path id="segc-Blue-40470-40810" d="M-222 120L-285 120"/>
+<path id="seg-Blue-40470-40810-f" d="M-222 117.1L-285 117.1"/>
+<path id="seg-Blue-40470-40810-r" d="M-285 122.9L-222 122.9"/>
+<path id="segc-Blue-40490-41410" d="M-164 -124L-196 -146"/>
+<path id="seg-Blue-40490-41410-f" d="M-162.36 -126.39L-194.36 -148.39"/>
+<path id="seg-Blue-40490-41410-r" d="M-197.64 -143.61L-165.64 -121.61"/>
+<path id="segc-Blue-40550-41240" d="M-479.56 -359.33L-444.11 -332.67"/>
+<path id="seg-Blue-40550-41240-f" d="M-481.3 -357.01L-445.85 -330.35"/>
+<path id="seg-Blue-40550-41240-r" d="M-442.37 -334.99L-477.82 -361.65"/>
+<path id="segc-Blue-40550-41330" d="M-479.56 -359.33L-515 -386"/>
+<path id="seg-Blue-40550-41330-f" d="M-477.82 -361.65L-513.26 -388.32"/>
+<path id="seg-Blue-40550-41330-r" d="M-516.74 -383.68L-481.3 -357.01"/>
+<path id="segc-Blue-40570-40670" d="M-337.78 -252.67L-302.33 -226"/>
+<path id="seg-Blue-40570-40670-f" d="M-339.52 -250.35L-304.07 -223.68"/>
+<path id="seg-Blue-40570-40670-r" d="M-300.59 -228.32L-336.04 -254.99"/>
+<path id="segc-Blue-40570-41020" d="M-337.78 -252.67L-373.22 -279.33"/>
+<path id="seg-Blue-40570-41020-f" d="M-336.04 -254.99L-371.48 -281.65"/>
+<path id="seg-Blue-40570-41020-r" d="M-374.96 -277.01L-339.52 -250.35"/>
+<path id="segc-Blue-40590-40670" d="M-266.89 -199.33L-302.33 -226"/>
+<path id="seg-Blue-40590-40670-f" d="M-265.15 -201.65L-300.59 -228.32"/>
+<path id="seg-Blue-40590-40670-r" d="M-304.07 -223.68L-268.63 -197.01"/>
+<path id="segc-Blue-40750-41280" d="M-660 -412L-580 -412"/>
+<path id="seg-Blue-40750-41280-f" d="M-660 -409.1L-580 -409.1"/>
+<path id="seg-Blue-40750-41280-r" d="M-580 -414.9L-660 -414.9"/>
+<path id="segc-Blue-40820-40890" d="M-820 -412L-900 -412"/>
+<path id="seg-Blue-40820-40890-f" d="M-820 -414.9L-900 -414.9"/>
+<path id="seg-Blue-40820-40890-r" d="M-900 -409.1L-820 -409.1"/>
+<path id="segc-Blue-40920-40970" d="M-460 120L-515 120"/>
+<path id="seg-Blue-40920-40970-f" d="M-460 117.1L-515 117.1"/>
+<path id="seg-Blue-40920-40970-r" d="M-515 122.9L-460 122.9"/>
+<path id="segc-Blue-41280-41330" d="M-580 -412L-562.5 -412Q-545 -412 -531.78 -400.54L-515 -386"/>
+<path id="seg-Blue-41280-41330-f" d="M-580 -409.1L-563.04 -409.1Q-546.08 -409.1 -533.27 -397.99L-516.9 -383.81"/>
+<path id="seg-Blue-41280-41330-r" d="M-513.1 -388.19L-530.28 -403.08Q-543.92 -414.9 -561.96 -414.9L-580 -414.9"/>
+<path id="segc-Brn-40040-40160" d="M-86 25L-86 34.5Q-86 44 -76.5 44L-62 44"/>
+<path id="seg-Brn-40040-40160-f" d="M-88.9 25L-88.9 35.95Q-88.9 46.9 -77.95 46.9L-62 46.9"/>
+<path id="seg-Brn-40040-40160-r" d="M-62 41.1L-75.05 41.1Q-83.1 41.1 -83.1 33.05L-83.1 25"/>
+<path id="segc-Brn-40040-40730" d="M-86 25L-86 -25"/>
+<path id="seg-Brn-40040-40730-f" d="M-83.1 25L-83.1 -25"/>
+<path id="seg-Brn-40040-40730-r" d="M-88.9 -25L-88.9 25"/>
+<path id="segc-Brn-40090-41480" d="M-200 -392L-236 -392"/>
+<path id="seg-Brn-40090-41480-f" d="M-200 -394.9L-236 -394.9"/>
+<path id="seg-Brn-40090-41480-r" d="M-236 -389.1L-200 -389.1"/>
+<path id="segc-Brn-40090-41500" d="M-200 -392L-173 -392Q-162 -392 -162 -381L-162 -370"/>
+<path id="seg-Brn-40090-41500-f" d="M-200 -389.1L-174.45 -389.1Q-164.9 -389.1 -164.9 -379.55L-164.9 -370"/>
+<path id="seg-Brn-40090-41500-r" d="M-159.1 -370L-159.1 -382.45Q-159.1 -394.9 -171.55 -394.9L-200 -394.9"/>
+<path id="segc-Brn-40160-40850" d="M-62 44L60 44"/>
+<path id="seg-Brn-40160-40850-f" d="M-62 46.9L60 46.9"/>
+<path id="seg-Brn-40160-40850-r" d="M60 41.1L-62 41.1"/>
+<path id="segc-Brn-40260-40380" d="M58 -44L-40 -44"/>
+<path id="seg-Brn-40260-40380-f" d="M58 -46.9L-40 -46.9"/>
+<path id="seg-Brn-40260-40380-r" d="M-40 -41.1L58 -41.1"/>
+<path id="segc-Brn-40260-41700" d="M58 -44L76.5 -44Q86 -44 86 -34.5L86 -25"/>
+<path id="seg-Brn-40260-41700-f" d="M58 -41.1L75.05 -41.1Q83.1 -41.1 83.1 -33.05L83.1 -25"/>
+<path id="seg-Brn-40260-41700-r" d="M88.9 -25L88.9 -35.95Q88.9 -46.9 77.95 -46.9L58 -46.9"/>
+<path id="segc-Brn-40360-41310" d="M-110 -284L-136 -302"/>
+<path id="seg-Brn-40360-41310-f" d="M-108.35 -286.38L-134.35 -304.38"/>
+<path id="seg-Brn-40360-41310-r" d="M-137.65 -299.62L-111.65 -281.62"/>
+<path id="segc-Brn-40360-41320" d="M-110 -284L-90.47 -274.24Q-86 -272 -86 -267L-86 -262"/>
+<path id="seg-Brn-40360-41320-f" d="M-111.3 -281.41L-92.57 -272.04Q-88.9 -270.21 -88.9 -266.1L-88.9 -262"/>
+<path id="seg-Brn-40360-41320-r" d="M-83.1 -262L-83.1 -267.9Q-83.1 -273.79 -88.37 -276.43L-108.7 -286.59"/>
+<path id="segc-Brn-40380-40460" d="M-40 -44L-64 -44Q-86 -44 -86 -66L-86 -123"/>
+<path id="seg-Brn-40380-40460-f" d="M-40 -46.9L-61.55 -46.9Q-83.1 -46.9 -83.1 -68.45L-83.1 -123"/>
+<path id="seg-Brn-40380-40460-r" d="M-88.9 -123L-88.9 -63.1Q-88.9 -41.1 -66.9 -41.1L-40 -41.1"/>
+<path id="segc-Brn-40380-40730" d="M-40 -44L-76.5 -44Q-86 -44 -86 -34.5L-86 -25"/>
+<path id="seg-Brn-40380-40730-f" d="M-40 -46.9L-77.95 -46.9Q-88.9 -46.9 -88.9 -35.95L-88.9 -25"/>
+<path id="seg-Brn-40380-40730-r" d="M-83.1 -25L-83.1 -33.05Q-83.1 -41.1 -75.05 -41.1L-40 -41.1"/>
+<path id="segc-Brn-40460-40710" d="M-86 -123L-86 -140"/>
+<path id="seg-Brn-40460-40710-f" d="M-83.1 -123L-83.1 -140"/>
+<path id="seg-Brn-40460-40710-r" d="M-88.9 -140L-88.9 -123"/>
+<path id="segc-Brn-40460-40730" d="M-86 -123L-86 -44L-86 -25"/>
+<path id="seg-Brn-40460-40730-f" d="M-88.9 -123L-88.9 -44L-88.9 -25"/>
+<path id="seg-Brn-40460-40730-r" d="M-83.1 -25L-83.1 -44L-83.1 -123"/>
+<path id="segc-Brn-40530-41210" d="M-86 -226L-86 -244"/>
+<path id="seg-Brn-40530-41210-f" d="M-83.1 -226L-83.1 -244"/>
+<path id="seg-Brn-40530-41210-r" d="M-88.9 -244L-88.9 -226"/>
+<path id="segc-Brn-40530-41220" d="M-86 -226L-86 -208"/>
+<path id="seg-Brn-40530-41220-f" d="M-88.9 -226L-88.9 -208"/>
+<path id="seg-Brn-40530-41220-r" d="M-83.1 -208L-83.1 -226"/>
+<path id="segc-Brn-40660-40800" d="M-86 -186L-86 -162"/>
+<path id="seg-Brn-40660-40800-f" d="M-88.9 -186L-88.9 -162"/>
+<path id="seg-Brn-40660-40800-r" d="M-83.1 -162L-83.1 -186"/>
+<path id="segc-Brn-40660-41220" d="M-86 -186L-86 -208"/>
+<path id="seg-Brn-40660-41220-f" d="M-83.1 -186L-83.1 -208"/>
+<path id="seg-Brn-40660-41220-r" d="M-88.9 -208L-88.9 -186"/>
+<path id="segc-Brn-40680-40850" d="M86 25L86 34.5Q86 44 76.5 44L60 44"/>
+<path id="seg-Brn-40680-40850-f" d="M83.1 25L83.1 33.05Q83.1 41.1 75.05 41.1L60 41.1"/>
+<path id="seg-Brn-40680-40850-r" d="M60 46.9L77.95 46.9Q88.9 46.9 88.9 35.95L88.9 25"/>
+<path id="segc-Brn-40680-41700" d="M86 25L86 -25"/>
+<path id="seg-Brn-40680-41700-f" d="M88.9 25L88.9 -25"/>
+<path id="seg-Brn-40680-41700-r" d="M83.1 -25L83.1 25"/>
+<path id="segc-Brn-40710-40800" d="M-86 -140L-86 -162"/>
+<path id="seg-Brn-40710-40800-f" d="M-83.1 -140L-83.1 -162"/>
+<path id="seg-Brn-40710-40800-r" d="M-88.9 -162L-88.9 -140"/>
+<path id="segc-Brn-40870-41010" d="M-308 -392L-272 -392"/>
+<path id="seg-Brn-40870-41010-f" d="M-308 -389.1L-272 -389.1"/>
+<path id="seg-Brn-40870-41010-r" d="M-272 -394.9L-308 -394.9"/>
+<path id="segc-Brn-40870-41180" d="M-308 -392L-344 -392"/>
+<path id="seg-Brn-40870-41180-f" d="M-308 -394.9L-344 -394.9"/>
+<path id="seg-Brn-40870-41180-r" d="M-344 -389.1L-308 -389.1"/>
+<path id="segc-Brn-41010-41480" d="M-272 -392L-236 -392"/>
+<path id="seg-Brn-41010-41480-f" d="M-272 -389.1L-236 -389.1"/>
+<path id="seg-Brn-41010-41480-r" d="M-236 -394.9L-272 -394.9"/>
+<path id="segc-Brn-41180-41290" d="M-344 -392L-380 -392"/>
+<path id="seg-Brn-41180-41290-f" d="M-344 -394.9L-380 -394.9"/>
+<path id="seg-Brn-41180-41290-r" d="M-380 -389.1L-344 -389.1"/>
+<path id="segc-Brn-41210-41320" d="M-86 -244L-86 -262"/>
+<path id="seg-Brn-41210-41320-f" d="M-83.1 -244L-83.1 -262"/>
+<path id="seg-Brn-41210-41320-r" d="M-88.9 -262L-88.9 -244"/>
+<path id="segc-Brn-41310-41440" d="M-136 -302L-156.89 -314.86Q-162 -318 -162 -324L-162 -330"/>
+<path id="seg-Brn-41310-41440-f" d="M-134.48 -304.47L-154.68 -316.9Q-159.1 -319.62 -159.1 -324.81L-159.1 -330"/>
+<path id="seg-Brn-41310-41440-r" d="M-164.9 -330L-164.9 -323.19Q-164.9 -316.38 -159.1 -312.81L-137.52 -299.53"/>
+<path id="segc-Brn-41440-41460" d="M-162 -330L-162 -350"/>
+<path id="seg-Brn-41440-41460-f" d="M-159.1 -330L-159.1 -350"/>
+<path id="seg-Brn-41440-41460-r" d="M-164.9 -350L-164.9 -330"/>
+<path id="segc-Brn-41460-41500" d="M-162 -350L-162 -370"/>
+<path id="seg-Brn-41460-41500-f" d="M-159.1 -350L-159.1 -370"/>
+<path id="seg-Brn-41460-41500-r" d="M-164.9 -370L-164.9 -350"/>
+<path id="segc-G-40020-41350" d="M-770 -80L-725 -80"/>
+<path id="seg-G-40020-41350-f" d="M-770 -77.1L-725 -77.1"/>
+<path id="seg-G-40020-41350-r" d="M-725 -82.9L-770 -82.9"/>
+<path id="segc-G-40030-40480" d="M-455 -80L-500 -80"/>
+<path id="seg-G-40030-40480-f" d="M-455 -82.9L-500 -82.9"/>
+<path id="seg-G-40030-40480-r" d="M-500 -77.1L-455 -77.1"/>
+<path id="segc-G-40030-41670" d="M-455 -80L-410 -80"/>
+<path id="seg-G-40030-41670-f" d="M-455 -77.1L-410 -77.1"/>
+<path id="seg-G-40030-41670-r" d="M-410 -82.9L-455 -82.9"/>
+<path id="segc-G-40130-40510" d="M122 252L122 270"/>
+<path id="seg-G-40130-40510-f" d="M119.1 252L119.1 270"/>
+<path id="seg-G-40130-40510-r" d="M124.9 270L124.9 252"/>
+<path id="segc-G-40130-41080" d="M122 252L122 236"/>
+<path id="seg-G-40130-41080-f" d="M124.9 252L124.9 236"/>
+<path id="seg-G-40130-41080-r" d="M119.1 236L119.1 252"/>
+<path id="segc-G-40170-41510" d="M-230 -80L-196 -80"/>
+<path id="seg-G-40170-41510-f" d="M-230 -77.1L-196 -77.1"/>
+<path id="seg-G-40170-41510-r" d="M-196 -82.9L-230 -82.9"/>
+<path id="segc-G-40170-41710" d="M-230 -80L-275 -80"/>
+<path id="seg-G-40170-41710-f" d="M-230 -82.9L-275 -82.9"/>
+<path id="seg-G-40170-41710-r" d="M-275 -77.1L-230 -77.1"/>
+<path id="segc-G-40260-40380" d="M58 -80L-40 -80"/>
+<path id="seg-G-40260-40380-f" d="M58 -82.9L-40 -82.9"/>
+<path id="seg-G-40260-40380-r" d="M-40 -77.1L58 -77.1"/>
+<path id="segc-G-40260-41700" d="M58 -80L100 -80Q122 -80 122 -58L122 -25"/>
+<path id="seg-G-40260-41700-f" d="M58 -77.1L97.1 -77.1Q119.1 -77.1 119.1 -55.1L119.1 -25"/>
+<path id="seg-G-40260-41700-r" d="M124.9 -25L124.9 -60.9Q124.9 -82.9 102.9 -82.9L58 -82.9"/>
+<path id="segc-G-40280-40700" d="M-590 -80L-545 -80"/>
+<path id="seg-G-40280-40700-f" d="M-590 -77.1L-545 -77.1"/>
+<path id="seg-G-40280-40700-r" d="M-545 -82.9L-590 -82.9"/>
+<path id="segc-G-40280-41260" d="M-590 -80L-635 -80"/>
+<path id="seg-G-40280-41260-f" d="M-590 -82.9L-635 -82.9"/>
+<path id="seg-G-40280-41260-r" d="M-635 -77.1L-590 -77.1"/>
+<path id="segc-G-40290-40940" d="M-90 290L-30 290"/>
+<path id="seg-G-40290-40940-f" d="M-90 292.9L-30 292.9"/>
+<path id="seg-G-40290-40940-r" d="M-30 287.1L-90 287.1"/>
+<path id="segc-G-40300-41120" d="M122 202L122 185"/>
+<path id="seg-G-40300-41120-f" d="M124.9 202L124.9 185"/>
+<path id="seg-G-40300-41120-r" d="M119.1 185L119.1 202"/>
+<path id="segc-G-40300-41270" d="M122 202L122 219"/>
+<path id="seg-G-40300-41270-f" d="M119.1 202L119.1 219"/>
+<path id="seg-G-40300-41270-r" d="M124.9 219L124.9 202"/>
+<path id="segc-G-40380-41160" d="M-40 -80L-158 -80"/>
+<path id="seg-G-40380-41160-f" d="M-40 -82.9L-158 -82.9"/>
+<path id="seg-G-40380-41160-r" d="M-158 -77.1L-40 -77.1"/>
+<path id="segc-G-40480-40700" d="M-500 -80L-545 -80"/>
+<path id="seg-G-40480-40700-f" d="M-500 -82.9L-545 -82.9"/>
+<path id="seg-G-40480-40700-r" d="M-545 -77.1L-500 -77.1"/>
+<path id="segc-G-40510-40940" d="M122 270L122 280Q122 290 112 290L-30 290"/>
+<path id="seg-G-40510-40940-f" d="M119.1 270L119.1 278.55Q119.1 287.1 110.55 287.1L-30 287.1"/>
+<path id="seg-G-40510-40940-r" d="M-30 292.9L113.45 292.9Q124.9 292.9 124.9 281.45L124.9 270"/>
+<path id="segc-G-40510-41140" d="M122 270L122 280Q122 290 132 290L165 290"/>
+<path id="seg-G-40510-41140-f" d="M119.1 270L119.1 281.45Q119.1 292.9 130.55 292.9L165 292.9"/>
+<path id="seg-G-40510-41140-r" d="M165 287.1L133.45 287.1Q124.9 287.1 124.9 278.55L124.9 270"/>
+<path id="segc-G-40610-41260" d="M-680 -80L-635 -80"/>
+<path id="seg-G-40610-41260-f" d="M-680 -77.1L-635 -77.1"/>
+<path id="seg-G-40610-41260-r" d="M-635 -82.9L-680 -82.9"/>
+<path id="segc-G-40610-41350" d="M-680 -80L-725 -80"/>
+<path id="seg-G-40610-41350-f" d="M-680 -82.9L-725 -82.9"/>
+<path id="seg-G-40610-41350-r" d="M-725 -77.1L-680 -77.1"/>
+<path id="segc-G-40680-41400" d="M122 25L122 122"/>
+<path id="seg-G-40680-41400-f" d="M119.1 25L119.1 122"/>
+<path id="seg-G-40680-41400-r" d="M124.9 122L124.9 25"/>
+<path id="segc-G-40680-41700" d="M122 25L122 -25"/>
+<path id="seg-G-40680-41700-f" d="M124.9 25L124.9 -25"/>
+<path id="seg-G-40680-41700-r" d="M119.1 -25L119.1 25"/>
+<path id="segc-G-40720-41140" d="M235 290L165 290"/>
+<path id="seg-G-40720-41140-f" d="M235 287.1L165 287.1"/>
+<path id="seg-G-40720-41140-r" d="M165 292.9L235 292.9"/>
+<path id="segc-G-41070-41360" d="M-365 -80L-320 -80"/>
+<path id="seg-G-41070-41360-f" d="M-365 -77.1L-320 -77.1"/>
+<path id="seg-G-41070-41360-r" d="M-320 -82.9L-365 -82.9"/>
+<path id="segc-G-41070-41670" d="M-365 -80L-410 -80"/>
+<path id="seg-G-41070-41670-f" d="M-365 -82.9L-410 -82.9"/>
+<path id="seg-G-41070-41670-r" d="M-410 -77.1L-365 -77.1"/>
+<path id="segc-G-41080-41270" d="M122 236L122 219"/>
+<path id="seg-G-41080-41270-f" d="M124.9 236L124.9 219"/>
+<path id="seg-G-41080-41270-r" d="M119.1 219L119.1 236"/>
+<path id="segc-G-41120-41690" d="M122 185L122 163"/>
+<path id="seg-G-41120-41690-f" d="M124.9 185L124.9 163"/>
+<path id="seg-G-41120-41690-r" d="M119.1 163L119.1 185"/>
+<path id="segc-G-41160-41510" d="M-158 -80L-196 -80"/>
+<path id="seg-G-41160-41510-f" d="M-158 -82.9L-196 -82.9"/>
+<path id="seg-G-41160-41510-r" d="M-196 -77.1L-158 -77.1"/>
+<path id="segc-G-41360-41710" d="M-320 -80L-275 -80"/>
+<path id="seg-G-41360-41710-f" d="M-320 -77.1L-275 -77.1"/>
+<path id="seg-G-41360-41710-r" d="M-275 -82.9L-320 -82.9"/>
+<path id="segc-G-41400-41690" d="M122 122L122 163"/>
+<path id="seg-G-41400-41690-f" d="M119.1 122L119.1 163"/>
+<path id="seg-G-41400-41690-r" d="M124.9 163L124.9 122"/>
+<path id="segc-Org-40040-40160" d="M-98 25L-98 40.5Q-98 56 -82.5 56L-62 56"/>
+<path id="seg-Org-40040-40160-f" d="M-100.9 25L-100.9 41.95Q-100.9 58.9 -83.95 58.9L-62 58.9"/>
+<path id="seg-Org-40040-40160-r" d="M-62 53.1L-81.05 53.1Q-95.1 53.1 -95.1 39.05L-95.1 25"/>
+<path id="segc-Org-40040-40730" d="M-98 25L-98 -25"/>
+<path id="seg-Org-40040-40730-f" d="M-95.1 25L-95.1 -25"/>
+<path id="seg-Org-40040-40730-r" d="M-100.9 -25L-100.9 25"/>
+<path id="segc-Org-40120-40310" d="M-150 216L-205 241"/>
+<path id="seg-Org-40120-40310-f" d="M-151.2 213.36L-206.2 238.36"/>
+<path id="seg-Org-40120-40310-r" d="M-203.8 243.64L-148.8 218.64"/>
+<path id="segc-Org-40120-41060" d="M-150 216L-95 191"/>
+<path id="seg-Org-40120-41060-f" d="M-148.8 218.64L-93.8 193.64"/>
+<path id="seg-Org-40120-41060-r" d="M-96.2 188.36L-151.2 213.36"/>
+<path id="segc-Org-40160-40850" d="M-62 56L60 56"/>
+<path id="seg-Org-40160-40850-f" d="M-62 58.9L60 58.9"/>
+<path id="seg-Org-40160-40850-r" d="M60 53.1L-62 53.1"/>
+<path id="segc-Org-40260-40380" d="M58 -56L-40 -56"/>
+<path id="seg-Org-40260-40380-f" d="M58 -58.9L-40 -58.9"/>
+<path id="seg-Org-40260-40380-r" d="M-40 -53.1L58 -53.1"/>
+<path id="segc-Org-40260-41700" d="M58 -56L82.5 -56Q98 -56 98 -40.5L98 -25"/>
+<path id="seg-Org-40260-41700-f" d="M58 -53.1L81.05 -53.1Q95.1 -53.1 95.1 -39.05L95.1 -25"/>
+<path id="seg-Org-40260-41700-r" d="M100.9 -25L100.9 -41.95Q100.9 -58.9 83.95 -58.9L58 -58.9"/>
+<path id="segc-Org-40310-41150" d="M-205 241L-260 263"/>
+<path id="seg-Org-40310-41150-f" d="M-206.08 238.31L-261.08 260.31"/>
+<path id="seg-Org-40310-41150-r" d="M-258.92 265.69L-203.92 243.69"/>
+<path id="segc-Org-40380-40730" d="M-40 -56L-82.5 -56Q-98 -56 -98 -40.5L-98 -25"/>
+<path id="seg-Org-40380-40730-f" d="M-40 -58.9L-83.95 -58.9Q-100.9 -58.9 -100.9 -41.95L-100.9 -25"/>
+<path id="seg-Org-40380-40730-r" d="M-95.1 -25L-95.1 -39.05Q-95.1 -53.1 -81.05 -53.1L-40 -53.1"/>
+<path id="segc-Org-40680-40850" d="M98 25L98 40.5Q98 56 82.5 56L60 56"/>
+<path id="seg-Org-40680-40850-f" d="M95.1 25L95.1 39.05Q95.1 53.1 81.05 53.1L60 53.1"/>
+<path id="seg-Org-40680-40850-r" d="M60 58.9L83.95 58.9Q100.9 58.9 100.9 41.95L100.9 25"/>
+<path id="segc-Org-40680-41400" d="M98 25L98 56L98 71.47Q98 84 104 95L106.17 98.98Q110 106 110 114L110 122"/>
+<path id="seg-Org-40680-41400-f" d="M95.1 25L95.1 56L95.1 72.21Q95.1 84.74 101.1 95.74L103.45 100.04Q107.1 106.74 107.1 114.37L107.1 122"/>
+<path id="seg-Org-40680-41400-r" d="M112.9 122L112.9 113.63Q112.9 105.26 108.89 97.91L106.9 94.26Q100.9 83.26 100.9 70.73L100.9 56L100.9 25"/>
+<path id="segc-Org-40680-41700" d="M98 25L98 -25"/>
+<path id="seg-Org-40680-41700-f" d="M100.9 25L100.9 -25"/>
+<path id="seg-Org-40680-41700-r" d="M95.1 -25L95.1 25"/>
+<path id="segc-Org-40850-41400" d="M60 56L84 56Q98 56 98 70L98 71.47Q98 84 104 95L106.17 98.98Q110 106 110 114L110 122"/>
+<path id="seg-Org-40850-41400-f" d="M60 58.9L82.18 58.9Q95.1 58.9 95.1 71.82L95.1 72.21Q95.1 84.74 101.1 95.74L103.45 100.04Q107.1 106.74 107.1 114.37L107.1 122"/>
+<path id="seg-Org-40850-41400-r" d="M112.9 122L112.9 113.63Q112.9 105.26 108.89 97.91L106.9 94.26Q100.9 83.26 100.9 70.73L100.9 68.18Q100.9 53.1 85.82 53.1L60 53.1"/>
+<path id="segc-Org-40930-40960" d="M-420 310L-330 286"/>
+<path id="seg-Org-40930-40960-f" d="M-419.25 312.8L-329.25 288.8"/>
+<path id="seg-Org-40930-40960-r" d="M-330.75 283.2L-420.75 307.2"/>
+<path id="segc-Org-40960-41150" d="M-330 286L-260 263"/>
+<path id="seg-Org-40960-41150-f" d="M-329.09 288.76L-259.09 265.76"/>
+<path id="seg-Org-40960-41150-r" d="M-260.91 260.24L-330.91 283.24"/>
+<path id="segc-Org-41060-41130" d="M-95 191L-40 166"/>
+<path id="seg-Org-41060-41130-f" d="M-93.8 193.64L-38.8 168.64"/>
+<path id="seg-Org-41060-41130-r" d="M-41.2 163.36L-96.2 188.36"/>
+<path id="segc-Org-41130-41400" d="M-40 166L-9.52 150.15Q10 140 31.98 139.12L103.01 136.28Q110 136 110 129L110 122"/>
+<path id="seg-Org-41130-41400-f" d="M-38.66 168.57L-8.76 153.02Q10.76 142.87 32.75 141.99L104.51 139.12Q112.9 138.79 112.9 130.39L112.9 122"/>
+<path id="seg-Org-41130-41400-r" d="M107.1 122L107.1 127.61Q107.1 133.21 101.5 133.44L31.22 136.25Q9.24 137.13 -10.28 147.28L-41.34 163.43"/>
+<path class="pexp" id="segc-P-40040-40160" d="M-74 25L-74 28.5Q-74 32 -70.5 32L-62 32"/>
+<path class="pexp" id="seg-P-40040-40160-f" d="M-76.9 25L-76.9 29.95Q-76.9 34.9 -71.95 34.9L-62 34.9"/>
+<path class="pexp" id="seg-P-40040-40160-r" d="M-62 29.1L-69.05 29.1Q-71.1 29.1 -71.1 27.05L-71.1 25"/>
+<path class="pexp" id="segc-P-40040-40730" d="M-74 25L-74 -25"/>
+<path class="pexp" id="seg-P-40040-40730-f" d="M-71.1 25L-71.1 -25"/>
+<path class="pexp" id="seg-P-40040-40730-r" d="M-76.9 -25L-76.9 25"/>
+<path id="segc-P-40050-40520" d="M-74 -474.5L-74 -487"/>
+<path id="seg-P-40050-40520-f" d="M-71.1 -474.5L-71.1 -487"/>
+<path id="seg-P-40050-40520-r" d="M-76.9 -487L-76.9 -474.5"/>
+<path id="segc-P-40050-40690" d="M-74 -474.5L-74 -462"/>
+<path id="seg-P-40050-40690-f" d="M-76.9 -474.5L-76.9 -462"/>
+<path id="seg-P-40050-40690-r" d="M-71.1 -462L-71.1 -474.5"/>
+<path class="pexp" id="segc-P-40160-40850" d="M-62 32L60 32"/>
+<path class="pexp" id="seg-P-40160-40850-f" d="M-62 34.9L60 34.9"/>
+<path class="pexp" id="seg-P-40160-40850-r" d="M60 29.1L-62 29.1"/>
+<path class="pexp" id="segc-P-40260-40380" d="M58 -32L-40 -32"/>
+<path class="pexp" id="seg-P-40260-40380-f" d="M58 -34.9L-40 -34.9"/>
+<path class="pexp" id="seg-P-40260-40380-r" d="M-40 -29.1L58 -29.1"/>
+<path class="pexp" id="segc-P-40260-41700" d="M58 -32L70.5 -32Q74 -32 74 -28.5L74 -25"/>
+<path class="pexp" id="seg-P-40260-41700-f" d="M58 -29.1L69.05 -29.1Q71.1 -29.1 71.1 -27.05L71.1 -25"/>
+<path class="pexp" id="seg-P-40260-41700-r" d="M76.9 -25L76.9 -29.95Q76.9 -34.9 71.95 -34.9L58 -34.9"/>
+<path id="segc-P-40270-40690" d="M-74 -449.5L-74 -462"/>
+<path id="seg-P-40270-40690-f" d="M-71.1 -449.5L-71.1 -462"/>
+<path id="seg-P-40270-40690-r" d="M-76.9 -462L-76.9 -449.5"/>
+<path id="segc-P-40270-40840" d="M-74 -449.5L-74 -437"/>
+<path id="seg-P-40270-40840-f" d="M-76.9 -449.5L-76.9 -437"/>
+<path id="seg-P-40270-40840-r" d="M-71.1 -437L-71.1 -449.5"/>
+<path class="pexp" id="segc-P-40380-40460" d="M-40 -32L-57 -32Q-74 -32 -74 -49L-74 -123"/>
+<path class="pexp" id="seg-P-40380-40460-f" d="M-40 -34.9L-55.55 -34.9Q-71.1 -34.9 -71.1 -50.45L-71.1 -123"/>
+<path class="pexp" id="seg-P-40380-40460-r" d="M-76.9 -123L-76.9 -47.55Q-76.9 -29.1 -58.45 -29.1L-40 -29.1"/>
+<path class="pexp" id="segc-P-40380-40730" d="M-40 -32L-70.5 -32Q-74 -32 -74 -28.5L-74 -25"/>
+<path class="pexp" id="seg-P-40380-40730-f" d="M-40 -34.9L-71.95 -34.9Q-76.9 -34.9 -76.9 -29.95L-76.9 -25"/>
+<path class="pexp" id="seg-P-40380-40730-r" d="M-71.1 -25L-71.1 -27.05Q-71.1 -29.1 -69.05 -29.1L-40 -29.1"/>
+<path id="segc-P-40400-40520" d="M-74 -499.5L-74 -487"/>
+<path id="seg-P-40400-40520-f" d="M-76.9 -499.5L-76.9 -487"/>
+<path id="seg-P-40400-40520-r" d="M-71.1 -487L-71.1 -499.5"/>
+<path id="segc-P-40400-41250" d="M-74 -499.5L-74 -512"/>
+<path id="seg-P-40400-41250-f" d="M-71.1 -499.5L-71.1 -512"/>
+<path id="seg-P-40400-41250-r" d="M-76.9 -512L-76.9 -499.5"/>
+<path class="pexp" id="segc-P-40460-40710" d="M-74 -123L-74 -140"/>
+<path class="pexp" id="seg-P-40460-40710-f" d="M-71.1 -123L-71.1 -140"/>
+<path class="pexp" id="seg-P-40460-40710-r" d="M-76.9 -140L-76.9 -123"/>
+<path class="pexp" id="segc-P-40460-40730" d="M-74 -123L-74 -32L-74 -25"/>
+<path class="pexp" id="seg-P-40460-40730-f" d="M-76.9 -123L-76.9 -32L-76.9 -25"/>
+<path class="pexp" id="seg-P-40460-40730-r" d="M-71.1 -25L-71.1 -32L-71.1 -123"/>
+<path class="pexp" id="segc-P-40530-41210" d="M-74 -226L-74 -244"/>
+<path class="pexp" id="seg-P-40530-41210-f" d="M-71.1 -226L-71.1 -244"/>
+<path class="pexp" id="seg-P-40530-41210-r" d="M-76.9 -244L-76.9 -226"/>
+<path class="pexp" id="segc-P-40530-41220" d="M-74 -226L-74 -208"/>
+<path class="pexp" id="seg-P-40530-41220-f" d="M-76.9 -226L-76.9 -208"/>
+<path class="pexp" id="seg-P-40530-41220-r" d="M-71.1 -208L-71.1 -226"/>
+<path class="pexp" id="segc-P-40540-40900" d="M-74 -299.5L-74 -424.5"/>
+<path class="pexp" id="seg-P-40540-40900-f" d="M-71.1 -299.5L-71.1 -424.5"/>
+<path class="pexp" id="seg-P-40540-40900-r" d="M-76.9 -424.5L-76.9 -299.5"/>
+<path class="pexp" id="segc-P-40540-41320" d="M-74 -299.5L-74 -262"/>
+<path class="pexp" id="seg-P-40540-41320-f" d="M-76.9 -299.5L-76.9 -262"/>
+<path class="pexp" id="seg-P-40540-41320-r" d="M-71.1 -262L-71.1 -299.5"/>
+<path class="pexp" id="segc-P-40660-40800" d="M-74 -186L-74 -162"/>
+<path class="pexp" id="seg-P-40660-40800-f" d="M-76.9 -186L-76.9 -162"/>
+<path class="pexp" id="seg-P-40660-40800-r" d="M-71.1 -162L-71.1 -186"/>
+<path class="pexp" id="segc-P-40660-41220" d="M-74 -186L-74 -208"/>
+<path class="pexp" id="seg-P-40660-41220-f" d="M-71.1 -186L-71.1 -208"/>
+<path class="pexp" id="seg-P-40660-41220-r" d="M-76.9 -208L-76.9 -186"/>
+<path class="pexp" id="segc-P-40680-40850" d="M74 25L74 28.5Q74 32 70.5 32L60 32"/>
+<path class="pexp" id="seg-P-40680-40850-f" d="M71.1 25L71.1 27.05Q71.1 29.1 69.05 29.1L60 29.1"/>
+<path class="pexp" id="seg-P-40680-40850-r" d="M60 34.9L71.95 34.9Q76.9 34.9 76.9 29.95L76.9 25"/>
+<path class="pexp" id="segc-P-40680-41700" d="M74 25L74 -25"/>
+<path class="pexp" id="seg-P-40680-41700-f" d="M76.9 25L76.9 -25"/>
+<path class="pexp" id="seg-P-40680-41700-r" d="M71.1 -25L71.1 25"/>
+<path class="pexp" id="segc-P-40710-40800" d="M-74 -140L-74 -162"/>
+<path class="pexp" id="seg-P-40710-40800-f" d="M-71.1 -140L-71.1 -162"/>
+<path class="pexp" id="seg-P-40710-40800-r" d="M-76.9 -162L-76.9 -140"/>
+<path id="segc-P-40840-40900" d="M-74 -437L-74 -424.5"/>
+<path id="seg-P-40840-40900-f" d="M-76.9 -437L-76.9 -424.5"/>
+<path id="seg-P-40840-40900-r" d="M-71.1 -424.5L-71.1 -437"/>
+<path id="segc-P-41050-41250" d="M-74 -524.5L-74 -512"/>
+<path id="seg-P-41050-41250-f" d="M-76.9 -524.5L-76.9 -512"/>
+<path id="seg-P-41050-41250-r" d="M-71.1 -512L-71.1 -524.5"/>
+<path class="pexp" id="segc-P-41210-41320" d="M-74 -244L-74 -262"/>
+<path class="pexp" id="seg-P-41210-41320-f" d="M-71.1 -244L-71.1 -262"/>
+<path class="pexp" id="seg-P-41210-41320-r" d="M-76.9 -262L-76.9 -244"/>
+<path id="segc-Pink-40040-40160" d="M-110 25L-110 46.5Q-110 68 -88.5 68L-62 68"/>
+<path id="seg-Pink-40040-40160-f" d="M-112.9 25L-112.9 48.9Q-112.9 70.9 -90.9 70.9L-62 70.9"/>
+<path id="seg-Pink-40040-40160-r" d="M-62 65.1L-87.05 65.1Q-107.1 65.1 -107.1 45.05L-107.1 25"/>
+<path id="segc-Pink-40040-40730" d="M-110 25L-110 -25"/>
+<path id="seg-Pink-40040-40730-f" d="M-107.1 25L-107.1 -25"/>
+<path id="seg-Pink-40040-40730-r" d="M-112.9 -25L-112.9 25"/>
+<path id="segc-Pink-40150-40600" d="M-505 210L-550 210"/>
+<path id="seg-Pink-40150-40600-f" d="M-505 207.1L-550 207.1"/>
+<path id="seg-Pink-40150-40600-r" d="M-550 212.9L-505 212.9"/>
+<path id="segc-Pink-40150-40780" d="M-505 210L-460 210"/>
+<path id="seg-Pink-40150-40780-f" d="M-505 212.9L-460 212.9"/>
+<path id="seg-Pink-40150-40780-r" d="M-460 207.1L-505 207.1"/>
+<path id="segc-Pink-40160-40850" d="M-62 68L60 68"/>
+<path id="seg-Pink-40160-40850-f" d="M-62 70.9L60 70.9"/>
+<path id="seg-Pink-40160-40850-r" d="M60 65.1L-62 65.1"/>
+<path id="segc-Pink-40170-41030" d="M-230 -68L-240 -68Q-250 -68 -250 -58L-250 160"/>
+<path id="seg-Pink-40170-41030-f" d="M-230 -70.9L-241.45 -70.9Q-252.9 -70.9 -252.9 -59.45L-252.9 160"/>
+<path id="seg-Pink-40170-41030-r" d="M-247.1 160L-247.1 -56.55Q-247.1 -65.1 -238.55 -65.1L-230 -65.1"/>
+<path id="segc-Pink-40170-41510" d="M-230 -68L-196 -68"/>
+<path id="seg-Pink-40170-41510-f" d="M-230 -65.1L-196 -65.1"/>
+<path id="seg-Pink-40170-41510-r" d="M-196 -70.9L-230 -70.9"/>
+<path id="segc-Pink-40210-40740" d="M-280 210L-325 210"/>
+<path id="seg-Pink-40210-40740-f" d="M-280 207.1L-325 207.1"/>
+<path id="seg-Pink-40210-40740-r" d="M-325 212.9L-280 212.9"/>
+<path id="segc-Pink-40210-40830" d="M-280 210L-262 210Q-250 210 -250 198L-250 186"/>
+<path id="seg-Pink-40210-40830-f" d="M-280 212.9L-260.55 212.9Q-247.1 212.9 -247.1 199.45L-247.1 186"/>
+<path id="seg-Pink-40210-40830-r" d="M-252.9 186L-252.9 196.55Q-252.9 207.1 -263.45 207.1L-280 207.1"/>
+<path id="segc-Pink-40260-40380" d="M58 -68L-40 -68"/>
+<path id="seg-Pink-40260-40380-f" d="M58 -70.9L-40 -70.9"/>
+<path id="seg-Pink-40260-40380-r" d="M-40 -65.1L58 -65.1"/>
+<path id="segc-Pink-40260-41700" d="M58 -68L88.5 -68Q110 -68 110 -46.5L110 -25"/>
+<path id="seg-Pink-40260-41700-f" d="M58 -65.1L87.05 -65.1Q107.1 -65.1 107.1 -45.05L107.1 -25"/>
+<path id="seg-Pink-40260-41700-r" d="M112.9 -25L112.9 -48.9Q112.9 -70.9 90.9 -70.9L58 -70.9"/>
+<path id="segc-Pink-40380-40730" d="M-40 -68L-88.5 -68Q-110 -68 -110 -46.5L-110 -25"/>
+<path id="seg-Pink-40380-40730-f" d="M-40 -70.9L-90.9 -70.9Q-112.9 -70.9 -112.9 -48.9L-112.9 -25"/>
+<path id="seg-Pink-40380-40730-r" d="M-107.1 -25L-107.1 -45.05Q-107.1 -65.1 -87.05 -65.1L-40 -65.1"/>
+<path id="segc-Pink-40380-41160" d="M-40 -68L-110 -68L-158 -68"/>
+<path id="seg-Pink-40380-41160-f" d="M-40 -70.9L-110 -70.9L-158 -70.9"/>
+<path id="seg-Pink-40380-41160-r" d="M-158 -65.1L-110 -65.1L-40 -65.1"/>
+<path id="segc-Pink-40420-40580" d="M-595 210L-640 210"/>
+<path id="seg-Pink-40420-40580-f" d="M-595 207.1L-640 207.1"/>
+<path id="seg-Pink-40420-40580-r" d="M-640 212.9L-595 212.9"/>
+<path id="segc-Pink-40420-40600" d="M-595 210L-550 210"/>
+<path id="seg-Pink-40420-40600-f" d="M-595 212.9L-550 212.9"/>
+<path id="seg-Pink-40420-40600-r" d="M-550 207.1L-595 207.1"/>
+<path id="segc-Pink-40440-40740" d="M-370 210L-325 210"/>
+<path id="seg-Pink-40440-40740-f" d="M-370 212.9L-325 212.9"/>
+<path id="seg-Pink-40440-40740-r" d="M-325 207.1L-370 207.1"/>
+<path id="segc-Pink-40440-41040" d="M-370 210L-415 210"/>
+<path id="seg-Pink-40440-41040-f" d="M-370 207.1L-415 207.1"/>
+<path id="seg-Pink-40440-41040-r" d="M-415 212.9L-370 212.9"/>
+<path id="segc-Pink-40680-40850" d="M110 25L110 46.5Q110 68 88.5 68L60 68"/>
+<path id="seg-Pink-40680-40850-f" d="M107.1 25L107.1 45.05Q107.1 65.1 87.05 65.1L60 65.1"/>
+<path id="seg-Pink-40680-40850-r" d="M60 70.9L90.9 70.9Q112.9 70.9 112.9 48.9L112.9 25"/>
+<path id="segc-Pink-40680-41700" d="M110 25L110 -25"/>
+<path id="seg-Pink-40680-41700-f" d="M112.9 25L112.9 -25"/>
+<path id="seg-Pink-40680-41700-r" d="M107.1 -25L107.1 25"/>
+<path id="segc-Pink-40730-41160" d="M-110 -25L-110 -46.5Q-110 -68 -131.5 -68L-158 -68"/>
+<path id="seg-Pink-40730-41160-f" d="M-107.1 -25L-107.1 -48.9Q-107.1 -70.9 -129.1 -70.9L-158 -70.9"/>
+<path id="seg-Pink-40730-41160-r" d="M-158 -65.1L-132.95 -65.1Q-112.9 -65.1 -112.9 -45.05L-112.9 -25"/>
+<path id="segc-Pink-40780-41040" d="M-460 210L-415 210"/>
+<path id="seg-Pink-40780-41040-f" d="M-460 212.9L-415 212.9"/>
+<path id="seg-Pink-40780-41040-r" d="M-415 207.1L-460 207.1"/>
+<path id="segc-Pink-40830-41030" d="M-250 186L-250 160"/>
+<path id="seg-Pink-40830-41030-f" d="M-247.1 186L-247.1 160"/>
+<path id="seg-Pink-40830-41030-r" d="M-252.9 160L-252.9 186"/>
+<path id="segc-Pink-41160-41510" d="M-158 -68L-196 -68"/>
+<path id="seg-Pink-41160-41510-f" d="M-158 -70.9L-196 -70.9"/>
+<path id="seg-Pink-41160-41510-r" d="M-196 -65.1L-158 -65.1"/>
+<path id="segc-Red-40080-40540" d="M-62 -287L-62 -299.5"/>
+<path id="seg-Red-40080-40540-f" d="M-59.1 -287L-59.1 -299.5"/>
+<path id="seg-Red-40080-40540-r" d="M-64.9 -299.5L-64.9 -287"/>
+<path id="segc-Red-40080-41420" d="M-62 -287L-62 -274.5"/>
+<path id="seg-Red-40080-41420-f" d="M-64.9 -287L-64.9 -274.5"/>
+<path id="seg-Red-40080-41420-r" d="M-59.1 -274.5L-59.1 -287"/>
+<path id="segc-Red-40100-41190" d="M-62 -399.5L-62 -412"/>
+<path id="seg-Red-40100-41190-f" d="M-59.1 -399.5L-59.1 -412"/>
+<path id="seg-Red-40100-41190-r" d="M-64.9 -412L-64.9 -399.5"/>
+<path id="segc-Red-40100-41300" d="M-62 -399.5L-62 -387"/>
+<path id="seg-Red-40100-41300-f" d="M-64.9 -399.5L-64.9 -387"/>
+<path id="seg-Red-40100-41300-r" d="M-59.1 -387L-59.1 -399.5"/>
+<path id="segc-Red-40190-41000" d="M22 180L22 153"/>
+<path id="seg-Red-40190-41000-f" d="M24.9 180L24.9 153"/>
+<path id="seg-Red-40190-41000-r" d="M19.1 153L19.1 180"/>
+<path id="segc-Red-40190-41230" d="M22 180L22 204"/>
+<path id="seg-Red-40190-41230-f" d="M19.1 180L19.1 204"/>
+<path id="seg-Red-40190-41230-r" d="M24.9 204L24.9 180"/>
+<path id="segc-Red-40240-40990" d="M22 306L22 274"/>
+<path id="seg-Red-40240-40990-f" d="M24.9 306L24.9 274"/>
+<path id="seg-Red-40240-40990-r" d="M19.1 274L19.1 306"/>
+<path id="segc-Red-40240-41430" d="M22 306L22 328"/>
+<path id="seg-Red-40240-41430-f" d="M19.1 306L19.1 328"/>
+<path id="seg-Red-40240-41430-r" d="M24.9 328L24.9 306"/>
+<path id="segc-Red-40330-41450" d="M22 -123L22 -134"/>
+<path id="seg-Red-40330-41450-f" d="M24.9 -123L24.9 -134"/>
+<path id="seg-Red-40330-41450-r" d="M19.1 -134L19.1 -123"/>
+<path id="segc-Red-40330-41660" d="M22 -123L22 -18"/>
+<path id="seg-Red-40330-41660-f" d="M19.1 -123L19.1 -18"/>
+<path id="seg-Red-40330-41660-r" d="M24.9 -18L24.9 -123"/>
+<path id="segc-Red-40340-41200" d="M-62 -337L-62 -324.5"/>
+<path id="seg-Red-40340-41200-f" d="M-64.9 -337L-64.9 -324.5"/>
+<path id="seg-Red-40340-41200-r" d="M-59.1 -324.5L-59.1 -337"/>
+<path id="segc-Red-40340-41380" d="M-62 -337L-62 -349.5"/>
+<path id="seg-Red-40340-41380-f" d="M-59.1 -337L-59.1 -349.5"/>
+<path id="seg-Red-40340-41380-r" d="M-64.9 -349.5L-64.9 -337"/>
+<path id="segc-Red-40450-41430" d="M22 350L22 328"/>
+<path id="seg-Red-40450-41430-f" d="M24.9 350L24.9 328"/>
+<path id="seg-Red-40450-41430-r" d="M19.1 328L19.1 350"/>
+<path id="segc-Red-40540-40770" d="M-62 -299.5L-62 -312"/>
+<path id="seg-Red-40540-40770-f" d="M-59.1 -299.5L-59.1 -312"/>
+<path id="seg-Red-40540-40770-r" d="M-64.9 -312L-64.9 -299.5"/>
+<path id="segc-Red-40560-41090" d="M22 18L22 0"/>
+<path id="seg-Red-40560-41090-f" d="M24.9 18L24.9 0"/>
+<path id="seg-Red-40560-41090-r" d="M19.1 0L19.1 18"/>
+<path id="segc-Red-40560-41490" d="M22 18L22 100"/>
+<path id="seg-Red-40560-41490-f" d="M19.1 18L19.1 100"/>
+<path id="seg-Red-40560-41490-r" d="M24.9 100L24.9 18"/>
+<path id="segc-Red-40630-40650" d="M22 -150L22 -154Q22 -158 18.27 -159.44L-30 -178"/>
+<path id="seg-Red-40630-40650-f" d="M24.9 -150L24.9 -155Q24.9 -159.99 20.24 -161.79L-28.96 -180.71"/>
+<path id="seg-Red-40630-40650-r" d="M-31.04 -175.29L16.3 -157.09Q19.1 -156.01 19.1 -153L19.1 -150"/>
+<path id="segc-Red-40630-41450" d="M22 -150L22 -134"/>
+<path id="seg-Red-40630-41450-f" d="M19.1 -150L19.1 -134"/>
+<path id="seg-Red-40630-41450-r" d="M24.9 -134L24.9 -150"/>
+<path id="segc-Red-40650-41220" d="M-30 -178L-56.77 -193.06Q-62 -196 -62 -202L-62 -208"/>
+<path id="seg-Red-40650-41220-f" d="M-28.58 -180.53L-54.61 -195.17Q-59.1 -197.7 -59.1 -202.85L-59.1 -208"/>
+<path id="seg-Red-40650-41220-r" d="M-64.9 -208L-64.9 -201.15Q-64.9 -194.3 -58.93 -190.95L-31.42 -175.47"/>
+<path id="segc-Red-40760-40880" d="M-62 -374.5L-62 -362"/>
+<path id="seg-Red-40760-40880-f" d="M-64.9 -374.5L-64.9 -362"/>
+<path id="seg-Red-40760-40880-r" d="M-59.1 -362L-59.1 -374.5"/>
+<path id="segc-Red-40760-41300" d="M-62 -374.5L-62 -387"/>
+<path id="seg-Red-40760-41300-f" d="M-59.1 -374.5L-59.1 -387"/>
+<path id="seg-Red-40760-41300-r" d="M-64.9 -387L-64.9 -374.5"/>
+<path id="segc-Red-40770-41200" d="M-62 -312L-62 -324.5"/>
+<path id="seg-Red-40770-41200-f" d="M-59.1 -312L-59.1 -324.5"/>
+<path id="seg-Red-40770-41200-r" d="M-64.9 -324.5L-64.9 -312"/>
+<path id="segc-Red-40880-41380" d="M-62 -362L-62 -349.5"/>
+<path id="seg-Red-40880-41380-f" d="M-64.9 -362L-64.9 -349.5"/>
+<path id="seg-Red-40880-41380-r" d="M-59.1 -349.5L-59.1 -362"/>
+<path id="segc-Red-40900-41190" d="M-62 -424.5L-62 -412"/>
+<path id="seg-Red-40900-41190-f" d="M-64.9 -424.5L-64.9 -412"/>
+<path id="seg-Red-40900-41190-r" d="M-59.1 -412L-59.1 -424.5"/>
+<path id="segc-Red-40910-40990" d="M22 252L22 274"/>
+<path id="seg-Red-40910-40990-f" d="M19.1 252L19.1 274"/>
+<path id="seg-Red-40910-40990-r" d="M24.9 274L24.9 252"/>
+<path id="segc-Red-40910-41170" d="M22 252L22 228"/>
+<path id="seg-Red-40910-41170-f" d="M24.9 252L24.9 228"/>
+<path id="seg-Red-40910-41170-r" d="M19.1 228L19.1 252"/>
+<path id="segc-Red-41000-41400" d="M22 153L22 122"/>
+<path id="seg-Red-41000-41400-f" d="M24.9 153L24.9 122"/>
+<path id="seg-Red-41000-41400-r" d="M19.1 122L19.1 153"/>
+<path id="segc-Red-41090-41660" d="M22 0L22 -18"/>
+<path id="seg-Red-41090-41660-f" d="M24.9 0L24.9 -18"/>
+<path id="seg-Red-41090-41660-r" d="M19.1 -18L19.1 0"/>
+<path id="segc-Red-41170-41230" d="M22 228L22 204"/>
+<path id="seg-Red-41170-41230-f" d="M24.9 228L24.9 204"/>
+<path id="seg-Red-41170-41230-r" d="M19.1 204L19.1 228"/>
+<path id="segc-Red-41220-41320" d="M-62 -208L-62 -262"/>
+<path id="seg-Red-41220-41320-f" d="M-59.1 -208L-59.1 -262"/>
+<path id="seg-Red-41220-41320-r" d="M-64.9 -262L-64.9 -208"/>
+<path id="segc-Red-41320-41420" d="M-62 -262L-62 -274.5"/>
+<path id="seg-Red-41320-41420-f" d="M-59.1 -262L-59.1 -274.5"/>
+<path id="seg-Red-41320-41420-r" d="M-64.9 -274.5L-64.9 -262"/>
+<path id="segc-Red-41400-41490" d="M22 122L22 100"/>
+<path id="seg-Red-41400-41490-f" d="M24.9 122L24.9 100"/>
+<path id="seg-Red-41400-41490-r" d="M19.1 100L19.1 122"/>
+<path id="segc-Y-40140-41680" d="M-270 -492L-251 -481Q-232 -470 -211.82 -461.35L-190 -452"/>
+<path id="seg-Y-40140-41680-f" d="M-271.45 -489.49L-252.34 -478.43Q-233.3 -467.4 -213.08 -458.74L-191.14 -449.33"/>
+<path id="seg-Y-40140-41680-r" d="M-188.86 -454.67L-210.6 -463.98Q-230.7 -472.6 -249.62 -483.55L-268.55 -494.51"/>
+<path id="segc-Y-40900-41680" d="M-98 -424.5L-114 -424.5Q-130 -424.5 -144.55 -431.17L-190 -452"/>
+<path id="seg-Y-40900-41680-f" d="M-98 -427.4L-113.68 -427.4Q-129.37 -427.4 -143.62 -433.93L-188.79 -454.64"/>
+<path id="seg-Y-40900-41680-r" d="M-191.21 -449.36L-145.47 -428.4Q-130.63 -421.6 -114.32 -421.6L-98 -421.6"/>
+</g>
+<g id="stations">
+<g id="st-40010" class="station" data-name="Austin" data-lines="Blue">
+<rect class="st" x="-594.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40020" class="station" data-name="Harlem/Lake" data-lines="G">
+<rect class="st" x="-774.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40030" class="station" data-name="Pulaski" data-lines="G">
+<rect class="st" x="-459.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40040" class="station" data-name="Quincy/Wells" data-lines="Brn Org P Pink">
+<rect class="st" x="-114.3" y="20.7" width="44.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40050" class="station" data-name="Davis" data-lines="P">
+<rect class="st" x="-78.3" y="-478.8" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40060" class="station" data-name="Belmont" data-lines="Blue">
+<rect class="st" x="-412.97" y="-310.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40070" class="station" data-name="Jackson" data-lines="Blue">
+<rect class="st" x="-12.3" y="13.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40080" class="station" data-name="Sheridan" data-lines="Red">
+<rect class="st" x="-66.3" y="-291.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40090" class="station" data-name="Damen" data-lines="Brn">
+<rect class="st" x="-204.3" y="-396.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40100" class="station" data-name="Morse" data-lines="Red">
+<rect class="st" x="-66.3" y="-403.8" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40120" class="station" data-name="35th/Archer" data-lines="Org">
+<rect class="st" x="-154.3" y="211.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40130" class="station" data-name="51st" data-lines="G">
+<rect class="st" x="117.7" y="247.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40140" class="station" data-name="Dempster-Skokie" data-lines="Y">
+<rect class="st" x="-274.3" y="-496.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40150" class="station" data-name="Pulaski" data-lines="Pink">
+<rect class="st" x="-509.3" y="205.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40160" class="station" data-name="LaSalle/Van Buren" data-lines="Brn Org P Pink">
+<rect class="st" x="-66.3" y="27.7" width="8.6" height="44.6" rx="4.3"/>
+</g>
+<g id="st-40170" class="station" data-name="Ashland" data-lines="G Pink">
+<rect class="st" x="-234.3" y="-84.3" width="8.6" height="20.6" rx="4.3"/>
+</g>
+<g id="st-40180" class="station" data-name="Oak Park" data-lines="Blue">
+<rect class="st" x="-644.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40190" class="station" data-name="Sox-35th" data-lines="Red">
+<rect class="st" x="17.7" y="175.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40210" class="station" data-name="Damen" data-lines="Pink">
+<rect class="st" x="-284.3" y="205.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40220" class="station" data-name="Western" data-lines="Blue">
+<rect class="st" x="-344.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40230" class="station" data-name="Cumberland" data-lines="Blue">
+<rect class="st" x="-744.3" y="-416.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40240" class="station" data-name="79th" data-lines="Red">
+<rect class="st" x="17.7" y="301.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40250" class="station" data-name="Kedzie-Homan" data-lines="Blue">
+<rect class="st" x="-394.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40260" class="station" data-name="State/Lake" data-lines="Brn G Org P Pink">
+<rect class="st" x="53.7" y="-84.3" width="8.6" height="56.6" rx="4.3"/>
+</g>
+<g id="st-40270" class="station" data-name="Main" data-lines="P">
+<rect class="st" x="-78.3" y="-453.8" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40280" class="station" data-name="Central" data-lines="G">
+<rect class="st" x="-594.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40290" class="station" data-name="Ashland/63rd" data-lines="G">
+<rect class="st" x="-94.3" y="285.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40300" class="station" data-name="Indiana" data-lines="G">
+<rect class="st" x="117.7" y="197.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40310" class="station" data-name="Western" data-lines="Org">
+<rect class="st" x="-209.3" y="236.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40320" class="station" data-name="Division" data-lines="Blue">
+<rect class="st" x="-235.74" y="-176.97" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40330" class="station" data-name="Grand" data-lines="Red">
+<rect class="st" x="17.7" y="-127.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40340" class="station" data-name="Berwyn" data-lines="Red">
+<rect class="st" x="-66.3" y="-341.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40350" class="station" data-name="UIC-Halsted" data-lines="Blue">
+<rect class="st" x="-198.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40360" class="station" data-name="Southport" data-lines="Brn">
+<rect class="st" x="-114.3" y="-288.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40370" class="station" data-name="Washington" data-lines="Blue">
+<rect class="st" x="-12.3" y="-22.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40380" class="station" data-name="Clark/Lake" data-lines="Blue Brn G Org P Pink">
+<rect class="st" x="-44.3" y="-96.3" width="8.6" height="68.6" rx="4.3"/>
+</g>
+<g id="st-40390" class="station" data-name="Forest Park" data-lines="Blue">
+<rect class="st" x="-744.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40400" class="station" data-name="Noyes" data-lines="P">
+<rect class="st" x="-78.3" y="-503.8" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40420" class="station" data-name="Cicero" data-lines="Pink">
+<rect class="st" x="-599.3" y="205.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40430" class="station" data-name="Clinton" data-lines="Blue">
+<rect class="st" x="-162.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40440" class="station" data-name="California" data-lines="Pink">
+<rect class="st" x="-374.3" y="205.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40450" class="station" data-name="95th/Dan Ryan" data-lines="Red">
+<rect class="st" x="17.7" y="345.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40460" class="station" data-name="Merchandise Mart" data-lines="Brn P">
+<rect class="st" x="-90.3" y="-127.3" width="20.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40470" class="station" data-name="Racine" data-lines="Blue">
+<rect class="st" x="-226.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40480" class="station" data-name="Cicero" data-lines="G">
+<rect class="st" x="-504.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40490" class="station" data-name="Grand" data-lines="Blue">
+<rect class="st" x="-168.3" y="-128.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40510" class="station" data-name="Garfield" data-lines="G">
+<rect class="st" x="117.7" y="265.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40520" class="station" data-name="Foster" data-lines="P">
+<rect class="st" x="-78.3" y="-491.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40530" class="station" data-name="Diversey" data-lines="Brn P">
+<rect class="st" x="-90.3" y="-230.3" width="20.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40540" class="station" data-name="Wilson" data-lines="P Red">
+<rect class="st" x="-78.3" y="-303.8" width="20.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40550" class="station" data-name="Irving Park" data-lines="Blue">
+<rect class="st" x="-483.86" y="-363.63" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40560" class="station" data-name="Jackson" data-lines="Red">
+<rect class="st" x="17.7" y="13.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40570" class="station" data-name="California" data-lines="Blue">
+<rect class="st" x="-342.08" y="-256.97" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40580" class="station" data-name="54th/Cermak" data-lines="Pink">
+<rect class="st" x="-644.3" y="205.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40590" class="station" data-name="Damen" data-lines="Blue">
+<rect class="st" x="-271.19" y="-203.63" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40600" class="station" data-name="Kostner" data-lines="Pink">
+<rect class="st" x="-554.3" y="205.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40610" class="station" data-name="Ridgeland" data-lines="G">
+<rect class="st" x="-684.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40630" class="station" data-name="Clark/Division" data-lines="Red">
+<rect class="st" x="17.7" y="-154.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40650" class="station" data-name="North/Clybourn" data-lines="Red">
+<rect class="st" x="-34.3" y="-182.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40660" class="station" data-name="Armitage" data-lines="Brn P">
+<rect class="st" x="-90.3" y="-190.3" width="20.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40670" class="station" data-name="Western" data-lines="Blue">
+<rect class="st" x="-306.63" y="-230.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40680" class="station" data-name="Adams/Wabash" data-lines="Brn G Org P Pink">
+<rect class="st" x="69.7" y="20.7" width="56.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40690" class="station" data-name="Dempster" data-lines="P">
+<rect class="st" x="-78.3" y="-466.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40700" class="station" data-name="Laramie" data-lines="G">
+<rect class="st" x="-549.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40710" class="station" data-name="Chicago" data-lines="Brn P">
+<rect class="st" x="-90.3" y="-144.3" width="20.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40720" class="station" data-name="Cottage Grove" data-lines="G">
+<rect class="st" x="230.7" y="285.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40730" class="station" data-name="Washington/Wells" data-lines="Brn Org P Pink">
+<rect class="st" x="-114.3" y="-29.3" width="44.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40740" class="station" data-name="Western" data-lines="Pink">
+<rect class="st" x="-329.3" y="205.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40750" class="station" data-name="Harlem" data-lines="Blue">
+<rect class="st" x="-664.3" y="-416.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40760" class="station" data-name="Granville" data-lines="Red">
+<rect class="st" x="-66.3" y="-378.8" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40770" class="station" data-name="Lawrence" data-lines="Red">
+<rect class="st" x="-66.3" y="-316.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40780" class="station" data-name="Central Park" data-lines="Pink">
+<rect class="st" x="-464.3" y="205.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40790" class="station" data-name="Monroe" data-lines="Blue">
+<rect class="st" x="-12.3" y="-4.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40800" class="station" data-name="Sedgwick" data-lines="Brn P">
+<rect class="st" x="-90.3" y="-166.3" width="20.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40810" class="station" data-name="Illinois Medical District" data-lines="Blue">
+<rect class="st" x="-289.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40820" class="station" data-name="Rosemont" data-lines="Blue">
+<rect class="st" x="-824.3" y="-416.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40830" class="station" data-name="18th" data-lines="Pink">
+<rect class="st" x="-254.3" y="181.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40840" class="station" data-name="South Boulevard" data-lines="P">
+<rect class="st" x="-78.3" y="-441.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40850" class="station" data-name="Harold Washington Library-State/Van Buren" data-lines="Brn Org P Pink">
+<rect class="st" x="55.7" y="27.7" width="8.6" height="44.6" rx="4.3"/>
+</g>
+<g id="st-40870" class="station" data-name="Francisco" data-lines="Brn">
+<rect class="st" x="-312.3" y="-396.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40880" class="station" data-name="Thorndale" data-lines="Red">
+<rect class="st" x="-66.3" y="-366.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40890" class="station" data-name="O&#39;Hare" data-lines="Blue">
+<rect class="st" x="-904.3" y="-416.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40900" class="station" data-name="Howard" data-lines="P Red Y">
+<rect class="st" x="-102.3" y="-428.8" width="44.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40910" class="station" data-name="63rd" data-lines="Red">
+<rect class="st" x="17.7" y="247.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40920" class="station" data-name="Pulaski" data-lines="Blue">
+<rect class="st" x="-464.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40930" class="station" data-name="Midway" data-lines="Org">
+<rect class="st" x="-424.3" y="305.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40940" class="station" data-name="Halsted" data-lines="G">
+<rect class="st" x="-34.3" y="285.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40960" class="station" data-name="Pulaski" data-lines="Org">
+<rect class="st" x="-334.3" y="281.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40970" class="station" data-name="Cicero" data-lines="Blue">
+<rect class="st" x="-519.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40980" class="station" data-name="Harlem" data-lines="Blue">
+<rect class="st" x="-694.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-40990" class="station" data-name="69th" data-lines="Red">
+<rect class="st" x="17.7" y="269.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41000" class="station" data-name="Cermak-Chinatown" data-lines="Red">
+<rect class="st" x="17.7" y="148.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41010" class="station" data-name="Rockwell" data-lines="Brn">
+<rect class="st" x="-276.3" y="-396.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41020" class="station" data-name="Logan Square" data-lines="Blue">
+<rect class="st" x="-377.52" y="-283.63" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41030" class="station" data-name="Polk" data-lines="Pink">
+<rect class="st" x="-254.3" y="155.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41040" class="station" data-name="Kedzie" data-lines="Pink">
+<rect class="st" x="-419.3" y="205.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41050" class="station" data-name="Linden" data-lines="P">
+<rect class="st" x="-78.3" y="-528.8" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41060" class="station" data-name="Ashland" data-lines="Org">
+<rect class="st" x="-99.3" y="186.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41070" class="station" data-name="Kedzie" data-lines="G">
+<rect class="st" x="-369.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41080" class="station" data-name="47th" data-lines="G">
+<rect class="st" x="117.7" y="231.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41090" class="station" data-name="Monroe" data-lines="Red">
+<rect class="st" x="17.7" y="-4.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41120" class="station" data-name="35th-Bronzeville-IIT" data-lines="G">
+<rect class="st" x="117.7" y="180.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41130" class="station" data-name="Halsted" data-lines="Org">
+<rect class="st" x="-44.3" y="161.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41140" class="station" data-name="King Drive" data-lines="G">
+<rect class="st" x="160.7" y="285.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41150" class="station" data-name="Kedzie" data-lines="Org">
+<rect class="st" x="-264.3" y="258.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41160" class="station" data-name="Clinton" data-lines="G Pink">
+<rect class="st" x="-162.3" y="-84.3" width="8.6" height="20.6" rx="4.3"/>
+</g>
+<g id="st-41170" class="station" data-name="Garfield" data-lines="Red">
+<rect class="st" x="17.7" y="223.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41180" class="station" data-name="Kedzie" data-lines="Brn">
+<rect class="st" x="-348.3" y="-396.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41190" class="station" data-name="Jarvis" data-lines="Red">
+<rect class="st" x="-66.3" y="-416.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41200" class="station" data-name="Argyle" data-lines="Red">
+<rect class="st" x="-66.3" y="-328.8" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41210" class="station" data-name="Wellington" data-lines="Brn P">
+<rect class="st" x="-90.3" y="-248.3" width="20.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41220" class="station" data-name="Fullerton" data-lines="Brn P Red">
+<rect class="st" x="-90.3" y="-212.3" width="32.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41230" class="station" data-name="47th" data-lines="Red">
+<rect class="st" x="17.7" y="199.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41240" class="station" data-name="Addison" data-lines="Blue">
+<rect class="st" x="-448.41" y="-336.97" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41250" class="station" data-name="Central" data-lines="P">
+<rect class="st" x="-78.3" y="-516.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41260" class="station" data-name="Austin" data-lines="G">
+<rect class="st" x="-639.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41270" class="station" data-name="43rd" data-lines="G">
+<rect class="st" x="117.7" y="214.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41280" class="station" data-name="Jefferson Park" data-lines="Blue">
+<rect class="st" x="-584.3" y="-416.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41290" class="station" data-name="Kimball" data-lines="Brn">
+<rect class="st" x="-384.3" y="-396.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41300" class="station" data-name="Loyola" data-lines="Red">
+<rect class="st" x="-66.3" y="-391.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41310" class="station" data-name="Paulina" data-lines="Brn">
+<rect class="st" x="-140.3" y="-306.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41320" class="station" data-name="Belmont" data-lines="Brn P Red">
+<rect class="st" x="-90.3" y="-266.3" width="32.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41330" class="station" data-name="Montrose" data-lines="Blue">
+<rect class="st" x="-519.3" y="-390.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41340" class="station" data-name="LaSalle" data-lines="Blue">
+<rect class="st" x="-54.3" y="115.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41350" class="station" data-name="Oak Park" data-lines="G">
+<rect class="st" x="-729.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41360" class="station" data-name="California" data-lines="G">
+<rect class="st" x="-324.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41380" class="station" data-name="Bryn Mawr" data-lines="Red">
+<rect class="st" x="-66.3" y="-353.8" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41400" class="station" data-name="Roosevelt" data-lines="G Org Red">
+<rect class="st" x="17.7" y="117.7" width="108.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41410" class="station" data-name="Chicago" data-lines="Blue">
+<rect class="st" x="-200.3" y="-150.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41420" class="station" data-name="Addison" data-lines="Red">
+<rect class="st" x="-66.3" y="-278.8" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41430" class="station" data-name="87th" data-lines="Red">
+<rect class="st" x="17.7" y="323.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41440" class="station" data-name="Addison" data-lines="Brn">
+<rect class="st" x="-166.3" y="-334.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41450" class="station" data-name="Chicago" data-lines="Red">
+<rect class="st" x="17.7" y="-138.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41460" class="station" data-name="Irving Park" data-lines="Brn">
+<rect class="st" x="-166.3" y="-354.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41480" class="station" data-name="Western" data-lines="Brn">
+<rect class="st" x="-240.3" y="-396.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41490" class="station" data-name="Harrison" data-lines="Red">
+<rect class="st" x="17.7" y="95.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41500" class="station" data-name="Montrose" data-lines="Brn">
+<rect class="st" x="-166.3" y="-374.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41510" class="station" data-name="Morgan" data-lines="G Pink">
+<rect class="st" x="-200.3" y="-84.3" width="8.6" height="20.6" rx="4.3"/>
+</g>
+<g id="st-41660" class="station" data-name="Lake" data-lines="Red">
+<rect class="st" x="17.7" y="-22.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41670" class="station" data-name="Conservatory" data-lines="G">
+<rect class="st" x="-414.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41680" class="station" data-name="Oakton-Skokie" data-lines="Y">
+<rect class="st" x="-194.3" y="-456.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41690" class="station" data-name="Cermak-McCormick Place" data-lines="G">
+<rect class="st" x="117.7" y="158.7" width="8.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41700" class="station" data-name="Washington/Wabash" data-lines="Brn G Org P Pink">
+<rect class="st" x="69.7" y="-29.3" width="56.6" height="8.6" rx="4.3"/>
+</g>
+<g id="st-41710" class="station" data-name="Damen" data-lines="G">
+<rect class="st" x="-279.3" y="-84.3" width="8.6" height="8.6" rx="4.3"/>
+</g>
+</g>
+<g id="labels">
+<text id="lbl-40010" class="lbl" x="-593" y="127.3" text-anchor="end" transform="rotate(-45 -593 127.3)">Austin</text>
+<text id="lbl-40020" class="lbl" x="-767" y="-87.3" transform="rotate(-45 -767 -87.3)">Harlem/Lake</text>
+<text id="lbl-40030" class="lbl" x="-452" y="-87.3" transform="rotate(-45 -452 -87.3)">Pulaski</text>
+<text id="lbl-40040" class="lbl" x="-117.8" y="28.3" text-anchor="end">Quincy/Wells</text>
+<text id="lbl-40050" class="lbl" x="-66.2" y="-471.2">Davis</text>
+<text id="lbl-40060" class="lbl" x="-400.87" y="-302.7">Belmont</text>
+<text id="lbl-40070" class="lbl" x="-15.8" y="21.3" text-anchor="end" style="font-size:8.5px">Jackson</text>
+<text id="lbl-40080" class="lbl" x="-54.2" y="-283.7">Sheridan</text>
+<text id="lbl-40090" class="lbl" x="-197" y="-399.3" transform="rotate(-45 -197 -399.3)">Damen</text>
+<text id="lbl-40100" class="lbl" x="-54.2" y="-396.2">Morse</text>
+<text id="lbl-40120" class="lbl" x="-142.2" y="219.3">35th/Archer</text>
+<text id="lbl-40130" class="lbl" x="129.8" y="255.3">51st</text>
+<text id="lbl-40140" class="lbl" x="-277.8" y="-488.7" text-anchor="end">Dempster-Skokie</text>
+<text id="lbl-40150" class="lbl" x="-508" y="217.3" text-anchor="end" transform="rotate(-45 -508 217.3)">Pulaski</text>
+<text id="lbl-40160" class="lbl" x="-62" y="83.3" text-anchor="middle">LaSalle/Van Buren</text>
+<text id="lbl-40170" class="lbl" x="-227" y="-87.3" transform="rotate(-45 -227 -87.3)">Ashland</text>
+<text id="lbl-40180" class="lbl" x="-643" y="127.3" text-anchor="end" transform="rotate(-45 -643 127.3)">Oak Park</text>
+<text id="lbl-40190" class="lbl" x="29.8" y="183.3">Sox-35th</text>
+<text id="lbl-40210" class="lbl" x="-283" y="217.3" text-anchor="end" transform="rotate(-45 -283 217.3)">Damen</text>
+<text id="lbl-40220" class="lbl" x="-343" y="127.3" text-anchor="end" transform="rotate(-45 -343 127.3)">Western</text>
+<text id="lbl-40230" class="lbl" x="-737" y="-419.3" transform="rotate(-45 -737 -419.3)">Cumberland</text>
+<text id="lbl-40240" class="lbl" x="29.8" y="309.3">79th</text>
+<text id="lbl-40250" class="lbl" x="-393" y="127.3" text-anchor="end" transform="rotate(-45 -393 127.3)">Kedzie-Homan</text>
+<text id="lbl-40260" class="lbl" x="58" y="-87.8" text-anchor="middle">State/Lake</text>
+<text id="lbl-40270" class="lbl" x="-66.2" y="-446.2">Main</text>
+<text id="lbl-40280" class="lbl" x="-587" y="-87.3" transform="rotate(-45 -587 -87.3)">Central</text>
+<text id="lbl-40290" class="lbl" x="-90" y="305.3" text-anchor="middle">Ashland/63rd</text>
+<text id="lbl-40300" class="lbl" x="129.8" y="205.3">Indiana</text>
+<text id="lbl-40310" class="lbl" x="-197.2" y="244.3">Western</text>
+<text id="lbl-40320" class="lbl" x="-223.64" y="-169.37">Division</text>
+<text id="lbl-40330" class="lbl" x="29.8" y="-119.7">Grand</text>
+<text id="lbl-40340" class="lbl" x="-54.2" y="-333.7">Berwyn</text>
+<text id="lbl-40350" class="lbl" x="-197" y="127.3" text-anchor="end" transform="rotate(-45 -197 127.3)">UIC-Halsted</text>
+<text id="lbl-40360" class="lbl" x="-117.8" y="-280.7" text-anchor="end">Southport</text>
+<text id="lbl-40370" class="lbl" x="-15.8" y="-14.7" text-anchor="end" style="font-size:8.5px">Washington</text>
+<text id="lbl-40380" class="lbl" x="-40" y="-99.8" text-anchor="middle">Clark/Lake</text>
+<text id="lbl-40390" class="lbl" x="-743" y="127.3" text-anchor="end" transform="rotate(-45 -743 127.3)">Forest Park</text>
+<text id="lbl-40400" class="lbl" x="-66.2" y="-496.2">Noyes</text>
+<text id="lbl-40420" class="lbl" x="-598" y="217.3" text-anchor="end" transform="rotate(-45 -598 217.3)">Cicero</text>
+<text id="lbl-40430" class="lbl" x="-161" y="127.3" text-anchor="end" transform="rotate(-45 -161 127.3)">Clinton</text>
+<text id="lbl-40440" class="lbl" x="-373" y="217.3" text-anchor="end" transform="rotate(-45 -373 217.3)">California</text>
+<text id="lbl-40450" class="lbl" x="29.8" y="353.3">95th/Dan Ryan</text>
+<text id="lbl-40460" class="lbl" x="-66.2" y="-119.7">Merch. Mart</text>
+<text id="lbl-40470" class="lbl" x="-219" y="112.7" transform="rotate(-45 -219 112.7)">Racine</text>
+<text id="lbl-40480" class="lbl" x="-497" y="-87.3" transform="rotate(-45 -497 -87.3)">Cicero</text>
+<text id="lbl-40490" class="lbl" x="-156.2" y="-120.7">Grand</text>
+<text id="lbl-40510" class="lbl" x="129.8" y="273.3">Garfield</text>
+<text id="lbl-40520" class="lbl" x="-66.2" y="-483.7">Foster</text>
+<text id="lbl-40530" class="lbl" x="-93.8" y="-222.7" text-anchor="end">Diversey</text>
+<text id="lbl-40540" class="lbl" x="-54.2" y="-296.2">Wilson</text>
+<text id="lbl-40550" class="lbl" x="-471.76" y="-356.03">Irving Park</text>
+<text id="lbl-40560" class="lbl" x="29.8" y="21.3" style="font-size:8.5px">Jackson</text>
+<text id="lbl-40570" class="lbl" x="-329.98" y="-249.37">California</text>
+<text id="lbl-40580" class="lbl" x="-643" y="217.3" text-anchor="end" transform="rotate(-45 -643 217.3)">54th/Cermak</text>
+<text id="lbl-40590" class="lbl" x="-259.09" y="-196.03">Damen</text>
+<text id="lbl-40600" class="lbl" x="-553" y="217.3" text-anchor="end" transform="rotate(-45 -553 217.3)">Kostner</text>
+<text id="lbl-40610" class="lbl" x="-677" y="-87.3" transform="rotate(-45 -677 -87.3)">Ridgeland</text>
+<text id="lbl-40630" class="lbl" x="29.8" y="-146.7">Clark/Division</text>
+<text id="lbl-40650" class="lbl" x="-22.2" y="-174.7">North/Clybourn</text>
+<text id="lbl-40660" class="lbl" x="-93.8" y="-182.7" text-anchor="end">Armitage</text>
+<text id="lbl-40670" class="lbl" x="-294.53" y="-222.7">Western</text>
+<text id="lbl-40680" class="lbl" x="129.8" y="28.3">Adams/Wabash</text>
+<text id="lbl-40690" class="lbl" x="-66.2" y="-458.7">Dempster</text>
+<text id="lbl-40700" class="lbl" x="-542" y="-87.3" transform="rotate(-45 -542 -87.3)">Laramie</text>
+<text id="lbl-40710" class="lbl" x="-66.2" y="-136.7">Chicago</text>
+<text id="lbl-40720" class="lbl" x="235" y="305.3" text-anchor="middle">Cottage Grove</text>
+<text id="lbl-40730" class="lbl" x="-117.8" y="-21.7" text-anchor="end">Washington/Wells</text>
+<text id="lbl-40740" class="lbl" x="-328" y="217.3" text-anchor="end" transform="rotate(-45 -328 217.3)">Western</text>
+<text id="lbl-40750" class="lbl" x="-657" y="-419.3" transform="rotate(-45 -657 -419.3)">Harlem</text>
+<text id="lbl-40760" class="lbl" x="-54.2" y="-371.2">Granville</text>
+<text id="lbl-40770" class="lbl" x="-54.2" y="-308.7">Lawrence</text>
+<text id="lbl-40780" class="lbl" x="-463" y="217.3" text-anchor="end" transform="rotate(-45 -463 217.3)">Central Park</text>
+<text id="lbl-40790" class="lbl" x="-15.8" y="3.3" text-anchor="end" style="font-size:8.5px">Monroe</text>
+<text id="lbl-40800" class="lbl" x="-66.2" y="-158.7">Sedgwick</text>
+<text id="lbl-40810" class="lbl" x="-288" y="127.3" text-anchor="end" transform="rotate(-45 -288 127.3)">Medical District</text>
+<text id="lbl-40820" class="lbl" x="-817" y="-419.3" transform="rotate(-45 -817 -419.3)">Rosemont</text>
+<text id="lbl-40830" class="lbl" x="-257.8" y="189.3" text-anchor="end">18th</text>
+<text id="lbl-40840" class="lbl" x="-66.2" y="-433.7">South Boulevard</text>
+<text id="lbl-40850" class="lbl" x="60" y="83.3" text-anchor="middle">Library</text>
+<text id="lbl-40870" class="lbl" x="-305" y="-399.3" transform="rotate(-45 -305 -399.3)">Francisco</text>
+<text id="lbl-40880" class="lbl" x="-54.2" y="-358.7">Thorndale</text>
+<text id="lbl-40890" class="lbl" x="-897" y="-419.3" transform="rotate(-45 -897 -419.3)">O&#39;Hare</text>
+<text id="lbl-40900" class="lbl" x="-54.2" y="-421.2">Howard</text>
+<text id="lbl-40910" class="lbl" x="29.8" y="255.3">63rd</text>
+<text id="lbl-40920" class="lbl" x="-463" y="127.3" text-anchor="end" transform="rotate(-45 -463 127.3)">Pulaski</text>
+<text id="lbl-40930" class="lbl" x="-420" y="325.3" text-anchor="middle">Midway</text>
+<text id="lbl-40940" class="lbl" x="-30" y="305.3" text-anchor="middle">Halsted</text>
+<text id="lbl-40960" class="lbl" x="-322.2" y="289.3">Pulaski</text>
+<text id="lbl-40970" class="lbl" x="-518" y="127.3" text-anchor="end" transform="rotate(-45 -518 127.3)">Cicero</text>
+<text id="lbl-40980" class="lbl" x="-693" y="127.3" text-anchor="end" transform="rotate(-45 -693 127.3)">Harlem</text>
+<text id="lbl-40990" class="lbl" x="29.8" y="277.3">69th</text>
+<text id="lbl-41000" class="lbl" x="29.8" y="156.3">Cermak-Chinatown</text>
+<text id="lbl-41010" class="lbl" x="-269" y="-399.3" transform="rotate(-45 -269 -399.3)">Rockwell</text>
+<text id="lbl-41020" class="lbl" x="-365.42" y="-276.03">Logan Square</text>
+<text id="lbl-41030" class="lbl" x="-257.8" y="163.3" text-anchor="end">Polk</text>
+<text id="lbl-41040" class="lbl" x="-418" y="217.3" text-anchor="end" transform="rotate(-45 -418 217.3)">Kedzie</text>
+<text id="lbl-41050" class="lbl" x="-66.2" y="-521.2">Linden</text>
+<text id="lbl-41060" class="lbl" x="-87.2" y="194.3">Ashland</text>
+<text id="lbl-41070" class="lbl" x="-362" y="-87.3" transform="rotate(-45 -362 -87.3)">Kedzie</text>
+<text id="lbl-41080" class="lbl" x="129.8" y="239.3">47th</text>
+<text id="lbl-41090" class="lbl" x="29.8" y="3.3" style="font-size:8.5px">Monroe</text>
+<text id="lbl-41120" class="lbl" x="129.8" y="188.3">35th-Bronzeville-IIT</text>
+<text id="lbl-41130" class="lbl" x="-32.2" y="169.3">Halsted</text>
+<text id="lbl-41140" class="lbl" x="165" y="305.3" text-anchor="middle">King Drive</text>
+<text id="lbl-41150" class="lbl" x="-252.2" y="266.3">Kedzie</text>
+<text id="lbl-41160" class="lbl" x="-161" y="-60.7" text-anchor="end" transform="rotate(-45 -161 -60.7)">Clinton</text>
+<text id="lbl-41170" class="lbl" x="29.8" y="231.3">Garfield</text>
+<text id="lbl-41180" class="lbl" x="-341" y="-399.3" transform="rotate(-45 -341 -399.3)">Kedzie</text>
+<text id="lbl-41190" class="lbl" x="-54.2" y="-408.7">Jarvis</text>
+<text id="lbl-41200" class="lbl" x="-54.2" y="-321.2">Argyle</text>
+<text id="lbl-41210" class="lbl" x="-93.8" y="-240.7" text-anchor="end">Wellington</text>
+<text id="lbl-41220" class="lbl" x="-54.2" y="-204.7">Fullerton</text>
+<text id="lbl-41230" class="lbl" x="29.8" y="207.3">47th</text>
+<text id="lbl-41240" class="lbl" x="-436.31" y="-329.37">Addison</text>
+<text id="lbl-41250" class="lbl" x="-66.2" y="-508.7">Central</text>
+<text id="lbl-41260" class="lbl" x="-632" y="-87.3" transform="rotate(-45 -632 -87.3)">Austin</text>
+<text id="lbl-41270" class="lbl" x="129.8" y="222.3">43rd</text>
+<text id="lbl-41280" class="lbl" x="-577" y="-419.3" transform="rotate(-45 -577 -419.3)">Jefferson Park</text>
+<text id="lbl-41290" class="lbl" x="-377" y="-399.3" transform="rotate(-45 -377 -399.3)">Kimball</text>
+<text id="lbl-41300" class="lbl" x="-54.2" y="-383.7">Loyola</text>
+<text id="lbl-41310" class="lbl" x="-143.8" y="-298.7" text-anchor="end">Paulina</text>
+<text id="lbl-41320" class="lbl" x="-54.2" y="-258.7">Belmont</text>
+<text id="lbl-41330" class="lbl" x="-507.2" y="-382.7">Montrose</text>
+<text id="lbl-41340" class="lbl" x="-53" y="127.3" text-anchor="end" transform="rotate(-45 -53 127.3)">LaSalle</text>
+<text id="lbl-41350" class="lbl" x="-722" y="-87.3" transform="rotate(-45 -722 -87.3)">Oak Park</text>
+<text id="lbl-41360" class="lbl" x="-317" y="-87.3" transform="rotate(-45 -317 -87.3)">California</text>
+<text id="lbl-41380" class="lbl" x="-54.2" y="-346.2">Bryn Mawr</text>
+<text id="lbl-41400" class="lbl" x="129.8" y="125.3">Roosevelt</text>
+<text id="lbl-41410" class="lbl" x="-188.2" y="-142.7">Chicago</text>
+<text id="lbl-41420" class="lbl" x="-54.2" y="-271.2">Addison</text>
+<text id="lbl-41430" class="lbl" x="29.8" y="331.3">87th</text>
+<text id="lbl-41440" class="lbl" x="-169.8" y="-326.7" text-anchor="end">Addison</text>
+<text id="lbl-41450" class="lbl" x="29.8" y="-130.7">Chicago</text>
+<text id="lbl-41460" class="lbl" x="-169.8" y="-346.7" text-anchor="end">Irving Park</text>
+<text id="lbl-41480" class="lbl" x="-233" y="-399.3" transform="rotate(-45 -233 -399.3)">Western</text>
+<text id="lbl-41490" class="lbl" x="29.8" y="103.3">Harrison</text>
+<text id="lbl-41500" class="lbl" x="-169.8" y="-366.7" text-anchor="end">Montrose</text>
+<text id="lbl-41510" class="lbl" x="-199" y="-60.7" text-anchor="end" transform="rotate(-45 -199 -60.7)">Morgan</text>
+<text id="lbl-41660" class="lbl" x="29.8" y="-14.7" style="font-size:8.5px">Lake</text>
+<text id="lbl-41670" class="lbl" x="-407" y="-87.3" transform="rotate(-45 -407 -87.3)">Conservatory</text>
+<text id="lbl-41680" class="lbl" x="-190" y="-459.8" text-anchor="middle">Oakton-Skokie</text>
+<text id="lbl-41690" class="lbl" x="129.8" y="166.3">Cermak-McCormick Pl.</text>
+<text id="lbl-41700" class="lbl" x="129.8" y="-21.7">Washington/Wabash</text>
+<text id="lbl-41710" class="lbl" x="-272" y="-87.3" transform="rotate(-45 -272 -87.3)">Damen</text>
+<text class="lname" x="10" y="354.5" text-anchor="end" fill="#C60C30" opacity="1">Red Line</text>
+<text class="lname" x="-845" y="-388" text-anchor="middle" fill="#00A1DE" opacity="1">Blue Line</text>
+<text class="lname" x="-757" y="124.5" text-anchor="end" fill="#00A1DE" opacity="1">Blue Line</text>
+<text class="lname" x="-390" y="-404" text-anchor="end" fill="#62361B" opacity="1">Brown Line</text>
+<text class="lname" x="-782" y="-75.5" text-anchor="end" fill="#009B3A" opacity="1">Green Line</text>
+<text class="lname" x="-60" y="322" text-anchor="middle" fill="#009B3A" opacity="1">Green Line</text>
+<text class="lname" x="200" y="324" text-anchor="middle" fill="#009B3A" opacity="1">Green Line</text>
+<text class="lname" x="-420" y="372" text-anchor="middle" fill="#F9461C" opacity="1">Orange Line</text>
+<text class="lname" x="-86" y="-520" text-anchor="end" fill="#522398" opacity="1">Purple Line</text>
+<text class="lname" x="-657" y="214.5" text-anchor="end" fill="#E27EA6" opacity="1">Pink Line</text>
+<text class="lname" x="-290" y="-511" text-anchor="end" fill="#B39B00" opacity="1">Yellow Line</text>
+</g>
+<g id="legend" pointer-events="none" transform="translate(350 272)" font-size="9" fill="#5B6873" letter-spacing=".3">
+<defs><linearGradient id="legend-tail" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="22" y2="0"><stop offset="0" stop-color="#C60C30" stop-opacity="0"/><stop offset="1" stop-color="#C60C30" stop-opacity=".55"/></linearGradient></defs>
+<path d="M2 0H22" stroke="url(#legend-tail)" stroke-width="5.88" stroke-linecap="round" fill="none"/>
+<circle cx="22" cy="0" r="4.2" fill="#C60C30" opacity=".9"/>
+<text x="38" y="3.2">moving train</text>
+<circle cx="22" cy="17" r="4.2" fill="#8E0A22" stroke="#2A2A2A" stroke-width="1.1"/>
+<text x="38" y="20.2">stopped train</text>
+<circle cx="22" cy="34" r="4.3" fill="#F6F4EF" stroke="#9B9B9B" stroke-width="1.35" stroke-dasharray="2.2 1.6"/>
+<path d="M19.63 31.63L24.37 36.37M24.37 31.63L19.63 36.37" stroke="#8A8A8A" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+<text x="38" y="37.2">closed station</text>
+<circle cx="22" cy="51" r="6.9" fill="none" stroke="#E0A030" stroke-width="1.4" stroke-opacity=".5"/>
+<circle class="st" cx="22" cy="51" r="4.3"/>
+<text x="38" y="54.2">unclear alert</text>
+<path d="M10 68H30" stroke="url(#hatch)" stroke-width="8" stroke-linecap="round" fill="none"/>
+<text x="38" y="71.2">no service</text>
+</g>
+<g id="trains"></g>
+</svg>

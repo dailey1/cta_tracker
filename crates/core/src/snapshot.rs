@@ -10,7 +10,7 @@ use crate::network::station;
 use crate::parse::arrivals::Arrivals;
 use crate::parse::positions::{Positions, Train};
 use crate::placement::{place, TrainPlacement};
-use crate::status::NetworkStatus;
+use crate::status::{pexp_running, NetworkStatus, PexpBand};
 use crate::style::{dot_style, DotStyle};
 use crate::time::{CtaTime, Zone};
 
@@ -44,6 +44,9 @@ pub struct Snapshot {
     pub hidden: u16,
     /// Closures, blockages and notices from service alerts.
     pub status: NetworkStatus,
+    /// Draw the Purple Express (Howard–Loop) band at full strength? False
+    /// fades it: no Purple train south of Howard for `PEXP_HOLD_S`.
+    pub pexp_active: bool,
 }
 
 /// Is this train's prediction too old to trust (a "ghost")?
@@ -51,7 +54,16 @@ pub fn is_stale(t: &Train, now: &CtaTime) -> bool {
     t.predicted_at.seconds_until(now) > STALE_TRAIN_S
 }
 
+/// Snapshot with no memory between calls: `pexp_active` reflects this
+/// response only. Use [`build_snapshot_with`] to hold the band for
+/// `PEXP_HOLD_S` after the last express train.
 pub fn build_snapshot(p: &Positions, elapsed_ms: u32, status: NetworkStatus) -> Snapshot {
+    build_snapshot_with(p, elapsed_ms, status, &mut PexpBand::default())
+}
+
+/// As [`build_snapshot`], updating the caller-kept Purple Express state.
+pub fn build_snapshot_with(p: &Positions, elapsed_ms: u32, status: NetworkStatus, pexp: &mut PexpBand) -> Snapshot {
+    let mut placements = Vec::with_capacity(p.trains.len());
     let mut hidden = p.skipped;
     let mut trains = Vec::with_capacity(p.trains.len());
     for t in &p.trains {
@@ -60,6 +72,9 @@ pub fn build_snapshot(p: &Positions, elapsed_ms: u32, status: NetworkStatus) -> 
             hidden = hidden.saturating_add(1);
             continue;
         };
+        if t.line == LineId::P {
+            placements.push(pl);
+        }
         trains.push(TrainView {
             line: t.line,
             run: t.run.clone(),
@@ -77,14 +92,23 @@ pub fn build_snapshot(p: &Positions, elapsed_ms: u32, status: NetworkStatus) -> 
             style: dot_style(&pl, t.delayed),
         });
     }
-    Snapshot { timestamp: p.timestamp, zone: p.timestamp.zone(), latency: latency(elapsed_ms), trains, hidden, status }
+    let pexp_active = pexp.observe(pexp_running(&placements), p.timestamp);
+    Snapshot {
+        timestamp: p.timestamp,
+        zone: p.timestamp.zone(),
+        latency: latency(elapsed_ms),
+        trains,
+        hidden,
+        status,
+        pexp_active,
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ArrivalView {
     pub line: LineId,
     pub destination: String,
-    /// `HH:MM` Central time.
+    /// 12-hour Central time with a/p, e.g. `3:09p` (Q20).
     pub time: String,
     /// Whole minutes from the response timestamp (0 = due).
     pub minutes: i64,
@@ -114,7 +138,7 @@ pub fn build_arrivals_view(a: &Arrivals, id: MapId) -> ArrivalsView {
         .map(|x| ArrivalView {
             line: x.line,
             destination: x.destination.clone(),
-            time: alloc::format!("{:02}:{:02}", x.arrive_at.hour, x.arrive_at.minute),
+            time: x.arrive_at.clock12(),
             minutes: (a.timestamp.seconds_until(&x.arrive_at) / 60).max(0),
             approaching: x.approaching,
             delayed: x.delayed,

@@ -83,7 +83,7 @@ pub const POSITIONS_ONE_TRAIN: &str = r#"{"ctatt":{"tmst":"2026-12-21T14:05:00",
 /// One active closure alert for Jarvis (Red Line).
 pub const ALERTS_ONE_CLOSURE: &str = r#"{"CTAAlerts":{"TimeStamp":"20261221 14:05","ErrorCode":"0","ErrorMessage":null,"Alert":[
  {"AlertId":"1","Headline":"Jarvis Temporarily Closed","ShortDescription":"x","Impact":"Station Closure","SeverityScore":"39",
-  "MajorAlert":"0","EventStart":"20261221 13:00","EventEnd":null,"ImpactedService":{"Service":[
+  "MajorAlert":"0","EventStart":"20261221 13:00","EventEnd":"20261221 18:00","ImpactedService":{"Service":[
    {"ServiceType":"R","ServiceId":"Red"},{"ServiceType":"T","ServiceId":"41190"}]}}]}}"#;
 
 /// GET as a browser would send it (with a Host header).

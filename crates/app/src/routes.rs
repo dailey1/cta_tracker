@@ -17,8 +17,8 @@ use cta_core::parse::alerts::parse_alerts;
 use cta_core::parse::arrivals::parse_arrivals;
 use cta_core::parse::positions::parse_positions;
 use cta_core::request::{self, Endpoint, RequestSpec};
-use cta_core::snapshot::{build_arrivals_view, build_snapshot};
-use cta_core::status::network_status;
+use cta_core::snapshot::{build_arrivals_view, build_snapshot_with};
+use cta_core::status::{network_status, PexpBand};
 use serde::Serialize;
 use tracing::warn;
 
@@ -50,6 +50,8 @@ pub struct AppState {
     arrivals: Keyed<MapId>,
     arrivals_budget: Bucket,
     health: Mutex<Health>,
+    /// When a Purple train was last seen south of Howard (core has no clock).
+    pexp: Mutex<PexpBand>,
     index: String,
     /// Extra hostnames accepted in the Host header (IPs and localhost always are).
     allowed_hosts: Vec<String>,
@@ -68,6 +70,7 @@ impl AppState {
             arrivals: Keyed::new(ARRIVALS_TTL_S, FAIL_TTL_S),
             arrivals_budget: Bucket::new(ARRIVALS_PER_MINUTE, ARRIVALS_BURST),
             health: Mutex::new(Health { up: true, ..Health::default() }),
+            pexp: Mutex::new(PexpBand::default()),
             index: INDEX_HTML.replace("<!--MAP-->", MAP_SVG),
             allowed_hosts: allowed_hosts.into_iter().map(|h| h.to_ascii_lowercase()).collect(),
         })
@@ -191,7 +194,10 @@ async fn snapshot(State(s): State<Arc<AppState>>) -> Response {
                 }
             };
             let status = network_status(alerts.as_ref(), &p.timestamp);
-            let snap = build_snapshot(&p, e.elapsed_ms, status);
+            let snap = {
+                let mut band = s.pexp.lock().unwrap_or_else(|p| p.into_inner());
+                build_snapshot_with(&p, e.elapsed_ms, status, &mut band)
+            };
             s.record(Endpoint::Positions, Ok(Some(snap.timestamp.to_string())));
             api_json(StatusCode::OK, &snap)
         }

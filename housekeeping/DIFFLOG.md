@@ -656,3 +656,353 @@ left in place for the owner to decide (see chat).
   removed (its work was merged at cp-9; this also removed its `api.key` link).
 
 **Checked:** pre-commit hook (tests, clippy, thumbv7em, riscv32imac).
+
+## Checkpoint 10: map v3, page polish, alert states
+
+Three parallel agents (map, page, alerts); merged, reviewed by the architect
+and code-reviewer (report only), fixed and committed by the main agent.
+
+**Map v3** (`tools/layout_v3.py`, served)
+- Water `#93BCDA` (darker, kept greyer than the Blue Line); river 17 wide
+  (was 11), main stem moved so it shows between Lake St and Grand.
+- Tracks: lane offset 2.9, stroke 3.8 (were 2.4 / 3.1); band pitch 12.
+- viewBox fitted around all content with a 44-unit margin on every side.
+- Basic legend in the lake (Q34/Q40); `class="pexp"` on Purple paths
+  Howard–Loop, with a contract test.
+
+**Page**
+- Train dots r 4.8 with a dark edge (Q32); stopped dots a darker shade of
+  the line colour (OKLab, Q28).
+- 12-hour times with a/p everywhere, `CtaTime::clock12` in core (Q20).
+- CTA-down screen: no key/limit hints (Q19); keeps the last-good time (Q42).
+- Refresh 15 s (Q5); arrivals 45/min burst 12 (Q23/Q50).
+
+**Alerts**
+- Elevator, escalator and facility notices dropped everywhere (Q9).
+- Station states `closed` (✕), `long_term` (faded 30%, Q6/Q35/Q47/Q49),
+  `unclear` (faint amber ring, Q2/Q36), `notice`; popups show CTA's short
+  description (Q48).
+- Purple Express band fades 10 min after the last express (Q10/Q39);
+  `PexpBand` hold kept by the app, CTA timestamps only.
+
+**Review fixes**
+- A Purple train standing at Howard no longer lights the band (architect M1;
+  test fails without the fix).
+- Late, older Purple sightings can't shorten the hold; unreadable EventEnd
+  keeps the ✕; an elevator word inside a train headline no longer drops the
+  alert; rate-limit test runs on a paused clock.
+- Docs: README, SPEC, howto, ROADMAP (cp-9/cp-10 rows, alert mapping, Purple
+  Express rule, four checks); two superseded feature notes marked in
+  questions.md.
+
+**Tests changed (owner decisions):** cache 30→15 s, rate limit (45, 12),
+times "14:09"→"2:09p", Jarvis fixtures got end dates, elevator test expects
+a drop, State/Lake is LongTerm, no-end-date closure fades only after 30 days.
+
+**Checked:** 121 tests, clippy clean, thumbv7em and riscv32imac builds,
+`node --check`.
+
+**Carried forward (ROADMAP):** pexp flag into generated data; one snapshot
+builder; DST skew in the Purple Express hold (negligible).
+
+## EXP-1 start: branch exp-1
+
+- Experiment EXP-1 (streets and landmarks, darker water) runs on branch
+  `exp-1` off cp-10; main is untouched. Every EXP-1 commit message starts
+  with `EXP-1`. To drop the experiment: don't merge the branch.
+- questions.md: Q51–Q54 (EXP-1 setup) recorded; Manager review queue ticked.
+
+## EXP-1: map v4, streets, landmarks, darker water
+
+**Added** (`tools/layout_v4.py`, `tools/mapgeom.py`, `tools/build_map.py`)
+- Water `#81A9C9` (was `#93BCDA`), still grey-blue against the Blue Line;
+  lake text `#3B6A91`.
+- `#streets` under everything: Michigan, Lake Shore Dr, State, Madison,
+  Halsted, Ashland, Western, Cicero, Roosevelt, North, Chicago, Irving Park,
+  Belmont (`#DAD6CD`, 1.7 wide) and the Kennedy, Dan Ryan, Eisenhower,
+  Stevenson (`#CBC6BA`, 3.0 wide). Each runs through the stations named for
+  it; streets are masked under all text; water sits on top of them.
+- `#landmarks` in grey `#9B9890` with 7 px labels: Wrigley Field and Rate
+  Field (diamonds), Soldier Field (field, on new Museum Campus land), United
+  Center (arena), Navy Pier (a land strip into the lake), O'Hare and Midway
+  (same plane, O'Hare 1.5×).
+- Street names placed automatically, clear of labels, markers, lanes and
+  water. `map.svg` is now v4; v1–v3 regenerate byte-identical;
+  network_gen.rs and network.json unchanged.
+
+**Tests:** `streets_sit_under_the_lines_and_ignore_the_pointer`,
+`landmarks_are_inert_and_under_the_lines` (map contract, 8/8).
+
+**Checked:** 123 tests, clippy clean, thumbv7em + riscv32imac builds,
+regenerating v4 reproduces the committed files exactly.
+
+**Judgment calls for the owner:** Q55–Q60. Reviews pending.
+
+## EXP-1: review fixes (pass 1)
+
+- Code review: no critical findings. Fixed: generator no longer crashes for
+  a layout with streets but no landmarks/expressways; deterministic tie order
+  in street-label placement (v4 output unchanged); contract test
+  `decoration_cannot_reach_page_hooks` (no classes or page ids inside
+  #streets/#landmarks, street names stay inside #streets, the street mask is
+  used once and only there); clearer assertions; one shared id scanner.
+- `.gitignore`: `.DS_Store`, `.claude/worktrees/`.
+- Architect review: geography and single-source items logged as Q61–Q65;
+  a second map pass is running for them.
+
+**Checked:** 124 tests, clippy, both embedded builds; v4 regenerates
+identically.
+
+## EXP-1: map pass 2 (single source, strict build, geography)
+
+- Streets and landmarks now follow the stations: `at("Name|Line")`,
+  `line_run()`, each street lists the stations it passes (`through`), each
+  landmark its anchor (`near`, dx, dy). The Kennedy and Stevenson are offsets
+  of the Blue and Orange Lines; the shoreline comes from the lake outline.
+- `tools/mapdeco.py` (new) holds the street/landmark code; station label
+  geometry has one source (`label_pos`). `layout_v4.py` imports v3 and
+  overrides only what changes (476 → 309 lines).
+- Strict build: v4 fails (exit 1, nothing written) if a street misses a
+  station, a landmark drifts from its anchor or overlaps a station, label,
+  lane or text, or a street name has no room. `--lenient` for drafts.
+- Geography: Wrigley Field level with Addison (Red); Cicero passes Midway;
+  Michigan meets Lake Shore Dr; United Center east of Damen. Calmer Circle
+  Interchange (flat Roosevelt, Dan Ryan at right angles, Stevenson ends at
+  the merge). Street names drawn above the water, own inert group.
+- Tests: O'Hare plane bigger than Midway's; Wrigley level with Addison;
+  Cicero passes Midway and Michigan meets Lake Shore; United Center placement.
+  `decoration_cannot_reach_page_hooks` made stricter for the separate
+  #streetnames group (no classes or hook ids, own pointer-events none, drawn
+  after the water and before the lines, no text left in #streets).
+
+**Checked:** 128 tests, clippy, both embedded builds; v1–v4 regenerate
+byte-identical; network tables unchanged.
+
+**Next:** the Manager reviews exp-1 (Q55–Q65) and decides on merging.
+
+## Map v5 (in progress): landmark catalogue and icons
+
+- `tools/icons.py`: 21 simple one-colour icon kinds (ballpark, stadium,
+  arena, museum, zoo, park, university, tower, theatre, aquarium,
+  planetarium, fountain, monument, temple, conservatory, Ferris wheel,
+  beach, market, gate, house, bean); `--sheet` writes a contact sheet.
+- `tools/landmarks_v5.py`: 31 landmarks anchored to stations, covering every
+  line and branch, with drop priorities for crowded areas; `--check`
+  verifies anchors and coverage. Not yet drawn on the map (the map v5 agent
+  is integrating them).
+
+## Map v5 (in progress): neighbourhood names
+
+- `tools/neighborhoods_v5.py`: 25 neighbourhood names (Skokie, Evanston,
+  Rogers Park, Uptown, Lakeview, Lincoln Park, Wicker Park, Garfield Park,
+  Pilsen, Bridgeport, Bronzeville, Woodlawn, …), anchored to stations, big
+  (18) and very faint (13% opacity); `--check` tests overlaps against the
+  map. Placement was tuned on the v4 geometry; to be re-checked on v5 when
+  the map agent integrates it.
+
+## Map v5 (in progress): neighbourhood names, owner revisions
+
+- Heavier, different face for neighbourhood names (Avenir Next / Futura,
+  weight 800, 11% opacity, tighter tracking so widths are unchanged), so they
+  read as a separate background layer from the station names.
+- Names that repeat a station name are back: Rosemont, Jefferson Park, Logan
+  Square, Chinatown (29 names in all). Avondale and Wicker Park moved to make
+  room.
+- Names may sit behind station labels, markers and train lines (owner: they
+  live in the background); the check still keeps them off the water, the
+  title/legend, landmarks and each other.
+
+**Checked:** `neighborhoods_v5.py --check`: 29 names, 0 problems; preview
+render on the v4 map (station names stay readable).
+
+## Map v5: landmarks, runways, Navy Pier, neighbourhoods, compass (exp-1)
+
+Built by three parallel agents (map base, landmarks, neighbourhoods), merged
+by the main agent. `tools/layout_v5.py` + `tools/mapdeco_v5.py`; the app now
+serves v5. v1–v4 regenerate unchanged; network tables unchanged.
+
+- Streets and expressways removed (owner: only makes sense to scale).
+- Landmarks darker and bolder (#77736B, 9 px labels; darker ink on water):
+  28 of the 31 catalogue entries drawn (Adler Planetarium, North Park Univ.
+  and Chinatown gate left out for room).
+- Navy Pier: 124 long with a rounded end and a Ferris wheel.
+- Soldier Field on the mainland; the peninsula is gone, shoreline natural.
+- Airports as runway diagrams at one scale: O'Hare 8 runways, Midway 5.
+- Station labels can flip sides (`LABEL_SIDE`, plus automatic flip when a
+  landmark covers one); none needed in the final layout.
+- Compass on the lake, top right; subtitle "THE LOOP & BEYOND · LIVE TRAIN
+  MAP".
+- Line titles: Yellow and Orange moved onto land, Brown away from Montrose
+  (Blue); strict check that titles stay off water and labels.
+- Neighbourhood names drawn faint under the lines (allowed behind labels and
+  lines, per owner); Rosemont moved clear of O'Hare's runways.
+- Strict build fails on overlaps among landmarks, runways, pier, names,
+  labels, lanes, titles, water and frame (`--lenient` for drafts).
+
+**Tests:** map contract 15: street tests replaced by `served_map_has_no_streets`
+(owner removed streets); plane test replaced by runway counts (8/5, O'Hare
+footprint > 3× Midway); new compass, Ferris wheel, Soldier Field mainland and
+layering tests; decoration hook test now covers landmarks, neighbourhoods
+and compass.
+
+**Checked:** 130 tests, clippy, both embedded builds, strict v5 build.
+
+**Not done yet (next session):** architect + code-reviewer pass; landmark
+icons may sit on faint neighbourhood names in ~20 places (busy around
+Uptown/Edgewater/Lincoln Park); Chinatown gate redraw (Chinese style) and
+put back; icons could be larger; Orange Line title spot is acceptable, not
+ideal.
+
+## Map revision (owner notes, 2026-12-22): Chinatown gate redrawn
+
+- `tools/icons.py` `gate`: redrawn as a Chinese paifang (Chicago's Chinatown
+  Gate on Wentworth): small upper roof with upswept tips on a short neck,
+  wide main roof with flaring eaves, lintel with a central name plaque,
+  two pillars on plinths. Same box (-0.5, -0.42, 0.5, 0.44), same stroke and
+  tint as the other icons. Not on the map yet (Chinatown is still in
+  LM_DROP); the landmarks agent puts it back.
+
+**Checked:** contact sheet and 16/24/48 renders; strict v5 build (map
+unchanged, gate not drawn yet); clippy; tests (pre-commit).
+
+## Map revision: neighbourhood names horizontal and wrapped
+
+- `tools/neighborhoods_v5.py`: every name horizontal (rotation removed; an
+  `angle` now raises). Two-word names wrap onto two lines via tspans,
+  centred on the anchor; the overlap box is the upright multi-line box.
+- All 29 names re-placed: Rogers Park/Edgewater/Uptown west of the Red/Purple
+  line, Avondale/Logan Square/Wicker Park in the open land west of the Blue
+  diagonal, Lincoln Park under the Zoo, West Loop between Pink and
+  Quincy/Wells, The Loop between Art Institute and Buckingham Fountain.
+- `--check` now defaults to layout 5 and also checks v5 decoration (runways,
+  Navy Pier, frame); landmark icons may still sit on names.
+
+**Checked:** `neighborhoods_v5.py --check` 29 names / 0 problems; strict v5
+build; tests, clippy, both embedded builds.
+
+## Map revision: Navy Pier at the owner's size; Museum Campus and Burnham Harbor
+
+Owner sketch for size, real geography for shape (pier agent + main agent).
+
+- Navy Pier complex on the river's north bank: land-colour pier (30 thick,
+  to x 425) with a wider round head; Polk Bros Park (green) at the land end;
+  Milton Lee Olive Park (green) to the north across a water inlet, out to
+  ~40% of the pier, with Ohio Street Beach (sand) at its south-west corner.
+  Ferris wheel 26, a third of the way out; "Navy Pier" label on the pier.
+- Museum Campus (reverses v5's "natural shoreline" for this area, owner
+  request): Solidarity Dr causeway to the Adler round point, Northerly Island
+  (green, sand beach, lagoon), Burnham Harbor labelled on the water
+  (quiet two-row water label).
+- Adler Planetarium back on the map at the round point (label right,
+  `label_gap` per landmark, new optional key in mapdeco_v5).
+- New colours, lakefront only: park green #DCE4CF, sand #EDE1BF.
+- `check_lakefront` replaces the pier check (land end on land, reaches the
+  lake, clear of labels/lanes/titles/compass/river/frame; harbor label on
+  open water); lakefront land counts as land; neighbourhood names keep off it.
+
+**Tests:** map contract +2 (`navy_pier_is_a_long_pier_with_its_parks`,
+`museum_campus_has_northerly_island_and_burnham_harbor`); none removed.
+**Checked:** 132 tests, clippy, both embedded builds, strict v5 build,
+neighbourhood and landmark checks.
+
+## Map revision: bigger landmarks, fewer of them, airport squircles, Chinatown back
+
+- `LM_SIZE_SCALE` 1.6 (icons ~18-21 units, were 11-13); labels 10 px (were
+  9), weight 400; ink a touch darker (#6E6A62 icons, #67635B labels).
+  Labels switch to on-water ink only when a row is mostly on water.
+- Dropped for room (owner: drop the less common ones, keep every stadium):
+  North Park Univ., Buckingham Fountain, Montrose Beach, Logan Sq. Monument,
+  Garfield Park Conservatory, F.L. Wright Home, Douglass Park, Mexican Art
+  Museum, IIT. Kept 22, including Wrigley, Rate Field, Soldier Field, United
+  Center. Holocaust Museum kept (Yellow's only landmark), moved west of the
+  North Branch. Blue (O'Hare branch) counts as covered by the O'Hare runway
+  diagram (`AIRPORT_COVER`); `--check` now also tests the drawn set.
+- Chinatown back with the new paifang gate, south-west of Cermak-Chinatown
+  under Halsted (Orange); Rate Field below it. Soldier Field south of the
+  causeway by Burnham Harbor; two-row labels for Field Museum, Soldier Field,
+  MSI.
+- Airports: runways unchanged, on a light-grey (#E3E0D9) squircle (quarter
+  superellipses, n = 5) padded around the runways; checked as part of the
+  airport. Midway anchor moved 4 units so its squircle clears Little Village.
+
+**Tests:** map contract +1 (`airports_sit_on_a_lighter_squircle`); none removed.
+**Checked:** 133 tests, clippy, both embedded builds, strict v5 build (v1-v4
+unchanged), landmark and neighbourhood checks.
+
+## Map revision: three-tier title
+
+- Owner: title "Chicago 'L'" (unchanged, 34), then "THE LOOP" at subtitle
+  size (15), then "LIVE TRAIN MAP" smaller (9). "& Beyond" removed.
+  New optional `TAGLINE` in the layout, drawn by build_map and included in
+  mapdeco_v5's fixed-text overlap check. v1-v4 unchanged.
+
+**Checked:** strict v5 build, 133 tests.
+
+## Map revision: lakefront round 2 (owner feedback)
+
+- Navy Pier complex is one connected landmass like real maps: broad base at
+  the shore (pier root + Polk Bros area, a little south of the pier),
+  Milton Lee Olive Park as a trapezoid to the north (diagonal west edge from
+  the Ohio Street Beach corner, flat north, straight east, out to ~44% of the
+  pier), a rectangular slip between it and the pier, closed at its west end.
+  Pier body 21 thick with a 32-wide round head; Ferris wheel on the pier root.
+- No green or sand anywhere (owner): all lakefront land is the map land
+  colour; park/beach/lagoon shapes and colours removed.
+- Northerly Island is one stretch (lagoon removed); causeway 12 thick (was 8),
+  Adler point radius 13.
+
+**Tests:** pier/campus contract tests updated to the owner's decisions
+(beach and lagoon parts no longer required, `!contains("lagoon")`, all
+lakefront fills must be land colour); still 133.
+**Checked:** 133 tests, clippy, both embedded builds, strict v5 build,
+landmark and neighbourhood checks.
+
+## Map revision: Ferris wheel out on the pier; Sears Tower on the right bank
+
+- Ferris wheel moved out along the pier next to "Navy Pier" (x 332, label
+  centred at 377); it overhangs the water a little (owner: fine) and is
+  drawn darker (#5A564F, optional per-icon ink in mapdeco_v5.icon_svg).
+- "Willis Tower" renamed "Sears Tower" (owner); slug `sears-tower`.
+  Now on the east bank, between the river and the Loop's Wells St side,
+  between Washington/Wells and Quincy/Wells (Wacker & Adams), label left.
+- River: v5 overrides v3's RIVER with the confluence and South Branch 5 units
+  further west (centre -143, was -138) to make room; still clear of Clinton
+  (Green, Blue) and Grand (Blue). Pilsen nudged 3 units west to keep its gap.
+  Station geometry and core tables unchanged.
+
+**Checked:** 133 tests, clippy, both embedded builds, strict v5 build (v1-v4
+unchanged), landmark and neighbourhood checks.
+
+## EXP-1 review: architect + code-reviewer, reconciled and fixed
+
+Both reviews: nothing blocking; key safety, no_std, page hooks and
+reproducibility hold. They agreed on the fallbacks, the stale neighbourhood
+check, the served-map trap, stale prose and missing tests; the code-reviewer
+also found three real generator bugs.
+
+- Pier head corners were off by one (sharp NE, big round SE): fixed to a
+  symmetric round east end; `rounded_closed` now raises on a radius/corner
+  count mismatch.
+- The Ferris wheel and "Navy Pier" were never checked against each other
+  (same tag): explicit check added (verified it fires).
+- Landmark labels could sit on neighbourhood names (only icons were meant
+  to): now checked in the build and in `neighborhoods_v5.py --check`; Uptown,
+  Albany Park, Garfield Park, West Loop and Bronzeville nudged clear.
+- `neighborhoods_v5.py --check` used a stale "navy pier" prefix: now uses the
+  lakefront tags, same rules as the build (gaps still 3 vs 2).
+- Import fallbacks and stand-in icons/catalogues removed: a broken import
+  fails the build (output was byte-identical, so they were dead).
+- `build_map.py`: only `SERVED_VERSION` (5) writes map.svg, network.json and
+  network_gen.rs; older drafts write artifacts only unless `--serve`.
+  howto.md updated (v5 commands, checkpoint list).
+- Stale prose fixed (natural shoreline, Adler, Chinatown, Willis, dead
+  `NAVY_PIER` dict); `esc` escapes `"`.
+- Tests: +6 from the code-reviewer (title tiers, Sears Tower east of the
+  river, wheel by its name, horizontal names, Chinatown, squircle lighter);
+  land-colour test reads the map's own land fill. None removed.
+- ROADMAP (architect): EXP-1 row, v5 id contract, planned cp-11 merge
+  milestone, cleanup list with status.
+- Q66-Q68 opened for the Manager.
+
+**Checked:** 139 tests, clippy, both embedded builds, strict v5 build, v1-v4
+artifacts unchanged, landmark and neighbourhood checks.

@@ -135,6 +135,14 @@ impl CtaTime {
         let key = (self.month, self.day, self.hour);
         if key >= (3, start, 2) && key < (11, end, 2) { Zone::Cdt } else { Zone::Cst }
     }
+
+    /// 12-hour clock time with `a`/`p`, no leading zero on the hour, seconds
+    /// dropped (rounded down): `3:09p`, `12:00a` (midnight), `12:15p` (noon).
+    pub fn clock12(&self) -> alloc::string::String {
+        let h = match self.hour % 12 { 0 => 12, h => h };
+        let ap = if self.hour < 12 { 'a' } else { 'p' };
+        alloc::format!("{}:{:02}{}", h, self.minute, ap)
+    }
 }
 
 impl fmt::Display for CtaTime {

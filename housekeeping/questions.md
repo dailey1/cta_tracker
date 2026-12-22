@@ -15,7 +15,11 @@ The default is what's built until you answer. To answer: tell me in chat
 
 | # | Question | Default in use |
 |---|----------|----------------|
-| — | None open. | — |
+| Q61 | (EXP-1 architect) Wrigley Field sits level with Wilson, not Addison (Red). Move it next to Addison, even if it has to go on the east side of the Red Line? | Yes, move it. → Done: level with Addison, just east of its label (no room west: Purple/Brown fill it). |
+| Q62 | (EXP-1 architect) Cicero Ave runs straight south and misses Midway, though Midway is on Cicero. Add a jog so it passes Midway? | Yes. → Done: Cicero jogs along the Stevenson, then runs south through Midway. |
+| Q63 | (EXP-1 architect) Michigan Ave ends like a hook near Chicago Ave. Run it up to meet Lake Shore Dr at Oak St? Halsted north to North/Clybourn too? | Michigan yes; Halsted no (more clutter on the north side). → Done: Michigan meets Lake Shore Dr north of Chicago Ave. |
+| Q64 | (EXP-1 architect) The Kennedy is drawn on the south-west side of the Blue Line all the way in (really it crosses to the east side near Logan Square), to keep it clear of station labels. Accept? | Accept (decorative map). |
+| Q65 | (EXP-1 architect) Before merging exp-1 into main: make streets and landmarks follow the stations automatically (so they can't drift), split the street code into its own file, and make the map build fail on overlaps instead of warning? | Yes. → Done on exp-1: streets/landmarks are anchored to stations (`through` / `near`), street code is in tools/mapdeco.py, and the build fails if a street misses its station or a landmark overlaps anything. Merge is your call. |
 
 ## CLOSED QUESTIONS
 
@@ -64,6 +68,28 @@ Questions are never deleted: once answered they move here with the answer.
 | Q39 | (from Q10) When is the Purple Express "active"? CTA reports express runs as ordinary Purple trains. | your suggestions are fine → default adopted: Band shows when any Purple train is placed south of Howard (on the Red/Purple trunk or the Loop); fades 10 min after the last one leaves. | 2026-12-21 |
 | Q40 | (from Q34) What goes in the basic legend? | your suggestions are fine → default adopted: Five rows: moving train, stopped train, closed station, unclear alert (amber ring), no service (hatched). Small, grey text, lower right in the lake. | 2026-12-21 |
 | Q41 | Before I commit the wave as checkpoint cp-10: run the architect and code-reviewer agents over it (they report only, never commit)? | your suggestions are fine → default adopted: Yes, then you check it live before the tag. | 2026-12-21 |
+| Q42 | (page agent) The CTA-down screen now shows only "Connection to the CTA is down" as the heading, but still has one plain sentence under it ("Live train data isn't available right now…") and a small "Last good data: 3:09p" line. Keep those two, or heading only? | keep both, i like the last known state time | 2026-12-21 |
+| Q43 | (page agent) Normal refresh is now 15 s; after a failed refresh the page waits 30 s before retrying. Keep 30 s while the CTA is down? | this is fine | 2026-12-21 |
+| Q44 | (page agent) "Last updated" now reads "3:09p" with no seconds, matching the 12-hour style. OK? | yes, this is good | 2026-12-21 |
+| Q45 | (map agent) Legend dots are slightly smaller than the live train dots (4.2 vs 4.8) to keep the legend calm. Match them? | this is fine, they don't need to perfectly match, we can adjust in the future if needed. | 2026-12-21 |
+| Q46 | (map agent) The wider river now just touches the Grand and Merch. Mart station markers (true to life: the Mart sits on the river). Add a little clearance? | this is fine that its touching | 2026-12-21 |
+| Q47 | (alerts agent, refines Q35) CTA emergency closures (e.g. "Jarvis Temporarily Closed" for police activity) usually have **no end date**. Under "no end date = long-term" they would draw faded, quieter than a short closure. Count a no-end-date closure as long-term only once it has been active 30+ days, and show the ✕ until then?  The code reviewer flagged the same for incidents ("No trains at X due to police activity"), which also come with no end date. | yea, if there is no end date then just 30 days, but if it says an end date that is 30+ days out then gray it out → Done: no end date fades only after 30 days active; an end date 30+ days from start (or from now) fades at once. | 2026-12-21 |
+| Q48 | (alerts agent) A delay alert naming single stations that don't form a stretch (e.g. "Delays at Howard") gets the faint amber ring. OK? | yes, explain in the pop up what the error is. → Done: popup shows CTA's short description under the headline. | 2026-12-21 |
+| Q49 | (alerts agent) Long-term closed stations (marker and label) are drawn at 22% opacity. OK, or adjust after seeing it live? | lets raise it to 30%, 22% is a little too faded → Done: 30%. | 2026-12-21 |
+| Q50 | (architect) Correction to my Q5/Q23 table: at 60 arrivals/min, the absolute worst case (someone hovering new stations nonstop for 24 h) is about 92.5k calls/day (86.4k arrivals + 5.8k positions + 0.3k alerts), close to the 100k limit. I had wrongly put it at ~35k. Real use is a few hundred arrivals a day. Keep 60/min, or lower to 45/min (~71k worst case)? | this is fine → Done: 45/min, burst 12. | 2026-12-21 |
+| Q51 | (EXP-1) Where should the streets/landmarks experiment live? | Branch exp-1 (Recommended). → Done: branch `exp-1` off cp-10; all commits prefixed EXP-1. | 2026-12-21 |
+| Q52 | (EXP-1) Which streets to draw? | key ~12 + expressways, have the expressways be a slightly darker shade then the roads → Michigan, Lake Shore Dr, State, Madison, Halsted, Ashland, Western, Cicero, Roosevelt, North, Chicago, Irving Park, Belmont + Kennedy, Dan Ryan, Eisenhower, Stevenson (darker grey). | 2026-12-21 |
+| Q53 | (EXP-1) Labels for streets and landmarks? | Small grey labels (Recommended). White Sox park labelled "Rate Field" (its name since 2024). | 2026-12-21 |
+| Q54 | (EXP-1) How far to take it while you are away? | send it all the way, finish it to completion how you decide, then we can take it another way if we need. | 2026-12-21 |
+| Q55 | (EXP-1) The map is shifted sideways in places (the Orange and Pink Lines are drawn east/west of true), so Western, Ashland and Halsted take a short jog along a crossing road to still pass their named stations. OK, or prefer straight diagonals? | Closed: superseded by map v5 (streets removed, owner). Manager: close unless relevant. (default was: Short jogs (diagonals looked like extra streets).) | 2026-12-22 |
+| Q56 | (EXP-1) Wrigley Field only fits without touching a line about 25 units north of Addison (Red), level with Wilson, between the Brown and Purple/Red Lines. OK? | Closed: superseded by map v5 (Wrigley now level with Addison, see Q61). Manager: close unless relevant. (default was: Yes; it reads as "by Addison/Wrigleyville".) | 2026-12-22 |
+| Q57 | (EXP-1) The airport planes have no text of their own, because the end stations are already named O'Hare and Midway. OK? | Closed: superseded by map v5 (planes replaced by runway diagrams on squircles). Manager: close unless relevant. (default was: Yes, no extra label.) | 2026-12-22 |
+| Q58 | (EXP-1) To give Soldier Field land east of Lake Shore Dr, a small Museum Campus / Northerly Island landfill was added to the shoreline. OK? | Closed: superseded by map v5 (Museum Campus / Northerly Island redrawn as lakefront land in plain land colour, owner). Manager: close unless relevant. (default was: Yes (true to life).) | 2026-12-22 |
+| Q59 | (EXP-1) Irving Park Rd stops at Ashland, Roosevelt stops at the Pink Line and Halsted starts at the Eisenhower, to keep landmarks on the right side of streets and the map calm. State St is under the Red Line subway, so only its label shows. OK? | Closed: superseded by map v5 (streets removed, owner). Manager: close unless relevant. (default was: Yes.) | 2026-12-22 |
+| Q60 | (EXP-1) Street names are small (about 7.5 px at full view) and light grey, so they stay quiet. Bigger? | Closed: superseded by map v5 (streets removed, owner). Manager: close unless relevant. (default was: Keep; adjust after you see it.) | 2026-12-22 |
+| Q66 | (EXP-1 review) The "Sears Tower" label reads left of the icon, across the South Branch onto the west bank (as the Washington/Wells and Quincy/Wells labels do). Between the river and the Loop there is room for the icon but not for horizontal text unless the Clinton stations (Green, Blue) move west, which changes station geometry. Keep it, or move Clinton west to fit the label on the east bank? | Good as is (Manager): keep the label left, across the river. (default was: Keep (icon on the correct side; label like its neighbours).) | 2026-12-22 |
+| Q67 | (EXP-1 review) "THE LOOP" is now the title's second tier and also the faint neighbourhood name in the Loop. Keep both? | Good as is (Manager): keep both the title tier and the neighbourhood name. (default was: Keep both (one is the heading, one names the place).) | 2026-12-22 |
+| Q68 | (EXP-1 review) Q55-Q60 are about map v4 (streets, plane icons, the old landfill), which v5 replaced. Close them as "superseded by map v5"? | Close unless relevant (Manager): Q55-Q60 closed as superseded by map v5. (default was: Yes, close them (moved to CLOSED, not deleted).) | 2026-12-22 |
 
 ## Decisions made (and why)
 
@@ -104,9 +130,10 @@ Questions are never deleted: once answered they move here with the answer.
 - A soft **halo** behind at-station dots, so stopped trains read at a glance.
 - **Reset view** button, shown only when zoomed or panned.
 - Hint line on the CTA-down screen for "API key rejected" and "daily limit
-  reached".
+  reached". **Superseded by Q19 (removed in cp-10).**
 - Station popups list that station's notices (e.g. elevator out of service),
-  because those are most of the CTA's live alerts.
+  because those are most of the CTA's live alerts. **Superseded by Q9: elevator
+  and facility notices are dropped (cp-10); popups show train-service alerts only.**
 - `/health` also reports the last successful data time and the last error class
   (positions and alerts separately).
 - Review hardening (cp-8): CTA failures are shared for 10 s (alerts 60 s) instead
@@ -121,8 +148,8 @@ Questions are never deleted: once answered they move here with the answer.
       `artifacts/map_v1_preview.svg` with demo trains. Open either in a browser.
       Critique, accept, or choose the PNG instead. Later versions will be
       `map_v2.svg`, …
-- [ ] ROADMAP.md (by the architect)
-- [ ] DIFFLOG.md (what each commit added and tested, and the next step)
-- [ ] howto.md: run it (`cargo run --release -p cta-app`, then open http://127.0.0.1:8080/)
-- [ ] Manual checks I couldn't automate: hide the tab for 30 s+ (polling should stop),
+- [x] ROADMAP.md (by the architect)
+- [x] DIFFLOG.md (what each commit added and tested, and the next step)
+- [x] howto.md: run it (`cargo run --release -p cta-app`, then open http://127.0.0.1:8080/)
+- [x] Manual checks I couldn't automate: hide the tab for 30 s+ (polling should stop),
       and stop the server while the page is open (banner should appear, dots dim)
