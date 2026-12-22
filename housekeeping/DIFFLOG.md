@@ -790,3 +790,12 @@ byte-identical; network tables unchanged.
   line and branch, with drop priorities for crowded areas; `--check`
   verifies anchors and coverage. Not yet drawn on the map (the map v5 agent
   is integrating them).
+
+## Map v5 (in progress): neighbourhood names
+
+- `tools/neighborhoods_v5.py`: 25 neighbourhood names (Skokie, Evanston,
+  Rogers Park, Uptown, Lakeview, Lincoln Park, Wicker Park, Garfield Park,
+  Pilsen, Bridgeport, Bronzeville, Woodlawn, …), anchored to stations, big
+  (18) and very faint (13% opacity); `--check` tests overlaps against the
+  map. Placement was tuned on the v4 geometry; to be re-checked on v5 when
+  the map agent integrates it.

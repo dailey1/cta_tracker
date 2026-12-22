@@ -1,0 +1,275 @@
+"""Map v5: faint neighbourhood names (decorative).
+
+Big, widely tracked, very faint capitals in the open land beside the lines,
+so a viewer can tell which neighbourhoods each line runs through without the
+names competing with station labels. The map is a schematic, so every name
+is placed relative to a station of that neighbourhood ("Name|Line", the same
+reference convention as layout_v4.at / mapdeco), never by true coordinates:
+if the layout moves a station, its neighbourhood name moves with it.
+
+Each entry's anchor + (dx, dy) is the visual centre of the name; `angle`
+rotates about that centre (SVG degrees, clockwise positive; -90 reads bottom
+to top). `size` (and, rarely, `spacing`) override HOOD_FONT_SIZE and
+HOOD_LETTER_SPACING where the open space is tight.
+`optional=True` marks a name the base map may already draw itself
+(THE LOOP); `svg_group(..., include_optional=False)` leaves it out.
+
+    python3 tools/neighborhoods_v5.py --check [--layout N]
+    python3 tools/neighborhoods_v5.py --preview in.svg out.svg [--layout N] [--no-optional]
+
+--check resolves every anchor against the layout and reports approximate
+overlaps with station labels and markers, line lanes, the river, the lake,
+fixed text (title, line names, legend), landmarks and the other names.
+--preview inserts the names into an existing map SVG (just after the water
+group, so they sit under the lines and labels) and drops any #streets /
+#streetnames groups. Standard library only; uses build_map, mapdeco and
+mapgeom read-only.
+"""
+import argparse
+import importlib
+import math
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# --------------------------------------------------------------------------
+# Style
+# --------------------------------------------------------------------------
+HOOD_FONT_SIZE = 18          # map units; station labels are 9.5
+HOOD_FILL = "#3E4C59"        # slate: reads as a cool grey wash on the #F6F4EF land
+HOOD_OPACITY = 0.13
+HOOD_LETTER_SPACING = 3.5    # map units, i.e. ~0.2 em: wide tracking
+HOOD_WEIGHT = "600"
+HOOD_CAP_W = 0.68            # rough Helvetica capital advance, em (for the checks)
+HOOD_CAP_H = 0.72            # cap height, em
+
+# Blue O'Hare diagonal (Montrose -> Grand) runs at ~36.8 degrees.
+_DIAG = 36.8
+
+# name: display case (the map renders it uppercase)
+# near: "Station|Line" anchor; dx, dy: offset to the name's visual centre
+NEIGHBORHOODS = [
+    # ---- north: Yellow, Purple, Red ------------------------------------
+    dict(name="Skokie", near="Dempster-Skokie|Y", dx=-80, dy=-42),
+    dict(name="Evanston", near="Davis|P", dx=-82, dy=-24),
+    dict(name="Rogers Park", near="Howard|Red", dx=88, dy=-24, angle=-90, size=15),
+    dict(name="Edgewater", near="Thorndale|Red", dx=-60, dy=2, angle=-90, size=14, spacing=2.5),
+    dict(name="Uptown", near="Wilson|Red", dx=88, dy=-27, angle=-90, size=15),
+    dict(name="Lakeview", near="Belmont|Red", dx=66, dy=18, size=16),
+    dict(name="Lincoln Park", near="Fullerton|Red", dx=162, dy=32, angle=41, size=15, spacing=2.5),
+    # ---- northwest: Brown, Blue (O'Hare) --------------------------------
+    dict(name="Albany Park", near="Kedzie|Brn", dx=-21, dy=-60, size=16),
+    dict(name="Norwood Park", near="Harlem|N|Blue", dx=-40, dy=30, size=16),
+    dict(name="Avondale", near="Belmont|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
+    dict(name="Wicker Park", near="Damen|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
+    # ---- west: Green (Lake), Blue (Forest Park), Pink --------------------
+    dict(name="Oak Park", near="Oak Park|G", dx=-20, dy=34),
+    dict(name="Austin", near="Austin|G", dx=20, dy=90),
+    dict(name="Garfield Park", near="Conservatory|G", dx=-5, dy=100),
+    dict(name="West Loop", near="Morgan|G", dx=-18, dy=108, angle=-90, size=14),
+    dict(name="Forest Park", near="Forest Park|Blue", dx=-90, dy=72, size=16),
+    dict(name="Cicero", near="54th/Cermak|Pink", dx=-10, dy=72, size=16),
+    dict(name="Little Village", near="Central Park|Pink", dx=-10, dy=66, size=16),
+    dict(name="Pilsen", near="18th|Pink", dx=45.5, dy=-1, size=14),
+    # ---- south: Orange, Red, Green --------------------------------------
+    dict(name="Bridgeport", near="Halsted|Org", dx=-25, dy=74, size=16),
+    dict(name="Bronzeville", near="47th|Red", dx=75, dy=17, angle=-90, size=13, spacing=2),
+    dict(name="Englewood", near="Ashland/63rd|G", dx=-25, dy=45, size=15),
+    dict(name="Chatham", near="87th|Red", dx=73, dy=44, size=16),
+    dict(name="Woodlawn", near="Cottage Grove|G", dx=-10, dy=55, size=16),
+    # ---- the Loop: the base map may letter it itself --------------------
+    dict(name="The Loop", near="Washington/Wabash|G", dx=67, dy=25, size=16, optional=True),
+]
+
+
+# --------------------------------------------------------------------------
+# Geometry and drawing
+# --------------------------------------------------------------------------
+def _f(v):
+    s = f"{v:.2f}".rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
+
+
+def _esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
+
+
+def size_of(h):
+    return h.get("size") or HOOD_FONT_SIZE
+
+
+def centre(L, h):
+    """Visual centre (x, y) of a name: its anchor station plus (dx, dy)."""
+    x, y = L.at(h["near"])
+    return x + h.get("dx", 0), y + h.get("dy", 0)
+
+
+def spacing_of(h):
+    return h.get("spacing", HOOD_LETTER_SPACING)
+
+
+def text_width(h):
+    fs, ls = size_of(h), spacing_of(h)
+    return len(h["name"]) * (fs * HOOD_CAP_W + ls) - ls
+
+
+def polygon(L, h, pad=0.0):
+    """Approximate box of the capitals (rotated rectangle), for checks."""
+    import mapgeom as G
+    cx, cy = centre(L, h)
+    w, ch = text_width(h), size_of(h) * HOOD_CAP_H
+    x0, x1, y0, y1 = -w / 2 - pad, w / 2 + pad, -ch / 2 - pad, ch / 2 + pad
+    return G.rotate([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], h.get("angle", 0), (cx, cy))
+
+
+def text_svg(L, h):
+    """One <text>: centred on centre(); baseline half a cap height below it."""
+    cx, cy = centre(L, h)
+    fs = size_of(h)
+    by = cy + fs * HOOD_CAP_H / 2
+    # SVG letter-spacing also trails the last glyph: shift left by half of it
+    x = cx + spacing_of(h) / 2
+    attrs = f'x="{_f(x)}" y="{_f(by)}"'
+    if h.get("size"):
+        attrs += f' font-size="{_f(fs)}"'
+    if "spacing" in h:
+        attrs += f' letter-spacing="{_f(h["spacing"])}"'
+    a = h.get("angle", 0)
+    if a:
+        attrs += f' transform="rotate({_f(a)} {_f(cx)} {_f(cy)})"'
+    return f'<text {attrs}>{_esc(h["name"].upper())}</text>'
+
+
+def svg_group(L, hoods=None, include_optional=True):
+    """<g id="neighborhoods">: inert (pointer-events none), no classes or page
+    hooks; draw it after the water and before the lines."""
+    hoods = NEIGHBORHOODS if hoods is None else hoods
+    o = [f'<g id="neighborhoods" pointer-events="none" font-size="{_f(HOOD_FONT_SIZE)}" '
+         f'font-weight="{HOOD_WEIGHT}" fill="{HOOD_FILL}" fill-opacity="{HOOD_OPACITY}" '
+         f'letter-spacing="{_f(HOOD_LETTER_SPACING)}" text-anchor="middle">']
+    o += [text_svg(L, h) for h in hoods if include_optional or not h.get("optional")]
+    o.append("</g>")
+    return "\n".join(o)
+
+
+# --------------------------------------------------------------------------
+# Checks
+# --------------------------------------------------------------------------
+GAPS = dict(labels=3, markers=3, lanes=3, river=2, lake=3, fixed=4, landmarks=3, hoods=8)
+
+
+def check(L, include_optional=True):
+    """[(name, problem)] for every name that misses its anchor or crowds
+    something. Approximate: text boxes are estimates."""
+    import build_map as BM
+    import mapdeco as D
+    import mapgeom as G
+    _, used, line_pts, labels, art, _, _ = BM.build(L)
+    vb = BM.viewbox(L, line_pts, labels, used)
+    lab = D.station_label_polys(L, used, line_pts, labels)
+    mk = [G.box_poly(*BM.station_box(L, line_pts[m])) for m in used]
+    half = L.LANE + L.LANE_W / 2
+    lanes = [(pts + pts[:1] if closed else pts, half) for lid in art for pts, closed, _ in art[lid]]
+    river = [(r, L.RIVER_W / 2) for r in getattr(L, "RIVER", [])]
+    fixed = D.fixed_text_polys(L, vb)
+    lms = [p for lm in getattr(L, "LANDMARKS", []) for p in D.landmark(L, lm)[1]]
+    lake = getattr(L, "LAKE", None)
+    out, placed = [], []
+    minx, miny, w, h_ = vb
+    for h in NEIGHBORHOODS:
+        if h.get("optional") and not include_optional:
+            continue
+        try:
+            poly = polygon(L, h)
+        except ValueError as e:
+            out.append((h["name"], f"anchor: {e}"))
+            continue
+        bad = []
+        for key, polys in (("labels", lab), ("markers", mk), ("fixed", fixed), ("landmarks", lms)):
+            d = min((G.poly_poly(poly, q) for q in polys), default=math.inf)
+            if d < GAPS[key]:
+                bad.append(f"{key} ({d:.1f})")
+        for key, bands in (("lanes", lanes), ("river", river)):
+            d = min((G.poly_polyline(poly, p) - hw for p, hw in bands), default=math.inf)
+            if d < GAPS[key]:
+                bad.append(f"{key} ({max(d, 0):.1f})")
+        if lake:
+            if any(G.inside(p, lake) for p in poly):
+                bad.append("in the lake")
+            else:
+                d = min(G.seg_seg(a, b, c, e) for a, b in G.edges(poly) for c, e in G.edges(lake))
+                if d < GAPS["lake"]:
+                    bad.append(f"lake ({d:.1f})")
+        for nm, q in placed:
+            d = G.poly_poly(poly, q)
+            if d < GAPS["hoods"]:
+                bad.append(f"name {nm} ({d:.1f})")
+        if any(not (minx < p[0] < minx + w and miny < p[1] < miny + h_) for p in poly):
+            bad.append("outside the viewBox")
+        if bad:
+            out.append((h["name"], ", ".join(bad)))
+        placed.append((h["name"], poly))
+    return out
+
+
+# --------------------------------------------------------------------------
+# Preview
+# --------------------------------------------------------------------------
+def _drop_group(s, gid):
+    m = re.search(rf'<g id="{gid}"', s)
+    if not m:
+        return s
+    depth, i = 0, m.start()
+    for t in re.finditer(r"<g[\s>]|</g>", s[i:]):
+        depth += 1 if t.group().startswith("<g") else -1
+        if depth == 0:
+            return s[:i] + s[i + t.end():].lstrip("\n")
+    return s
+
+
+def _group_end(s, gid):
+    m = re.search(rf'<g id="{gid}"', s)
+    if not m:
+        return None
+    depth, i = 0, m.start()
+    for t in re.finditer(r"<g[\s>]|</g>", s[i:]):
+        depth += 1 if t.group().startswith("<g") else -1
+        if depth == 0:
+            return i + t.end()
+    return None
+
+
+def preview(L, src, dst, include_optional=True):
+    s = open(src).read()
+    for gid in ("streets", "streetnames", "neighborhoods"):
+        s = _drop_group(s, gid)
+    at = _group_end(s, "water") or s.index('<g id="lines"')
+    s = s[:at] + "\n" + svg_group(L, include_optional=include_optional) + "\n" + s[at:].lstrip("\n")
+    with open(dst, "w") as fh:
+        fh.write(s)
+    print("wrote", dst)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--layout", type=int, default=4, help="layout_vN to resolve anchors against (default 4)")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--preview", nargs=2, metavar=("IN_SVG", "OUT_SVG"))
+    ap.add_argument("--no-optional", action="store_true", help="leave out optional names (THE LOOP)")
+    args = ap.parse_args()
+    L = importlib.import_module(f"layout_v{args.layout}")
+    if args.preview:
+        preview(L, args.preview[0], args.preview[1], not args.no_optional)
+    if args.check or not args.preview:
+        problems = check(L, not args.no_optional)
+        for nm, p in problems:
+            print(f"neighborhoods: {nm}: {p}")
+        n = sum(1 for h in NEIGHBORHOODS if not h.get("optional") or not args.no_optional)
+        print(f"neighborhoods: {n} names, {len(problems)} with problems")
+        sys.exit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    main()
