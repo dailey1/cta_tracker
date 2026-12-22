@@ -10,16 +10,16 @@ questions.md, and the work itself to a commit (by the main agent only).
 
 | Agent | Work | Status |
 |---|---|---|
-| Map (pass 2) | Streets/landmarks follow stations automatically; build fails on overlaps; street code in its own file; Wrigley by Addison, Cicero via Midway, Michigan to Oak St, United Center east of Damen; calmer Circle Interchange. | Running |
+| — | No agents running. | — |
 
-Map v4 and review fixes pass 1 are committed on `exp-1` (`fa846e1`,
-`45da54b`; 124 tests).
+EXP-1 is complete on `exp-1` (128 tests). Main is still at cp-10.
 
 ## Next
 
-Architect + code-reviewer check → main agent fixes and commits on `exp-1`
-(EXP-1 prefix) → Manager reviews and decides whether to merge.
+Manager tries `exp-1` (`git switch exp-1`, restart the server) and decides
+whether to merge it into main.
 
 ## Waiting on the Manager
 
-Q55–Q65 (EXP-1 judgment calls) in questions.md; defaults in use.
+- Review EXP-1 and decide on the merge.
+- Q55–Q65 (EXP-1 judgment calls) in questions.md; what is built is listed in each.

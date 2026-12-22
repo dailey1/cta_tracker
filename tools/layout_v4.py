@@ -1,317 +1,16 @@
 """Map v4 layout (EXP-1): v3 plus one shade darker water, quiet background
 streets and expressways, and a few grey landmark icons (ballparks, Soldier
 Field, United Center, Navy Pier, the airports). Station and line geometry is
-exactly v3's (the topology and core tables don't change).
+exactly v3's (imported, not copied: the topology and core tables don't change).
 
 Streets are placed relative to the stations and lines, not by true
 coordinates: the map is a loose schematic, so a street bends where the lines
 do and jogs along a crossing road where the schematic shifts sideways.
-
-v3 notes: v2 with darker water, a bolder river, wider tracks, a margin on
-every side, a small legend and the Purple Express stretch tagged `pexp`.
-
-v2 notes: compact, landscape, loosely geographic (NYC-subway style).
-
-Lines follow their real routes roughly and bend at any angle with smooth
-curves. Downtown is enlarged (the Loop is drawn big enough to label the
-State and Dearborn subway stations inside it) and the long north and south
-tails are squeezed, so the whole network fills a ~1.6:1 browser window.
-Shared track is drawn as parallel bands at pitch P.
-
-Coordinates: map units, x east, y south, origin at the centre of the Loop.
 """
-from maplayout import B, J, S, path
+from layout_v3 import *  # noqa: F401,F403  (stations, lines, palette, water)
 
-def pexp(*args, **kw):
-    """A path (or nodes for one) on the Purple Express stretch."""
-    p = args[0] if len(args) == 1 and isinstance(args[0], dict) and "nodes" in args[0] else path(*args, **kw)
-    return dict(p, cls="pexp")
-
-
-CHECK_ANGLES = False
-
-# ---- Palette and sizes ----------------------------------------------------
-LAND = "#F6F4EF"            # warm off-white (same as the page background)
 WATER = "#81A9C9"           # one shade darker than v3, still grey-blue (Blue Line renders ~#5DC0E4)
-LABEL = "#454545"           # station names
-LABEL_SOFT = "#7A8590"      # title
-STATION_STROKE = "#3A3A3A"
-ST_STROKE_W = 1.35
-LINE_OPACITY = 0.62         # lines stay well below the full-colour train dots
-LANE = 2.9                  # lane offset from a line's centreline
-LANE_W = 3.8                # lane stroke: two lanes read as one band with a seam
-CORNER = 22                 # bend radius
-P = 12                      # pitch between parallel lines (band 9.6 + gap 2.4)
-ST_R = 4.3                  # station marker radius
-LABEL_FS = 9.5
-LABEL_EXTRA_CSS = ";font-weight:500"
-LABEL_GAP = 3.5
-LABEL_BASE = 3.3
-LABEL_BELOW = 11
-LNAME_FS = 13
-LNAME_WEIGHT = "700"
-LNAME_OPACITY = "1"
-LNAME_COLORS = {"Y": "#B39B00"}   # official yellow is unreadable as text
-RIVER_W = 17
-RIVER_R = 40
-LAKE_R = 60
-HATCH = "#9A9A9A"
-DEMO_R = (3.7, 3.7)
-IN = 8.5                    # font size for labels inside the Loop
-
-SHORT = {
-    "Merchandise Mart": "Merch. Mart",
-}
-
-# ---- The Loop -------------------------------------------------------------
-LX0, LX1, LY0, LY1 = -122, 122, -80, 80
-# Pink is next to Green (they share Lake St); Orange jogs in beside Green
-# south of the Loop.
-RING_K = {"G": 0, "Pink": 1, "Org": 2, "Brn": 3, "P": 4}
-CL_X, SL_X = -40, 58              # north side: Clark/Lake, State/Lake
-WW_Y, AW_Y = -25, 25              # east side: Washington/Wabash, Adams/Wabash
-LIB_X, LVB_X = 60, -62            # south side: Library, LaSalle/Van Buren
-WWL_Y, QU_Y = -25, 25             # west side: Washington/Wells, Quincy
-RX = 22                           # Red (State St subway) through the Loop
-BLX = -8                         # Blue (Dearborn subway) through the Loop
-BLY = LY0 - P                     # Blue alongside Lake St, north of Green
-IY = 18                           # Red/Blue subway stations inside the Loop at y -IY, 0, IY
-
-
-def ring(line, start):
-    """Closed ring for a Loop line, starting at junction corner `start`."""
-    k = RING_K[line]
-    x0, y0, x1, y1 = LX0 + k * P, LY0 + k * P, LX1 - k * P, LY1 - k * P
-    nodes = [
-        ("NW", J(f"{line}-NW", x0, y0)),
-        ("", S("Clark/Lake", CL_X, y0)),
-        ("", S("State/Lake", SL_X, y0)),
-        ("NE", J(f"{line}-NE", x1, y0)),
-        ("", S("Washington/Wabash", x1, WW_Y)),
-        ("", S("Adams/Wabash", x1, AW_Y)),
-        ("SE", J(f"{line}-SE", x1, y1)),
-        ("", S("Harold Washington Library-State/Van Buren", LIB_X, y1)),
-        ("", S("LaSalle/Van Buren", LVB_X, y1)),
-        ("SW", J(f"{line}-SW", x0, y1)),
-        ("", S("Quincy/Wells", x0, QU_Y)),
-        ("", S("Washington/Wells", x0, WWL_Y)),
-    ]
-    i = [n[0] for n in nodes].index(start)
-    seq = [n[1] for n in nodes[i:] + nodes[:i]]
-    return path(*seq, closed=True)
-
-
-def ringpt(line, corner):
-    k = RING_K[line]
-    x0, y0, x1, y1 = LX0 + k * P, LY0 + k * P, LX1 - k * P, LY1 - k * P
-    return {"NW": (x0, y0), "NE": (x1, y0), "SE": (x1, y1), "SW": (x0, y1)}[corner]
-
-
-LOOP_LABELS = {
-    "Clark/Lake": "t",
-    "State/Lake": "t",
-    "Washington/Wabash": "r",
-    "Adams/Wabash": "r",
-    "Harold Washington Library-State/Van Buren": "b",
-    "LaSalle/Van Buren": "b",
-    "Quincy/Wells": "l",
-    "Washington/Wells": "l",
-}
-
-
-def run(names, p0, p1, lab=None, first=0, last=None):
-    """Stations evenly spaced from p0 to p1 (inclusive)."""
-    n = len(names)
-    out = []
-    for i, nm in enumerate(names):
-        t = i / (n - 1) if n > 1 else 0
-        x = p0[0] + (p1[0] - p0[0]) * t
-        y = p0[1] + (p1[1] - p0[1]) * t
-        if isinstance(nm, tuple):
-            nm, lb = nm
-        else:
-            lb = lab
-        out.append(S(nm, round(x, 2), round(y, 2), lb))
-    return out
-
-
-# ---- North side corridor --------------------------------------------------
-BX, PX, RNX, YX = LX0 + 3 * P, LX0 + 4 * P, LX0 + 5 * P, LX0 + 2 * P   # -92 -82 -72 -102
-Y_MM, Y_CHI, Y_SED, Y_ARM = -123, -140, -162, -186
-Y_FUL, Y_DIV, Y_WEL, Y_BEL = -208, -226, -244, -262
-STEP_N = 12.5
-RED_N = ["Addison", "Sheridan", "Wilson", "Lawrence", "Argyle", "Berwyn",
-         "Bryn Mawr", "Thorndale", "Granville", "Loyola", "Morse", "Jarvis"]
-Y_N = {nm: Y_BEL - STEP_N * (i + 1) for i, nm in enumerate(RED_N)}
-Y_HOW = Y_BEL - STEP_N * 13
-P_N = ["South Boulevard", "Main", "Dempster", "Davis", "Foster", "Noyes", "Central|P"]
-Y_LIN = Y_HOW - STEP_N * 8
-
-# ---- South side ------------------------------------------------------------
-Y_ROOS = 122
-GX = LX1                          # Green south along the east side line
-
-
-LAYOUT = {
-    "Red": [path(
-        S("Howard", RNX, Y_HOW, "r"),
-        *[S(nm, RNX, Y_N[nm], "r") for nm in reversed(RED_N)],
-        S("Belmont", RNX, Y_BEL, "r"), S("Fullerton", RNX, Y_FUL, "r"),
-        B(RNX, -196), S("North/Clybourn", -30, -178, "r"), B(RX, -158),
-        S("Clark/Division", RX, -150, "r"), S("Chicago", RX, -134, "r"),
-        S("Grand", RX, Y_MM, "r"),
-        S("Lake", RX, -IY, "r", IN), S("Monroe|E", RX, 0, "r", IN),
-        S("Jackson|E", RX, IY, "r", IN),
-        S("Harrison", RX, 100, "r"), S("Roosevelt", RX, Y_ROOS),
-        S("Cermak-Chinatown", RX, 153, "r"), S("Sox-35th", RX, 180, "r"),
-        S("47th", RX, 204, "r"), S("Garfield", RX, 228, "r"),
-        S("63rd", RX, 252, "r"), S("69th", RX, 274, "r"),
-        S("79th", RX, 306, "r"), S("87th", RX, 328, "r"),
-        S("95th/Dan Ryan", RX, 350, "r"),
-    )],
-    "P": [
-        path(
-            S("Linden", PX, Y_LIN, "r"),
-            *run(list(reversed(P_N)), (PX, Y_HOW - STEP_N * 7), (PX, Y_HOW - STEP_N), "r"),
-            S("Howard", PX, Y_HOW),
-        ),
-        # Purple Express stretch (Howard to the Loop): class "pexp" so the
-        # page can fade it when no express trains run.
-        pexp(
-            S("Howard", PX, Y_HOW),
-            S("Wilson", PX, Y_N["Wilson"]), S("Belmont", PX, Y_BEL),
-            S("Wellington", PX, Y_WEL), S("Diversey", PX, Y_DIV),
-            S("Fullerton", PX, Y_FUL), S("Armitage", PX, Y_ARM),
-            S("Sedgwick", PX, Y_SED, "r"), S("Chicago|BP", PX, Y_CHI, "r"),
-            S("Merchandise Mart", PX, Y_MM, "r"), J("P-NW", *ringpt("P", "NW")),
-        ),
-        pexp(ring("P", "NW")),
-    ],
-    "Brn": [
-        path(
-            *run(["Kimball", "Kedzie|Brn", "Francisco", "Rockwell", "Western|Brn",
-                  "Damen|Brn"], (-380, -392), (-200, -392), "u"),
-            B(-162, -392),
-            S("Montrose|Brn", -162, -370, "l"), S("Irving Park|Brn", -162, -350, "l"),
-            S("Addison|Brn", -162, -330, "l"), B(-162, -318),
-            S("Paulina", -136, -302, "l"), S("Southport", -110, -284, "l"),
-            B(BX, -272), S("Belmont", BX, Y_BEL),
-            S("Wellington", BX, Y_WEL, "l"), S("Diversey", BX, Y_DIV, "l"),
-            S("Fullerton", BX, Y_FUL), S("Armitage", BX, Y_ARM, "l"),
-            S("Sedgwick", BX, Y_SED), S("Chicago|BP", BX, Y_CHI),
-            S("Merchandise Mart", BX, Y_MM), J("Brn-NW", *ringpt("Brn", "NW")),
-        ),
-        ring("Brn", "NW"),
-    ],
-    "Y": [path(
-        S("Dempster-Skokie", -270, -492, "l"), B(-232, -470),
-        S("Oakton-Skokie", -190, -452, "t"), B(-130, Y_HOW),
-        S("Howard", YX, Y_HOW),
-    )],
-    "Blue": [path(
-        S("O'Hare", -900, -412, "u"), S("Rosemont", -820, -412, "u"),
-        S("Cumberland", -740, -412, "u"), S("Harlem|N", -660, -412, "u"),
-        S("Jefferson Park", -580, -412, "u"), B(-545, -412),
-        *run(["Montrose|Blue", "Irving Park|Blue", "Addison|Blue", "Belmont|Blue",
-              "Logan Square", "California|Blue", "Western|N", "Damen|Blue",
-              "Division", "Chicago|Blue"], (-515, -386), (-196, -146), "r"),
-        S("Grand|Blue", -164, -124, "r"), B(-134, BLY),
-        S("Clark/Lake", CL_X, BLY), B(BLX, BLY),
-        S("Washington|Blue", BLX, -IY, "l", IN), S("Monroe|W", BLX, 0, "l", IN),
-        S("Jackson|W", BLX, IY, "l", IN), B(BLX, 120),
-        S("LaSalle", -50, 120, "d"), S("Clinton|Blue", -158, 120, "d"),
-        S("UIC-Halsted", -194, 120, "d"), S("Racine", -222, 120, "u"),
-        S("Illinois Medical District", -285, 120, "d"),
-        S("Western|S", -340, 120, "d"), S("Kedzie-Homan", -390, 120, "d"),
-        S("Pulaski|Blue", -460, 120, "d"), S("Cicero|Blue", -515, 120, "d"),
-        S("Austin|Blue", -590, 120, "d"), S("Oak Park|Blue", -640, 120, "d"),
-        S("Harlem|S", -690, 120, "d"), S("Forest Park", -740, 120, "d"),
-    )],
-    "G": [
-        path(
-            *run(["Harlem/Lake", "Oak Park|G", "Ridgeland", "Austin|G", "Central|G",
-                  "Laramie", "Cicero|G", "Pulaski|G", "Conservatory", "Kedzie|G",
-                  "California|G", "Damen|G"], (-770, LY0), (-275, LY0), "u"),
-            S("Ashland|G", -230, LY0, "u"), S("Morgan", -196, LY0, "d"),
-            S("Clinton|G", -158, LY0, "d"),
-            S("Clark/Lake", CL_X, LY0), S("State/Lake", SL_X, LY0),
-            B(GX, LY0),
-            S("Washington/Wabash", GX, WW_Y), S("Adams/Wabash", GX, AW_Y),
-            S("Roosevelt", GX, Y_ROOS), S("Cermak-McCormick Place", GX, 163, "r"),
-            S("35th-Bronzeville-IIT", GX, 185, "r"), S("Indiana", GX, 202, "r"),
-            S("43rd", GX, 219, "r"), S("47th|G", GX, 236, "r"),
-            S("51st", GX, 252, "r"), S("Garfield|G", GX, 270, "r"),
-        ),
-        path(
-            S("Garfield|G", GX, 270), B(GX, 290),
-            S("Halsted|G", -30, 290, "b"), S("Ashland/63rd", -90, 290, "b"),
-        ),
-        path(
-            S("Garfield|G", GX, 270), B(GX, 290),
-            S("King Drive", 165, 290, "b"), S("Cottage Grove", 235, 290, "b"),
-        ),
-    ],
-    "Pink": [
-        path(
-            *run(["54th/Cermak", "Cicero|Pink", "Kostner", "Pulaski|Pink", "Central Park",
-                  "Kedzie|Pink", "California|Pink", "Western|Pink", "Damen|Pink"],
-                 (-640, 210), (-280, 210), "d"),
-            B(-250, 210),
-            S("18th", -250, 186, "l"), S("Polk", -250, 160, "l"),
-            B(-250, LY0 + P),
-            S("Ashland|G", -230, LY0 + P), S("Morgan", -196, LY0 + P),
-            S("Clinton|G", -158, LY0 + P), J("Pink-NW", *ringpt("Pink", "NW")),
-        ),
-        ring("Pink", "NW"),
-    ],
-    "Org": [
-        path(
-            S("Midway", -420, 310, "b"), S("Pulaski|Org", -330, 286, "r"),
-            S("Kedzie|Org", -260, 263, "r"), S("Western|Org", -205, 241, "r"),
-            S("35th/Archer", -150, 216, "r"), S("Ashland|Org", -95, 191, "r"),
-            S("Halsted|Org", -40, 166, "r"), B(10, 140), B(GX - P, 136),
-            S("Roosevelt", GX - P, Y_ROOS), B(GX - P, 106), B(GX - 2 * P, 84),
-            J("Org-SE", *ringpt("Org", "SE")),
-        ),
-        ring("Org", "SE"),
-    ],
-}
-
-# Line-name labels near terminals: (line, x, y, anchor)
-LINE_NAMES = [
-    ("Red", RX - 12, 354.5, "end"), ("Blue", -900, -388, "middle"),
-    ("Blue", -752, 124.5, "end"), ("Brn", -392, -388, "end"),
-    ("G", -782, LY0 + 4.5, "end"), ("G", -60, 322, "middle"),
-    ("G", 200, 324, "middle"), ("Org", -420, 338, "middle"),
-    ("P", PX - 12, Y_LIN + 4.5, "end"), ("Pink", -652, 214.5, "end"),
-    ("Y", -270, -508, "middle"),
-]
-
-# ---- Water ----------------------------------------------------------------
-LAKE = [(40, -3000), (40, -330), (85, -215), (160, -150), (240, -118),
-        (252, 40), (262, 150), (345, 420), (430, 3000), (6000, 3000), (6000, -3000)]
-RIV_Y = -109                       # main stem: between Lake St (Blue) and Grand/Merch. Mart
-RIVER = [
-    # main stem along the north edge of the Loop, into the lake
-    [(262, RIV_Y), (-138, RIV_Y)],
-    # North Branch, north-west
-    [(-138, RIV_Y), (-148, -150), (-190, -235), (-250, -330), (-275, -450), (-290, -3000)],
-    # South Branch: south along the Loop's west side, then south-west
-    [(-138, RIV_Y), (-138, 170), (-175, 228), (-330, 318), (-520, 352), (-3000, 380)],
-]
-
-TITLE = (30, 50, 34)                  # x, y offset from viewBox corner; size
-SUBTITLE = (33, 70, 11)
 LAKE_TEXT = (290, -260, 18, "#3B6A91")
-# No fixed viewBox: build_map fits it around every station, label and line
-# name, adds VIEW_MARGIN on all four sides, then widens to VIEW_ASPECT.
-VIEW_MARGIN = 44
-VIEW_ASPECT = 1.6
-
-# Legend (lower right, in the lake): top-left of its first row, map units.
-LEGEND = (350, 272)
-LEGEND_TEXT = "#5B6873"       # grey, readable on the lake
-AMBER = "#E0A030"
 
 
 # ===========================================================================
@@ -360,6 +59,70 @@ def _cut_y(pts, y):
     return out
 
 
+# ---- Station references (single source) -------------------------------------
+# Decoration follows the stations: every street waypoint meant to pass a
+# station, and every landmark, is computed from the station nodes above, so
+# moving a station moves its streets. build_map checks the result (`through`
+# and `near`) and fails the build if anything drifted.
+def node(ref):
+    """(line, node name) for a station reference "Name|Line", e.g.
+    "Cicero|Blue", "Addison|Red", "Chicago|Brn" (matches "Chicago|BP"), or
+    with the layout's own tag when a line has two: "Western|S|Blue"."""
+    name, _, line = ref.rpartition("|")
+    if line not in LAYOUT:
+        raise ValueError(f"station ref {ref!r}: no line {line!r}")
+    hits = {n["name"]: (n["x"], n["y"]) for pth in LAYOUT[line] for n in pth["nodes"]
+            if n["k"] == "s" and name in (n["name"], n["name"].partition("|")[0])}
+    if len(hits) != 1:
+        raise ValueError(f"station ref {ref!r}: {len(hits)} matches {sorted(hits)}")
+    return line, next(iter(hits))
+
+
+def at(ref, dx=0, dy=0):
+    """Map position of a station reference (see node), plus an offset."""
+    line, name = node(ref)
+    x, y = next((n["x"], n["y"]) for pth in LAYOUT[line] for n in pth["nodes"]
+                if n["k"] == "s" and n["name"] == name)
+    return (round(x + dx, 2), round(y + dy, 2))
+
+
+def _simplify(pts):
+    """Drop points that sit on the straight line through their neighbours."""
+    out = [pts[0]]
+    for p, q in zip(pts[1:], pts[2:]):
+        a = out[-1]
+        if abs((p[0] - a[0]) * (q[1] - a[1]) - (p[1] - a[1]) * (q[0] - a[0])) > 0.5 * _m.dist(a, q):
+            out.append(p)
+    return out + [pts[-1]]
+
+
+def line_run(a, b):
+    """The drawn line's points (stations and bends) from station a to b,
+    both on one layout path of the same line, e.g. ("Midway|Org", "Halsted|Org")."""
+    la, na = node(a)
+    lb, nb = node(b)
+    assert la == lb, (a, b)
+    for pth in LAYOUT[la]:
+        names = [n.get("name") for n in pth["nodes"]]
+        if na in names and nb in names:
+            i, j = names.index(na), names.index(nb)
+            seq = pth["nodes"][i:j + 1] if i <= j else pth["nodes"][j:i + 1][::-1]
+            return _simplify([(n["x"], n["y"]) for n in seq])
+    raise ValueError(f"no single {la} path from {a} to {b}")
+
+
+def _mid(p, q):
+    return (round((p[0] + q[0]) / 2, 2), round((p[1] + q[1]) / 2, 2))
+
+
+def _x_at(pts, y):
+    """x of a polyline where it first reaches y."""
+    for a, b in zip(pts, pts[1:]):
+        if min(a[1], b[1]) <= y <= max(a[1], b[1]) and a[1] != b[1]:
+            return round(a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), 2)
+    raise ValueError(y)
+
+
 # ---- Palette --------------------------------------------------------------
 STREET_COLOR = "#DAD6CD"     # quiet: one step off the #F6F4EF land
 STREET_W = 1.7
@@ -376,83 +139,134 @@ FAR = 3000                   # streets run off the map; the viewport clips them
 
 # ---- Expressways ------------------------------------------------------------
 # Kennedy: beside the Blue Line's O'Hare branch on the side away from its
-# labels (south / south-west), then south between Morgan and Clinton to the
-# Circle Interchange west of the river.
-CIRCLE = (-175, 108)                       # Kennedy / Eisenhower / Dan Ryan
-_k = _off([(-905, -412), (-545, -412), (-515, -386), (-196, -146)], 13)
+# labels (south / south-west; Q64), then south between Morgan and Clinton to
+# the Circle Interchange west of the river.
+_BLUE_W = at("UIC-Halsted|Blue")                   # the Forest Park branch, y 120
+CIRCLE = (_mid(_BLUE_W, at("Clinton|Blue"))[0], _BLUE_W[1] - P)   # Kennedy / Eisenhower / Dan Ryan
+_k = _off(line_run("O'Hare|Blue", "Chicago|Blue"), 13)
 _kd = (0.8, 0.6)                           # direction of the diagonal run
 _t = (CIRCLE[0] - _k[-1][0]) / _kd[0]
-KENNEDY = [(-858, _k[0][1])] + _k[1:] + [
+KENNEDY = [(at("O'Hare|Blue")[0] + 42, _k[0][1])] + _k[1:] + [
     (round(_k[-1][0] + _kd[0] * _t, 2), round(_k[-1][1] + _kd[1] * _t, 2)), CIRCLE]
 # Eisenhower: just north of the Blue Line's Forest Park branch (its labels
 # hang below the line).
-EISENHOWER = [(-FAR, 108), (-748, 108), CIRCLE]
-# Dan Ryan: south from the Circle across the Forest Park branch, south-east
-# under Roosevelt and the Orange Line, then down the Red Line's west side
-# (the Red Line runs in its median).
-DR_X = 12
-DAN_RYAN = [CIRCLE, (CIRCLE[0], 124), (DR_X, 150), (DR_X, 338)]
+EISENHOWER = [(-FAR, CIRCLE[1]), (at("Forest Park|Blue")[0] - 8, CIRCLE[1]), CIRCLE]
 # Stevenson: north-west of the Orange Line (whose labels sit south-east),
-# well north of Midway, then along the river / canal to the south-west.
-_org = [(-420, 310), (-330, 286), (-260, 263), (-205, 241), (-150, 216), (-95, 191), (-40, 166)]
-_s = _off(_org, -17)
-STEVENSON = [(-FAR, 360), (-540, 322)] + _s[1:] + [(-31, 146.4)]
+# well north of Midway, then along the river / canal to the south-west. It
+# ends where it merges into the Dan Ryan, just north-west of Halsted (Orange).
+_s = _off(line_run("Midway|Org", "Halsted|Org"), -17)
+STEVENSON = [(-FAR, 360), (-540, 322)] + _s[1:]
+# Dan Ryan: due south from the Circle (crossing the Forest Park branch and
+# Roosevelt at right angles), east along the Stevenson's end (parallel to
+# Roosevelt, north of Halsted (Orange)), then down the Red Line's west side
+# (the Red Line runs in its median). A tighter bend radius keeps the
+# Roosevelt crossing on the straight.
+DR_X = RX - 10
+DR_Y = _s[-1][1]
+DAN_RYAN = [CIRCLE, (CIRCLE[0], DR_Y), (DR_X, DR_Y), (DR_X, at("95th/Dan Ryan|Red")[1] - 12)]
 EXPRESSWAYS = [
-    dict(slug="kennedy", name="Kennedy Expy", pts=KENNEDY, near=[(-720, -396)]),
-    dict(slug="eisenhower", name="Eisenhower Expy", pts=EISENHOWER, near=[(-560, 104)]),
-    dict(slug="dan-ryan", name="Dan Ryan Expy", pts=DAN_RYAN, near=[(4, 262)]),
-    dict(slug="stevenson", name="Stevenson Expy", pts=STEVENSON, near=[(-290, 258)]),
+    dict(slug="kennedy", name="Kennedy Expy", pts=KENNEDY, label_at=[(-720, -396)]),
+    dict(slug="eisenhower", name="Eisenhower Expy", pts=EISENHOWER, label_at=[(-560, 104)]),
+    dict(slug="dan-ryan", name="Dan Ryan Expy", pts=DAN_RYAN, label_at=[(4, 262)], radius=12,
+         through=[("Sox-35th|Red", RX - DR_X), ("87th|Red", RX - DR_X)]),
+    dict(slug="stevenson", name="Stevenson Expy", pts=STEVENSON, label_at=[(-290, 258)]),
 ]
 
 # ---- Streets --------------------------------------------------------------
-def _roos(x):
-    """Roosevelt Rd runs from Roosevelt station (y 122) west-south-west to
-    the Pink Line between Polk and 18th."""
-    if x >= -20:
-        return round(122 + (17 - x) * 12 / 37, 2)
-    return round(134 + (-20 - x) * (173 - 134) / (250 - 20), 2)
+# `through`: stations the street must pass (checked by build_map, within
+# ST_R + 2 of the drawn path); `label_at`: where its name should go.
+# Roosevelt Rd: from Roosevelt station west, one lane-pitch south of the
+# Forest Park branch, to Racine, then down to the Pink Line between Polk
+# and 18th (where it stops under the line, Q59). Flat through the Circle
+# Interchange so the Dan Ryan and Halsted cross it at right angles.
+_ROOS_PINK = _mid(at("Polk|Pink"), at("18th|Pink"))   # Roosevelt meets the Pink Line
+_ROOS_E = at("Roosevelt|Red", -5)                     # just west of Roosevelt (Red)
+ROOS_W_Y = Y_ROOS + P                                 # west of the Loop: south of the Blue Line
+ROOSEVELT = [_ROOS_PINK, (at("Racine|Blue")[0] - 4, ROOS_W_Y), (-20, ROOS_W_Y), _ROOS_E, (FAR, _ROOS_E[1])]
 
 
 def _stev(x):
     return _y_at(STEVENSON, x)
 
 
-SHORE = [(40, -380), (40, -330), (85, -215), (160, -150), (240, -118),
-         (252, 40), (262, 150), (345, 420)]
-LSD = _cut_y(_off(SHORE, 10), 300)          # Lake Shore Dr: 10 inside the shore
+# Lake Shore Dr: 10 inside the shoreline (the lake polygon's land edge).
+SHORE = [(LAKE[0][0], -380)] + [p for p in LAKE[1:] if abs(p[0]) < 1000 and abs(p[1]) < 1000]
+LSD = _cut_y(_off(SHORE, 10), 300)
+
+_ASH_N = at("Paulina|Brn", 11, 6)          # Ashland Ave, between Paulina and Southport
+_WEST_G = (_mid(at("California|G"), at("Damen|G"))[0], LY0)   # Western: no Green station
+_WEST_STEV = [p for p in _s if at("Western|Pink")[0] < p[0] < at("Western|Org")[0]]
+_X_WP, _X_WO = at("Western|Pink")[0], at("Western|Org")[0]
+_PINK_X = at("Polk|Pink")[0]
+_X_HAL, _X_HALO, _X_ASHO = at("UIC-Halsted|Blue")[0], at("Halsted|Org")[0], at("Ashland|Org")[0]
+_X_CIC = at("Jefferson Park|Blue", 25)[0]  # Cicero crosses the O'Hare branch here
+_X_CP, _X_MW = at("Cicero|Pink")[0], at("Midway|Org")[0]
+MICHIGAN_X = LX1 + 20                      # a block east of Wabash (the Loop's east side)
+MADISON_Y = -9                             # between Washington and Monroe (no station on it)
 
 STREETS = [
     # north-south, west to east
-    dict(slug="cicero", name="Cicero Ave", near=[(-528, -250)], pts=[
-        (-555, -FAR), (-555, -412), (-500, -80), (-515, 120), (-595, 210), (-595, FAR)]),
-    dict(slug="western", name="Western Ave", near=[(-300, -150)], pts=[
-        (-236, -FAR), (-236, -392), (-302, -226), (-297, -80), (-340, 120),
-        (-325, 210), (-325, _stev(-325))] + [p for p in _s if -325 < p[0] < -205] + [
-        (-205, _stev(-205)), (-205, 241), (-205, FAR)]),
-    dict(slug="ashland", name="Ashland Ave", near=[(-125, -430)], pts=[
-        (-125, -FAR), (-125, -296), (-231, -173), (-230, -80), (-230, -68),
-        (-250, -50), (-250, 173), (-95, _roos(-95)), (-95, 191), (-90, 290), (-90, FAR)]),
-    dict(slug="halsted", name="Halsted St", near=[(-40, 222)], pts=[
-        (-194, 108), (-194, _roos(-194)), (-40, _roos(-40)), (-40, 166), (-30, 290), (-30, FAR)]),
+    # Cicero: Midway station is on Cicero, but the schematic draws Midway
+    # east of Pink Cicero, so south of the Pink Line the street jogs east
+    # along the Stevenson (hidden under it, like Western) and runs south
+    # through Midway station, past the plane.
+    dict(slug="cicero", name="Cicero Ave", label_at=[(-528, -250)],
+         through=["Cicero|G", "Cicero|Blue", "Cicero|Pink", "Midway|Org"], pts=[
+             (_X_CIC, -FAR), (_X_CIC, at("O'Hare|Blue")[1]), at("Cicero|G"), at("Cicero|Blue"),
+             at("Cicero|Pink"), (_X_CP, _stev(_X_CP))] + [p for p in STEVENSON if _X_CP < p[0] < _X_MW] + [
+             (_X_MW, _stev(_X_MW)), at("Midway|Org"), (_X_MW, FAR)]),
+    dict(slug="western", name="Western Ave", label_at=[(-300, -150)],
+         through=["Western|Brn", "Western|N|Blue", "Western|S|Blue", "Western|Pink", "Western|Org"], pts=[
+             (at("Western|Brn")[0], -FAR), at("Western|Brn"), at("Western|N|Blue"), _WEST_G,
+             at("Western|S|Blue"), at("Western|Pink"), (_X_WP, _stev(_X_WP))] + _WEST_STEV + [
+             (_X_WO, _stev(_X_WO)), at("Western|Org"), (_X_WO, FAR)]),
+    # Ashland and Halsted: the schematic draws the Orange Line east of
+    # their true positions, so each jogs east along the Stevenson (hidden
+    # under it, like Western) instead of along Roosevelt (Q55: short jogs
+    # along a crossing road). Neither crosses the Dan Ryan, as in life.
+    dict(slug="ashland", name="Ashland Ave", label_at=[(-125, -430)],
+         through=["Division|Blue", "Ashland|G", "Polk|Pink", "18th|Pink", "Ashland|Org", "Ashland/63rd|G"], pts=[
+             (_ASH_N[0], -FAR), _ASH_N, at("Division|Blue"), at("Ashland|G"), at("Ashland|G|Pink"),
+             (_PINK_X, at("Ashland|G|Pink")[1] + 18), (_PINK_X, _stev(_PINK_X))] + [
+             p for p in STEVENSON if _PINK_X < p[0] < _X_ASHO] + [
+             (_X_ASHO, _stev(_X_ASHO)), at("Ashland|Org"), at("Ashland/63rd|G"), (at("Ashland/63rd|G")[0], FAR)]),
+    dict(slug="halsted", name="Halsted St", label_at=[(-40, 222)],
+         through=["UIC-Halsted|Blue", "Halsted|Org", "Halsted|G"], pts=[
+             (_X_HAL, CIRCLE[1]), (_X_HAL, _stev(_X_HAL))] + [p for p in STEVENSON if _X_HAL < p[0]] + [
+             (_X_HALO, DR_Y), at("Halsted|Org"), at("Halsted|G"), (at("Halsted|G")[0], FAR)]),
     # State St: the Red Line's subway runs under it, so the street is hidden
     # beneath the line; its name sits just west of the Red Line south of the Loop.
-    dict(slug="state", name="State St", near=[(14, 100)], label_gap=11, pts=[(22, -176), (22, 150)]),
-    dict(slug="michigan", name="Michigan Ave", near=[(150, 60)], pts=[
-        (142, 150), (142, -126), (160, -146)]),
-    dict(slug="lake-shore", name="Lake Shore Dr", near=[(70, -300), (262, 230)], pts=LSD),
+    dict(slug="state", name="State St", label_at=[(14, 100)], label_gap=11,
+         through=["Chicago|Red", "Lake|Red", "Harrison|Red"],
+         pts=[at("Clark/Division|Red", 0, -26), at("Cermak-Chinatown|Red", 0, -3)]),
+    # Michigan Ave runs north until it meets Lake Shore Dr (at Oak St).
+    dict(slug="michigan", name="Michigan Ave", label_at=[(150, 60)], pts=[
+        (MICHIGAN_X, 150), (MICHIGAN_X, _y_at(LSD, MICHIGAN_X))]),
+    dict(slug="lake-shore", name="Lake Shore Dr", label_at=[(70, -300), (262, 230)], pts=LSD),
     # east-west, north to south
-    dict(slug="irving-park", name="Irving Park Rd", near=[(-780, -362)], pts=[
-        (-FAR, -359), (-480, -359), (-162, -350), (-125, -350)]),
-    dict(slug="belmont", name="Belmont Ave", near=[(-660, -309)], pts=[
-        (-FAR, -306), (-409, -306), (-90, -262), (FAR, -262)]),
-    dict(slug="north", name="North Ave", near=[(-610, -202)], pts=[
-        (-FAR, -199), (-267, -199), (-120, -176), (-30, -178), (FAR, -178)]),
-    dict(slug="chicago", name="Chicago Ave", near=[(-400, -149)], pts=[
-        (-FAR, -146), (-196, -146), (-80, -140), (22, -134), (FAR, -134)]),
-    dict(slug="madison", name="Madison St", near=[(-640, -12), (190, -12)], pts=[
-        (-FAR, -9), (FAR, -9)]),
-    dict(slug="roosevelt", name="Roosevelt Rd", near=[(180, 125)], pts=[
-        (-266, _roos(-266)), (-250, 173), (-20, 134), (17, 122), (FAR, 122)]),
+    # Irving Park Rd stops at Ashland: further east the schematic squeezes
+    # the Red Line's north side, so y -350 there is Bryn Mawr, about two
+    # miles north of the real Irving Park; drawn on, it would cross the
+    # Purple/Red stack at the wrong station (Q59).
+    dict(slug="irving-park", name="Irving Park Rd", label_at=[(-780, -362)],
+         through=["Irving Park|Blue", "Irving Park|Brn"], pts=[
+             (-FAR, at("Irving Park|Blue")[1]), at("Irving Park|Blue"), at("Irving Park|Brn"),
+             (_ASH_N[0], at("Irving Park|Brn")[1])]),
+    dict(slug="belmont", name="Belmont Ave", label_at=[(-660, -309)],
+         through=["Belmont|Blue", "Belmont|Brn", "Belmont|Red"], pts=[
+             (-FAR, at("Belmont|Blue")[1]), at("Belmont|Blue"), at("Belmont|Brn"), (FAR, Y_BEL)]),
+    dict(slug="north", name="North Ave", label_at=[(-610, -202)],
+         through=["Damen|Blue", "North/Clybourn|Red"], pts=[
+             (-FAR, at("Damen|Blue")[1]), at("Damen|Blue"), (-120, (Y_ARM + Y_SED) / 2),
+             at("North/Clybourn|Red"), (FAR, at("North/Clybourn|Red")[1])]),
+    dict(slug="chicago", name="Chicago Ave", label_at=[(-400, -149)],
+         through=["Chicago|Blue", "Chicago|Brn", "Chicago|Red"], pts=[
+             (-FAR, at("Chicago|Blue")[1]), at("Chicago|Blue"), _mid(at("Chicago|Brn"), at("Chicago|P")),
+             at("Chicago|Red"), (FAR, at("Chicago|Red")[1])]),
+    dict(slug="madison", name="Madison St", label_at=[(-640, -12), (190, -12)], pts=[
+        (-FAR, MADISON_Y), (FAR, MADISON_Y)]),
+    dict(slug="roosevelt", name="Roosevelt Rd", label_at=[(180, 125)],
+         through=["Roosevelt|Red", "Roosevelt|Org", "Roosevelt|G"], pts=ROOSEVELT),
 ]
 
 # ---- Land added on the lake: Museum Campus / Northerly Island (Soldier Field
@@ -462,15 +276,34 @@ LANDFILL_R = 12
 
 # ---- Landmarks --------------------------------------------------------------
 # kind: ballpark | field | arena | airport | pier. Label hint t/b/l/r or None.
+# near: the station the icon is placed from (x, y = station + dx, dy; build_map
+# checks it stays within `within`, default 60), or "landfill" / "shore".
+def _lm(near, dx=0, dy=0, **kw):
+    x, y = at(near, dx, dy)
+    return dict(kw, near=near, dx=dx, dy=dy, x=x, y=y)
+
+
+NAVY_PIER_Y = -128
+_PIER_LEN = 64
 LANDMARKS = [
-    dict(slug="wrigley-field", name="Wrigley Field", kind="ballpark", x=-103, y=-298, size=11, label="t",
-         label_rows=["Wrigley", "Field"]),
-    dict(slug="rate-field", name="Rate Field", kind="ballpark", x=-12, y=180, size=12, label="b"),
-    dict(slug="soldier-field", name="Soldier Field", kind="field", x=288, y=134, size=15, label="b"),
-    dict(slug="united-center", name="United Center", kind="arena", x=-287, y=3, size=14, label="b"),
-    # x, size: the pier runs from inside the shore (x - size/2) out into the lake
-    dict(slug="navy-pier", name="Navy Pier", kind="pier", x=238, y=-128, size=64, label="t",
+    # Wrigley Field is at Clark & Addison, just west of the Red Line, but on
+    # the schematic the Purple and Brown Lines fill that side; so it sits
+    # level with Addison (Red), just east of the station's label (Q61).
+    _lm("Addison|Red", 54, 0, within=60, slug="wrigley-field", name="Wrigley Field", kind="ballpark",
+        size=11, label="r", label_rows=["Wrigley", "Field"]),
+    _lm("Sox-35th|Red", -34, 0, slug="rate-field", name="Rate Field", kind="ballpark", size=12, label="b"),
+    dict(slug="soldier-field", name="Soldier Field", kind="field", near="landfill", x=288, y=134, size=15,
+         label="b"),
+    # United Center: Madison St between Damen and Ashland (the Green Line
+    # stations), south of Madison, west of the Pink Line (Ashland Ave).
+    _lm("Damen|G", 11, 84, within=90, slug="united-center", name="United Center", kind="arena", size=14,
+        label="l", label_rows=["United", "Center"]),
+    # The pier runs from just inside the shore (x - size/2) out into the
+    # lake. Its label sits on the water, so it takes the legend's darker
+    # grey (LEGEND_TEXT): the landmark grey is too faint on the lake blue.
+    dict(slug="navy-pier", name="Navy Pier", kind="pier", near="shore",
+         x=round(_x_at(SHORE, NAVY_PIER_Y) - 9 + _PIER_LEN / 2, 2), y=NAVY_PIER_Y, size=_PIER_LEN, label="t",
          label_dx=12, label_color=LEGEND_TEXT),
-    dict(slug="ohare", name="O'Hare", kind="airport", x=-927, y=-413, size=16, label=None),
-    dict(slug="midway", name="Midway", kind="airport", x=-452, y=318.5, size=10.5, label=None),
+    _lm("O'Hare|Blue", -27, -1, slug="ohare", name="O'Hare", kind="airport", size=16, label=None),
+    _lm("Midway|Org", -22, 0, slug="midway", name="Midway", kind="airport", size=10.5, label=None),
 ]

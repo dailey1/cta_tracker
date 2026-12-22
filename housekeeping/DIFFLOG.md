@@ -752,3 +752,30 @@ regenerating v4 reproduces the committed files exactly.
 
 **Checked:** 124 tests, clippy, both embedded builds; v4 regenerates
 identically.
+
+## EXP-1: map pass 2 (single source, strict build, geography)
+
+- Streets and landmarks now follow the stations: `at("Name|Line")`,
+  `line_run()`, each street lists the stations it passes (`through`), each
+  landmark its anchor (`near`, dx, dy). The Kennedy and Stevenson are offsets
+  of the Blue and Orange Lines; the shoreline comes from the lake outline.
+- `tools/mapdeco.py` (new) holds the street/landmark code; station label
+  geometry has one source (`label_pos`). `layout_v4.py` imports v3 and
+  overrides only what changes (476 → 309 lines).
+- Strict build: v4 fails (exit 1, nothing written) if a street misses a
+  station, a landmark drifts from its anchor or overlaps a station, label,
+  lane or text, or a street name has no room. `--lenient` for drafts.
+- Geography: Wrigley Field level with Addison (Red); Cicero passes Midway;
+  Michigan meets Lake Shore Dr; United Center east of Damen. Calmer Circle
+  Interchange (flat Roosevelt, Dan Ryan at right angles, Stevenson ends at
+  the merge). Street names drawn above the water, own inert group.
+- Tests: O'Hare plane bigger than Midway's; Wrigley level with Addison;
+  Cicero passes Midway and Michigan meets Lake Shore; United Center placement.
+  `decoration_cannot_reach_page_hooks` made stricter for the separate
+  #streetnames group (no classes or hook ids, own pointer-events none, drawn
+  after the water and before the lines, no text left in #streets).
+
+**Checked:** 128 tests, clippy, both embedded builds; v1–v4 regenerate
+byte-identical; network tables unchanged.
+
+**Next:** the Manager reviews exp-1 (Q55–Q65) and decides on merging.

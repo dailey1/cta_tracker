@@ -199,14 +199,24 @@ fn streets_sit_under_the_lines_and_ignore_the_pointer() {
 /// must never hide a station or train.
 #[test]
 fn decoration_cannot_reach_page_hooks() {
-    for id in ["streets", "landmarks"] {
+    for id in ["streets", "streetnames", "landmarks"] {
         let g = group(id);
         assert!(!g.contains("class="), "#{id} must carry no class (app.js selects by class)");
         for p in ["st-", "lbl-", "seg-", "segc-", "line-"] {
             assert!(ids_in(g, p).is_empty(), "#{id} must not hold {p}* ids");
         }
     }
-    assert!(group("streets").contains("id=\"streetnames\""), "street names stay inside #streets (inherit pointer-events none)");
+    // Street names are drawn after the water (so the river and landfill never
+    // cover one) but still under every line, and ignore the pointer themselves.
+    assert!(
+        MAP.contains("<g id=\"streetnames\" pointer-events=\"none\""),
+        "#streetnames must have pointer-events none"
+    );
+    assert_eq!(MAP.matches("id=\"streetnames\"").count(), 1, "one #streetnames group");
+    let names_at = MAP.find("<g id=\"streetnames\"").unwrap();
+    assert!(MAP.find("<g id=\"water\"").expect("#water") < names_at, "#streetnames must come after #water");
+    assert!(names_at < MAP.find("id=\"line-").unwrap(), "#streetnames must come before the first #line-* group");
+    assert!(!group("streets").contains("<text"), "street names live in #streetnames, not under the water in #streets");
     assert_eq!(MAP.matches("url(#streetmask)").count(), 1, "the street mask is used once");
     assert!(group("streets").contains("url(#streetmask)"), "the street mask is only used inside #streets");
 }
@@ -226,4 +236,99 @@ fn landmarks_are_inert_and_under_the_lines() {
         ]),
         "#landmarks must hold exactly these icons"
     );
+}
+
+/// Number after `key="` in `tag` (an SVG element's text).
+fn attr(tag: &str, key: &str) -> f32 {
+    let needle = format!(" {key}=\"");
+    let i = tag.find(&needle).unwrap_or_else(|| panic!("no {key} in {tag}")) + needle.len();
+    let v = &tag[i..i + tag[i..].find('"').unwrap()];
+    v.parse().unwrap_or_else(|_| panic!("{key}: bad number {v}"))
+}
+
+/// Centre of the station marker for `name` served by exactly `lines`
+/// (as in `data-lines`, e.g. "Red" or "G Pink").
+fn station_center(name: &str, lines: &str) -> (f32, f32) {
+    let needle = format!("data-name=\"{name}\" data-lines=\"{lines}\">");
+    let i = MAP.find(&needle).unwrap_or_else(|| panic!("no station {name} ({lines})"));
+    let r = i + MAP[i..].find("<rect class=\"st\"").expect("a capsule marker");
+    let tag = &MAP[r..r + MAP[r..].find("/>").unwrap()];
+    (attr(tag, "x") + attr(tag, "width") / 2.0, attr(tag, "y") + attr(tag, "height") / 2.0)
+}
+
+/// Distance from p to a polyline through `pts` (path control points included).
+fn to_polyline(p: (f32, f32), pts: &[(f32, f32)]) -> f32 {
+    pts.windows(2)
+        .map(|w| {
+            let (a, b) = (w[0], w[1]);
+            let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+            let l2 = dx * dx + dy * dy;
+            let t = if l2 == 0.0 { 0.0 } else { (((p.0 - a.0) * dx + (p.1 - a.1) * dy) / l2).clamp(0.0, 1.0) };
+            dist(p, (a.0 + t * dx, a.1 + t * dy))
+        })
+        .fold(f32::INFINITY, f32::min)
+}
+
+/// EXP-1 (owner): O'Hare is the bigger airport, so its plane is drawn bigger
+/// than Midway's (same icon, scaled).
+#[test]
+fn ohare_plane_is_bigger_than_midway() {
+    let scale = |id: &str| {
+        let g = group(id);
+        let i = g.find("scale(").unwrap_or_else(|| panic!("#{id} has no scaled plane")) + 6;
+        g[i..i + g[i..].find(')').unwrap()].parse::<f32>().unwrap()
+    };
+    let (ohare, midway) = (scale("lm-ohare"), scale("lm-midway"));
+    assert!(ohare > midway * 1.2, "O'Hare plane ({ohare}) must be clearly bigger than Midway's ({midway})");
+}
+
+/// EXP-1 second pass (Q61): Wrigley Field sits beside Addison (Red), level
+/// with it (not up by Wilson). The ballpark's home plate starts its path.
+#[test]
+fn wrigley_field_is_level_with_addison_red() {
+    let addison = station_center("Addison", "Red");
+    let plate = path_points_in(group("lm-wrigley-field"))[0];
+    assert!((plate.1 - addison.1).abs() < 8.0, "Wrigley ({plate:?}) must be level with Addison Red ({addison:?})");
+    assert!(dist(plate, addison) < 70.0, "Wrigley ({plate:?}) must be next to Addison Red ({addison:?})");
+}
+
+/// EXP-1 second pass (Q62, Q63): Cicero Ave passes Midway station; Michigan
+/// Ave runs up to Lake Shore Dr instead of ending in a hook.
+#[test]
+fn cicero_passes_midway_and_michigan_meets_lake_shore() {
+    let midway = station_center("Midway", "Org");
+    let cicero = path_points("street-cicero");
+    assert!(to_polyline(midway, &cicero) < 6.5, "Cicero Ave must pass Midway station {midway:?}");
+
+    let michigan = path_points("street-michigan");
+    let north_end = michigan.iter().copied().min_by(|a, b| a.1.total_cmp(&b.1)).unwrap();
+    let lsd = path_points("street-lake-shore");
+    assert!(to_polyline(north_end, &lsd) < 1.0, "Michigan Ave's north end {north_end:?} must meet Lake Shore Dr");
+}
+
+/// EXP-1 second pass: United Center is on Madison between Damen and Ashland
+/// (Green), on the south side of Madison.
+#[test]
+fn united_center_is_south_of_madison_between_damen_and_ashland() {
+    let g = group("lm-united-center");
+    let r = g.find("<rect").unwrap();
+    let tag = &g[r..r + g[r..].find("/>").unwrap()];
+    let (x0, y0) = (attr(tag, "x"), attr(tag, "y"));
+    let (cx, cy) = (x0 + attr(tag, "width") / 2.0, y0 + attr(tag, "height") / 2.0);
+    let (damen, ashland) = (station_center("Damen", "G"), station_center("Ashland", "G Pink"));
+    assert!(damen.0 < cx && cx < ashland.0, "United Center x {cx} must be between Damen {damen:?} and Ashland {ashland:?}");
+    let madison_y = path_points("street-madison")[0].1;
+    assert!(y0 > madison_y, "United Center (top {y0}, centre {cy}) must be south of Madison St (y {madison_y})");
+}
+
+/// Points of the first path `d` in `text` (pairs of numbers; good for M/L/A starts).
+fn path_points_in(text: &str) -> Vec<(f32, f32)> {
+    let i = text.find(" d=\"").expect("a path") + 4;
+    let d = &text[i..i + text[i..].find('"').unwrap()];
+    let nums: Vec<f32> = d
+        .split(|c: char| c.is_ascii_alphabetic() || c == ' ' || c == ',')
+        .filter(|s| !s.is_empty())
+        .filter_map(|s| s.parse().ok())
+        .collect();
+    nums.chunks(2).filter(|c| c.len() == 2).map(|c| (c[0], c[1])).collect()
 }

@@ -21,11 +21,11 @@ The default is what's built until you answer. To answer: tell me in chat
 | Q58 | (EXP-1) To give Soldier Field land east of Lake Shore Dr, a small Museum Campus / Northerly Island landfill was added to the shoreline. OK? | Yes (true to life). |
 | Q59 | (EXP-1) Irving Park Rd stops at Ashland, Roosevelt stops at the Pink Line and Halsted starts at the Eisenhower, to keep landmarks on the right side of streets and the map calm. State St is under the Red Line subway, so only its label shows. OK? | Yes. |
 | Q60 | (EXP-1) Street names are small (about 7.5 px at full view) and light grey, so they stay quiet. Bigger? | Keep; adjust after you see it. |
-| Q61 | (EXP-1 architect) Wrigley Field sits level with Wilson, not Addison (Red). Move it next to Addison, even if it has to go on the east side of the Red Line? | Yes, move it (being done in the second pass). |
-| Q62 | (EXP-1 architect) Cicero Ave runs straight south and misses Midway, though Midway is on Cicero. Add a jog so it passes Midway? | Yes (second pass). |
-| Q63 | (EXP-1 architect) Michigan Ave ends like a hook near Chicago Ave. Run it up to meet Lake Shore Dr at Oak St? Halsted north to North/Clybourn too? | Michigan yes; Halsted no (more clutter on the north side). |
+| Q61 | (EXP-1 architect) Wrigley Field sits level with Wilson, not Addison (Red). Move it next to Addison, even if it has to go on the east side of the Red Line? | Yes, move it. → Done: level with Addison, just east of its label (no room west: Purple/Brown fill it). |
+| Q62 | (EXP-1 architect) Cicero Ave runs straight south and misses Midway, though Midway is on Cicero. Add a jog so it passes Midway? | Yes. → Done: Cicero jogs along the Stevenson, then runs south through Midway. |
+| Q63 | (EXP-1 architect) Michigan Ave ends like a hook near Chicago Ave. Run it up to meet Lake Shore Dr at Oak St? Halsted north to North/Clybourn too? | Michigan yes; Halsted no (more clutter on the north side). → Done: Michigan meets Lake Shore Dr north of Chicago Ave. |
 | Q64 | (EXP-1 architect) The Kennedy is drawn on the south-west side of the Blue Line all the way in (really it crosses to the east side near Logan Square), to keep it clear of station labels. Accept? | Accept (decorative map). |
-| Q65 | (EXP-1 architect) Before merging exp-1 into main: make streets and landmarks follow the stations automatically (so they can't drift), split the street code into its own file, and make the map build fail on overlaps instead of warning? | Yes, done on exp-1 first (second pass), then you decide on the merge. |
+| Q65 | (EXP-1 architect) Before merging exp-1 into main: make streets and landmarks follow the stations automatically (so they can't drift), split the street code into its own file, and make the map build fail on overlaps instead of warning? | Yes. → Done on exp-1: streets/landmarks are anchored to stations (`through` / `near`), street code is in tools/mapdeco.py, and the build fails if a street misses its station or a landmark overlaps anything. Merge is your call. |
 
 ## CLOSED QUESTIONS
 

@@ -192,3 +192,12 @@ Q37, Q38).
 - **Risks:** RAM for the ~60 KB positions JSON plus TLS buffers (a streaming
   parse may be needed); HTTPS certificate handling on the device; keeping the
   key off the source tree on the board too.
+
+## 7. Experiments
+
+| Campaign | Branch | What | Revert point |
+|---|---|---|---|
+| EXP-1 | `exp-1` | Map v4: streets (13 + 4 expressways), landmarks, darker water. Streets and landmarks are anchored to stations (`through=[...]`, `near=...`) in `tools/layout_v4.py`; drawing and checks in `tools/mapdeco.py`. `build_map.py --version 4` fails if a street misses a named station or a landmark overlaps anything (`--lenient` for drafts). | `cp-10` (main) |
+
+Exit criteria for merging an experiment: the four checks, the map builds with
+no problems in strict mode, network tables unchanged, Manager sign-off.
