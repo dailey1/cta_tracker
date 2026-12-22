@@ -560,3 +560,52 @@ separately. It works with any map that keeps the SVG id contract.
 
 **Next:** merge map v2 (agent still working), then a full visual check of
 both together.
+
+---
+
+## Checkpoint 9 (tag `cp-9`): map v2, landscape and NYC-style, merged with train dots rev 2
+(Previous: dots merge `da2770f`, DIFFLOG `450523f`, map refactor merge `93c3b91`.)
+Built by a parallel agent. I merged its committed refactor and copied its
+uncommitted v2 files into the main checkout, then regenerated them there.
+The output matched. `network_gen.rs` and the topology are unchanged (144
+stations, 191 segments).
+
+**Added (Manager's v1 review, items 1, 2, 3, 6 and 7)**
+- `tools/layout_v1.py`: the v1 layout moved out, byte-identical with
+  `--version 1`.
+- `tools/maplayout.py`: shared helpers.
+- `tools/layout_v2.py`: the **new landscape layout**.
+  - `build_map.py` gains `--layout N` and `--out DIR`.
+- **v2 look:**
+  - 1451×907 viewBox (about 1.6:1).
+  - Loosely geographic, with free angles and smooth bends.
+  - Downtown is enlarged (Loop 244×160, ring bands at pitch 10).
+  - The north and south tails are compressed.
+  - Purple Express runs alongside Red from Howard to Belmont.
+- **Colour and type:**
+  - Water `#A9D3EE` against land `#F6F4EF`.
+  - Chicago River 11 wide (main stem, North and South Branches).
+  - Lines at opacity .62 (was .42), 3.1-wide lanes.
+  - Station outlines `#3A3A3A`.
+  - Station labels `#454545`, 9.5 px, weight 500.
+  - Line names 13 px, bold, full colour.
+- `artifacts/map_v2.svg` and `map_v2_preview.svg`; the app now serves v2. v1
+  artifacts unchanged.
+
+**Checked**
+- `cargo test`: 97 passed (including all 4 map-contract tests: ids, lane
+  direction, right-hand side).
+- clippy clean; thumbv7em build OK.
+- **Live, headless Chrome, 1440×900:** 54 trains drawn on v2 with pulses,
+  tails and noses; the station popup works; no JS errors.
+
+**Known nits (from the agent)**
+- A small stub where Orange and Pink meet the rounded Loop corners.
+- "Merchandise Mart" is shortened to "Merch. Mart".
+
+**Process note:** before the owner's new rule reached it, the map agent
+symlinked `api.key` into its worktree for the commit hook. It was later
+denied deleting the link. The link is still in that worktree, which I've
+left in place for the owner to decide (see chat).
+
+**Next:** the owner reviews v2 live; then answers to the open questions.
