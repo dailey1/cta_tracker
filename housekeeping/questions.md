@@ -15,7 +15,12 @@ The default is what's built until you answer. To answer: tell me in chat
 
 | # | Question | Default in use |
 |---|----------|----------------|
-| — | None open. | — |
+| Q55 | (EXP-1) The map is shifted sideways in places (the Orange and Pink Lines are drawn east/west of true), so Western, Ashland and Halsted take a short jog along a crossing road to still pass their named stations. OK, or prefer straight diagonals? | Short jogs (diagonals looked like extra streets). |
+| Q56 | (EXP-1) Wrigley Field only fits without touching a line about 25 units north of Addison (Red), level with Wilson, between the Brown and Purple/Red Lines. OK? | Yes; it reads as "by Addison/Wrigleyville". |
+| Q57 | (EXP-1) The airport planes have no text of their own, because the end stations are already named O'Hare and Midway. OK? | Yes, no extra label. |
+| Q58 | (EXP-1) To give Soldier Field land east of Lake Shore Dr, a small Museum Campus / Northerly Island landfill was added to the shoreline. OK? | Yes (true to life). |
+| Q59 | (EXP-1) Irving Park Rd stops at Ashland, Roosevelt stops at the Pink Line and Halsted starts at the Eisenhower, to keep landmarks on the right side of streets and the map calm. State St is under the Red Line subway, so only its label shows. OK? | Yes. |
+| Q60 | (EXP-1) Street names are small (about 7.5 px at full view) and light grey, so they stay quiet. Bigger? | Keep; adjust after you see it. |
 
 ## CLOSED QUESTIONS
 

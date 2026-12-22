@@ -10,7 +10,11 @@ questions.md, and the work itself to a commit (by the main agent only).
 
 | Agent | Work | Status |
 |---|---|---|
-| Map | Map v4 (EXP-1): streets (12 + 4 expressways, darker), landmarks (Wrigley, Rate Field, Soldier Field, United Center, Navy Pier, O'Hare/Midway icons), small grey labels, darker water. | Running |
+| Architect | Reviews map v4 (EXP-1): single source, crossroads, maintainability. Report only. | Running |
+| Code reviewer | Reviews map v4: v1–v3 unchanged, id contract, page code can't hit new elements. Report only. | Running |
+
+Map v4 (streets, landmarks, darker water) is built and merged into the
+`exp-1` working tree; all checks pass (123 tests). Not yet committed.
 
 ## Next
 
@@ -19,4 +23,4 @@ Architect + code-reviewer check → main agent fixes and commits on `exp-1`
 
 ## Waiting on the Manager
 
-Nothing yet.
+Q55–Q60 (EXP-1 judgment calls) in questions.md; defaults in use.

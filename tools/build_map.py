@@ -3,7 +3,8 @@
 
 Inputs:  data/cta_l_stops.json  (City of Chicago open data: ids, names, lat/lon)
          tools/layout_v<N>.py    (map x/y, bends, label hints, palette);
-                                 v3 (default) is served, v1/v2 are earlier drafts
+                                 v4 (default for --version 4+) is served,
+                                 v1-v3 are earlier drafts
 Outputs: data/network.json                (human-readable dump)
          crates/core/src/network_gen.rs   (static tables for core)
          crates/app/web/map.svg           (served by the app)
@@ -11,7 +12,7 @@ Outputs: data/network.json                (human-readable dump)
          artifacts/map_v<N>_preview.svg   (review copy with demo trains)
 
 Standard library only. Run from the repo root:
-    python3 tools/build_map.py --version 3 --layout 3
+    python3 tools/build_map.py --version 4
 """
 import argparse
 import importlib
@@ -19,6 +20,9 @@ import json
 import math
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mapgeom as G  # noqa: E402  (sibling module)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -328,6 +332,8 @@ def content_box(L, used, line_pts, labels):
     boxes.append((x0, y0, x1 + 13 * 3, y1))        # letter-spacing 3
     if getattr(L, "LEGEND", None):
         boxes.append(legend_box(L))
+    for lm in getattr(L, "LANDMARKS", []):          # map v4+
+        boxes.extend(G.bbox(poly) for poly in landmark(L, lm)[1])
     return (min(b[0] for b in boxes), min(b[1] for b in boxes),
             max(b[2] for b in boxes), max(b[3] for b in boxes))
 
@@ -406,12 +412,20 @@ def svg(L, version, used, line_pts, labels, art, segments, seg_cls=None, demo=Fa
              "</style></defs>")
     o.append(f'<rect id="land" x="{f(minx - 4000)}" y="{f(miny - 4000)}" '
              f'width="{f(w + 8000)}" height="{f(h + 8000)}" fill="{L.LAND}"/>')
+    if getattr(L, "STREETS", None):                 # map v4+: under the water and the lines
+        o.append(streets_svg(L, (minx, miny, w, h), used, line_pts, labels, art))
     o.append('<g id="water">')
     o.append(f'<path d="{rounded(L.LAKE, L.LAKE_R, True)}" fill="{L.WATER}"/>')
     for r in L.RIVER:
         o.append(f'<path d="{rounded(r, getattr(L, "RIVER_R", 30))}" fill="none" stroke="{L.WATER}" '
                  f'stroke-width="{f(L.RIVER_W)}" stroke-linecap="round" stroke-linejoin="round"/>')
+    for poly in getattr(L, "LANDFILL", []):
+        o.append(f'<path d="{rounded(poly, L.LANDFILL_R, True)}" fill="{L.LAND}"/>')
     o.append("</g>")
+    if getattr(L, "LANDMARKS", None):
+        o.append('<g id="landmarks" pointer-events="none">')
+        o.extend(landmark(L, lm)[0] for lm in L.LANDMARKS)
+        o.append("</g>")
     tx, ty, tfs = L.TITLE
     o.append(f'<text x="{f(minx + tx)}" y="{f(miny + ty)}" fill="{L.LABEL_SOFT}" '
              f'font-size="{f(tfs)}" font-weight="300" letter-spacing="1">Chicago &#8216;L&#8217;</text>')
@@ -583,6 +597,254 @@ def demo_trains(L, segments, line_pts):
 
 
 # --------------------------------------------------------------------------
+# Map v4+: streets, expressways and landmarks (decorative; no pointer events)
+# --------------------------------------------------------------------------
+def label_geom(L, hint, box, nudge=(0, 0)):
+    """(x, y, anchor, angle) of a station label, from label_attrs."""
+    attrs = label_attrs(L, hint, box, nudge)
+    vals = dict(kv.split("=", 1) for kv in attrs.replace('"', "").split(" ") if "=" in kv)
+    return (float(vals["x"]), float(vals["y"]), vals.get("text-anchor", "start"),
+            -45 if "transform" in attrs else 0)
+
+
+def station_label_polys(L, used, line_pts, labels, pad=0.0):
+    short = dict(SHORT, **getattr(L, "SHORT", {}))
+    nudges = getattr(L, "LABEL_NUDGE", {})
+    out = []
+    for m in sorted(used):
+        hint, size = labels[m]
+        x, y, anchor, angle = label_geom(L, hint, station_box(L, line_pts[m]), nudges.get(m, (0, 0)))
+        out.append(G.text_poly(x, y, short.get(used[m]["name"], used[m]["name"]),
+                               size or L.LABEL_FS, anchor, angle, pad, spacing=0.15))
+    return out
+
+
+def fixed_text_polys(L, vb, pad=0.0):
+    """Line names, title, subtitle, lake name and legend."""
+    minx, miny = vb[0], vb[1]
+    out = [G.text_poly(x, y, LINE_BY_ID[lid][1] + " Line", L.LNAME_FS, anchor, 0, pad, 0.4)
+           for lid, x, y, anchor in L.LINE_NAMES]
+    tx, ty, tfs = L.TITLE
+    out.append(G.text_poly(minx + tx, miny + ty, "Chicago 'L'", tfs, pad=pad, spacing=1))
+    sub = getattr(L, "SUBTITLE", (tx + 2, ty + 20, 10))
+    out.append(G.text_poly(minx + sub[0], miny + sub[1], "LIVE TRAIN MAP", sub[2], pad=pad, spacing=2.4))
+    lx, ly, lfs, _ = L.LAKE_TEXT
+    out.append(G.text_poly(lx, ly, "LAKE MICHIGAN", lfs, pad=pad, spacing=3))
+    if getattr(L, "LEGEND", None):
+        out.append(G.box_poly(*legend_box(L), pad=pad))
+    return out
+
+
+# Plane seen from above, nose up, in a 20 x 21 box centred on (0, 0).
+PLANE = ("M0 -10.5C1.1 -10.5 1.6 -9.4 1.6 -8.2L1.6 -3.2L10 1.8L10 4.2L1.6 1.7L1.6 6.4L4.2 8.4"
+         "L4.2 10.3L0 9.2L-4.2 10.3L-4.2 8.4L-1.6 6.4L-1.6 1.7L-10 4.2L-10 1.8L-1.6 -3.2L-1.6 -8.2"
+         "C-1.6 -9.4 -1.1 -10.5 0 -10.5Z")
+
+
+def landmark(L, lm):
+    """(svg, polygons) for one landmark: icon, then its label if any."""
+    x, y, s, kind = lm["x"], lm["y"], lm["size"], lm["kind"]
+    ink, land = L.LANDMARK, L.LAND
+    o = [f'<g id="lm-{lm["slug"]}" data-name="{esc(lm["name"])}">']
+    if kind == "ballpark":
+        # outfield fan (90 degrees) from home plate, infield diamond cut out
+        k = s / 1.19
+        hx, hy, r = x, y + 0.42 * k, 0.84 * k
+        lx_, ly_ = hx - r * math.sqrt(0.5), hy - r * math.sqrt(0.5)
+        rx_ = hx + r * math.sqrt(0.5)
+        o.append(f'<path d="M{f(hx)} {f(hy)}L{f(lx_)} {f(ly_)}A{f(r)} {f(r)} 0 0 1 {f(rx_)} {f(ly_)}Z" '
+                 f'fill="{ink}" fill-opacity=".55" stroke="{ink}" stroke-width=".8" stroke-linejoin="round"/>')
+        d = 0.2 * k
+        o.append(f'<path d="M{f(hx)} {f(hy - 0.04 * k)}l{f(d)} {f(-d)}l{f(-d)} {f(-d)}l{f(-d)} {f(d)}Z" '
+                 f'fill="{land}"/>')
+        w, h = 1.19 * k, 0.84 * k
+    elif kind == "field":
+        w, h = 0.62 * s, s                     # Soldier Field's long axis runs north-south
+        o.append(f'<rect x="{f(x - w / 2)}" y="{f(y - h / 2)}" width="{f(w)}" height="{f(h)}" rx="{f(s * 0.08)}" '
+                 f'fill="{ink}" fill-opacity=".3" stroke="{ink}" stroke-width="1"/>')
+        o.append(f'<path d="M{f(x - w / 2)} {f(y)}H{f(x + w / 2)}" stroke="{ink}" stroke-width=".8"/>')
+        o.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(s * 0.11)}" fill="none" stroke="{ink}" stroke-width=".8"/>')
+    elif kind == "arena":
+        w, h = s, 0.72 * s
+        o.append(f'<rect x="{f(x - w / 2)}" y="{f(y - h / 2)}" width="{f(w)}" height="{f(h)}" rx="{f(h / 2)}" '
+                 f'fill="{ink}" fill-opacity=".3" stroke="{ink}" stroke-width="1.1"/>')
+        o.append(f'<rect x="{f(x - 0.22 * s)}" y="{f(y - 0.13 * s)}" width="{f(0.44 * s)}" height="{f(0.26 * s)}" '
+                 f'rx="{f(0.04 * s)}" fill="{land}" stroke="{ink}" stroke-width=".7"/>')
+    elif kind == "airport":
+        k = s / 21
+        o.append(f'<path d="{PLANE}" transform="translate({f(x)} {f(y)}) rotate(45) scale({f(k)})" fill="{ink}"/>')
+        w = h = s * 0.95                       # rotated 45: the plane's extent
+    elif kind == "pier":
+        w, h = s, getattr(L, "PIER_W", 7)
+        o.append(f'<rect x="{f(x - w / 2)}" y="{f(y - h / 2)}" width="{f(w)}" height="{f(h)}" '
+                 f'rx="{f(h / 2)}" fill="{land}"/>')
+    else:
+        sys.exit(f"build_map: unknown landmark kind {kind!r}")
+    polys = [G.box_poly(x - w / 2, y - h / 2, x + w / 2, y + h / 2)]
+    hint, fs, gap = lm.get("label"), L.LANDMARK_LABEL_FS, 2.5
+    if hint:
+        rows = lm.get("label_rows", [lm["name"]])   # e.g. two short rows where space is tight
+        lead = fs * 1.1
+        lx, ly, anchor = {      # ly: baseline of the first row
+            "b": (x + lm.get("label_dx", 0), y + h / 2 + gap + fs * 0.72, "middle"),
+            "t": (x + lm.get("label_dx", 0), y - h / 2 - gap - fs * 0.2 - lead * (len(rows) - 1), "middle"),
+            "l": (x - w / 2 - gap, y + fs * 0.35, "end"),
+            "r": (x + w / 2 + gap, y + fs * 0.35, "start"),
+        }[hint]
+        fill = lm.get("label_color", L.LANDMARK_LABEL)
+        spans = "".join(f'<tspan x="{f(lx)}" dy="{f(lead)}">{esc(r)}</tspan>' if i else esc(r)
+                        for i, r in enumerate(rows))
+        o.append(f'<text x="{f(lx)}" y="{f(ly)}" text-anchor="{anchor}" font-size="{f(fs)}" '
+                 f'fill="{fill}" letter-spacing=".3">{spans}</text>')
+        polys.extend(G.text_poly(lx, ly + i * lead, r, fs, anchor, spacing=0.3) for i, r in enumerate(rows))
+    o.append("</g>")
+    return "\n".join(o), polys
+
+
+def deco_obstacles(L, vb, used, line_pts, labels, art):
+    """Everything a street label or landmark must stay clear of."""
+    lanes = []
+    half = L.LANE + L.LANE_W / 2
+    for lid in art:
+        for pts, closed, _ in art[lid]:
+            lanes.append((pts + pts[:1] if closed else pts, half))
+    river = [(r, L.RIVER_W / 2) for r in L.RIVER]
+    return {
+        "labels": station_label_polys(L, used, line_pts, labels),
+        "markers": [G.box_poly(*station_box(L, line_pts[m])) for m in used],
+        "lanes": lanes,
+        "river": river,
+        "fixed": fixed_text_polys(L, vb),
+        "landmarks": [p for lm in getattr(L, "LANDMARKS", []) for p in landmark(L, lm)[1]],
+    }
+
+
+def clear_of(poly, obs, streets, placed, gaps, lake):
+    for key in ("labels", "markers", "fixed", "landmarks"):
+        if any(G.poly_poly(poly, q) < gaps[key] for q in obs[key]):
+            return False
+    for key in ("lanes", "river"):
+        if any(G.poly_polyline(poly, pts) < hw + gaps[key] for pts, hw in obs[key]):
+            return False
+    if any(G.poly_polyline(poly, pts) < hw + gaps["streets"] for pts, hw in streets):
+        return False
+    if any(G.inside(p, lake) for p in poly) or any(
+            G.seg_seg(a, b, c, d) < gaps["lake"] for a, b in G.edges(poly) for c, d in G.edges(lake)):
+        return False
+    return all(G.poly_poly(poly, q) >= gaps["placed"] for q in placed)
+
+
+def place_street_labels(L, vb, obs, roads):
+    """One label per `near` point, beside the road on its nearest straight
+    stretch that fits and collides with nothing. Returns [(slug, text, x, y, angle, poly)]."""
+    fs = L.STREET_LABEL_FS
+    gaps = dict(labels=2.5, markers=3, fixed=3, landmarks=3, lanes=2.5, river=1.5,
+                streets=1.2, lake=2, placed=6)
+    minx, miny, w, h = vb
+    inner = (minx + 14, miny + 14, minx + w - 14, miny + h - 14)
+    bands = [(r["pts"], r["w"] / 2) for r in roads]
+    placed, out = [], []
+    for road in roads:
+        text = road["name"]
+        tw = len(text) * (fs * G.CHAR_W + 0.3)
+        for near in road.get("near", []):
+            best = None
+            for a, b in zip(road["pts"], road["pts"][1:]):
+                seg = math.dist(a, b)
+                if seg < tw + 2 * road.get("r", 16):
+                    continue
+                ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+                if ang > 90.01:
+                    ang -= 180
+                elif ang <= -90.01:
+                    ang += 180
+                if ang > 75:
+                    ang -= 180                       # steep: read bottom to top
+                ux, uy = (b[0] - a[0]) / seg, (b[1] - a[1]) / seg
+                nx, ny = -math.sin(math.radians(ang)), math.cos(math.radians(ang))  # text "down"
+                t = road.get("r", 16) + tw / 2
+                lo, hi = t, seg - t
+                # walk outward from the point of the stretch nearest `near`
+                proj = max(lo, min(hi, (near[0] - a[0]) * ux + (near[1] - a[1]) * uy))
+                steps = sorted({round(proj + k * 3, 3) for k in range(-400, 401)
+                                if lo <= proj + k * 3 <= hi}, key=lambda v: abs(v - proj))
+                for d in steps:
+                    cx, cy = a[0] + ux * d, a[1] + uy * d
+                    if not (inner[0] < cx < inner[2] and inner[1] < cy < inner[3]):
+                        continue
+                    if best and math.dist((cx, cy), near) >= best[0]:
+                        break
+                    for side in (-1, 1):            # above, then below the road
+                        off = (road["w"] / 2 + road.get("label_gap", 2.2) +
+                               (fs * G.ASCENT if side > 0 else fs * G.DESCENT))
+                        x, y = cx + nx * off * side, cy + ny * off * side
+                        poly = G.text_poly(x, y, text, fs, "middle", ang, spacing=0.3)
+                        if not all(inner[0] < p[0] < inner[2] and inner[1] < p[1] < inner[3] for p in poly):
+                            continue
+                        if clear_of(poly, obs, bands, placed, gaps, L.LAKE):
+                            best = (math.dist((cx, cy), near), (road["slug"], text, x, y, ang, poly))
+                            break
+                    if best and best[0] == math.dist((cx, cy), near):
+                        break
+            if best is None:
+                print(f"build_map: warning: no room for a {text!r} label near {near}")
+                continue
+            placed.append(best[1][5])
+            out.append(best[1])
+    return out
+
+
+def streets_svg(L, vb, used, line_pts, labels, art):
+    """#streets: thin grey streets and slightly darker, wider expressways
+    under the water, lines and stations, knocked out under every label."""
+    roads = ([dict(r, w=L.STREET_W, r=L.STREET_R, kind="street") for r in L.STREETS] +
+             [dict(r, w=L.EXPY_W, r=L.EXPY_R, kind="expy") for r in L.EXPRESSWAYS])
+    obs = deco_obstacles(L, vb, used, line_pts, labels, art)
+    names = place_street_labels(L, vb, obs, roads)
+    # Mask: streets disappear under station labels, line names, landmark
+    # labels and street names (the way printed maps knock roads out behind text).
+    holes = (station_label_polys(L, used, line_pts, labels, pad=1.4) + fixed_text_polys(L, vb, pad=2) +
+             [G.box_poly(*G.bbox(p), pad=2) for lm in L.LANDMARKS for p in landmark(L, lm)[1][1:]] +
+             [G.text_poly(x, y, t, L.STREET_LABEL_FS, "middle", a, pad=1.2, spacing=0.3)
+              for _, t, x, y, a, _ in names])
+    far = L.FAR + 500
+    o = ['<g id="streets" pointer-events="none">',
+         f'<defs><mask id="streetmask" maskUnits="userSpaceOnUse" x="{-far}" y="{-far}" '
+         f'width="{2 * far}" height="{2 * far}">'
+         f'<rect x="{-far}" y="{-far}" width="{2 * far}" height="{2 * far}" fill="#fff"/>',
+         "<path fill=\"#000\" d=\"" + "".join(
+             "M" + "L".join(f"{f(px)} {f(py)}" for px, py in p) + "Z" for p in holes) + "\"/>",
+         "</mask></defs>",
+         '<g mask="url(#streetmask)" fill="none" stroke-linecap="round" stroke-linejoin="round">']
+    for r in roads:
+        color = L.STREET_COLOR if r["kind"] == "street" else L.EXPY_COLOR
+        o.append(f'<path id="{r["kind"]}-{r["slug"]}" d="{rounded(r["pts"], r["r"])}" '
+                 f'stroke="{color}" stroke-width="{f(r["w"])}"/>')
+    o.append("</g>")
+    o.append(f'<g id="streetnames" font-size="{f(L.STREET_LABEL_FS)}" fill="{L.STREET_LABEL}" '
+             f'letter-spacing=".3" text-anchor="middle">')
+    for slug, text, x, y, ang, _ in names:
+        rot = f' transform="rotate({f(ang)} {f(x)} {f(y)})"' if abs(ang) > 0.01 else ""
+        o.append(f'<text x="{f(x)}" y="{f(y)}"{rot}>{esc(text)}</text>')
+    o.append("</g>")
+    o.append("</g>")
+    return "\n".join(o)
+
+
+def check_landmarks(L, vb, used, line_pts, labels, art):
+    """Landmark icons and labels must not cover a station, label or lane."""
+    if not getattr(L, "LANDMARKS", None):
+        return
+    obs = deco_obstacles(L, vb, used, line_pts, labels, art)
+    for lm in L.LANDMARKS:
+        for poly in landmark(L, lm)[1]:
+            bad = [k for k in ("labels", "markers", "fixed") if any(G.poly_poly(poly, q) < 1.5 for q in obs[k])]
+            bad += [k for k in ("lanes",) if any(G.poly_polyline(poly, p) < hw + 1.5 for p, hw in obs[k])]
+            if bad:
+                print(f"build_map: warning: landmark {lm['slug']} touches {bad}")
+
+
+# --------------------------------------------------------------------------
 # Outputs
 # --------------------------------------------------------------------------
 def network_json(used, line_pts, segments):
@@ -608,13 +870,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", type=int, required=True, help="map version N for artifacts/map_vN.svg")
     ap.add_argument("--no-rust", action="store_true", help="skip network_gen.rs")
-    ap.add_argument("--layout", type=int, help="layout to use (default: same as --version; 3 for 3+)")
+    ap.add_argument("--layout", type=int, help="layout to use (default: same as --version; 4 for 4+)")
     ap.add_argument("--out", help="write into this directory instead of the repo (for review)")
     args = ap.parse_args()
     out = os.path.abspath(args.out) if args.out else ROOT
-    default = {1: 1, 2: 2}.get(args.version, 3)
+    default = {1: 1, 2: 2, 3: 3}.get(args.version, 4)
     L = importlib.import_module(f"layout_v{args.layout or default}")
     _, used, line_pts, labels, art, segments, seg_cls = build(L)
+    check_landmarks(L, viewbox(L, line_pts, labels, used), used, line_pts, labels, art)
     write(os.path.join(out, "data", "network.json"),
           json.dumps(network_json(used, line_pts, segments), indent=1) + "\n")
     base = svg(L, args.version, used, line_pts, labels, art, segments, seg_cls)

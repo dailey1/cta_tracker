@@ -711,3 +711,29 @@ builder; DST skew in the Purple Express hold (negligible).
   `exp-1` off cp-10; main is untouched. Every EXP-1 commit message starts
   with `EXP-1`. To drop the experiment: don't merge the branch.
 - questions.md: Q51–Q54 (EXP-1 setup) recorded; Manager review queue ticked.
+
+## EXP-1: map v4, streets, landmarks, darker water
+
+**Added** (`tools/layout_v4.py`, `tools/mapgeom.py`, `tools/build_map.py`)
+- Water `#81A9C9` (was `#93BCDA`), still grey-blue against the Blue Line;
+  lake text `#3B6A91`.
+- `#streets` under everything: Michigan, Lake Shore Dr, State, Madison,
+  Halsted, Ashland, Western, Cicero, Roosevelt, North, Chicago, Irving Park,
+  Belmont (`#DAD6CD`, 1.7 wide) and the Kennedy, Dan Ryan, Eisenhower,
+  Stevenson (`#CBC6BA`, 3.0 wide). Each runs through the stations named for
+  it; streets are masked under all text; water sits on top of them.
+- `#landmarks` in grey `#9B9890` with 7 px labels: Wrigley Field and Rate
+  Field (diamonds), Soldier Field (field, on new Museum Campus land), United
+  Center (arena), Navy Pier (a land strip into the lake), O'Hare and Midway
+  (same plane, O'Hare 1.5×).
+- Street names placed automatically, clear of labels, markers, lanes and
+  water. `map.svg` is now v4; v1–v3 regenerate byte-identical;
+  network_gen.rs and network.json unchanged.
+
+**Tests:** `streets_sit_under_the_lines_and_ignore_the_pointer`,
+`landmarks_are_inert_and_under_the_lines` (map contract, 8/8).
+
+**Checked:** 123 tests, clippy clean, thumbv7em + riscv32imac builds,
+regenerating v4 reproduces the committed files exactly.
+
+**Judgment calls for the owner:** Q55–Q60. Reviews pending.

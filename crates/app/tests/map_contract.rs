@@ -132,3 +132,88 @@ fn purple_express_stretch_is_tagged_pexp_and_only_south_of_howard() {
 fn map_has_legend() {
     assert!(MAP.contains("<g id=\"legend\" pointer-events=\"none\""), "map is missing the static #legend");
 }
+
+/// The text of `<g id="{id}" ...>...</g>`, nested groups included.
+fn group(id: &str) -> &'static str {
+    let start = MAP.find(&format!("<g id=\"{id}\"")).unwrap_or_else(|| panic!("map is missing #{id}"));
+    let mut depth = 0usize;
+    let mut i = start;
+    loop {
+        let open = MAP[i..].find("<g ").map(|k| i + k);
+        let close = MAP[i..].find("</g>").map(|k| i + k).expect("unclosed <g>");
+        match open {
+            Some(o) if o < close => {
+                depth += 1;
+                i = o + 3;
+            }
+            _ => {
+                depth -= 1;
+                i = close + 4;
+                if depth == 0 {
+                    return &MAP[start..i];
+                }
+            }
+        }
+    }
+}
+
+fn ids_in(text: &str, prefix: &str) -> BTreeSet<String> {
+    let needle = format!("id=\"{prefix}");
+    let mut out = BTreeSet::new();
+    let mut rest = text;
+    while let Some(i) = rest.find(&needle) {
+        let after = &rest[i + 4..];
+        let end = after.find('"').expect("closing quote");
+        out.insert(after[..end].to_string());
+        rest = &after[end..];
+    }
+    out
+}
+
+fn set(ids: &[&str]) -> BTreeSet<String> {
+    ids.iter().map(|s| s.to_string()).collect()
+}
+
+/// EXP-1: quiet background streets and expressways. They are decoration:
+/// no pointer events, and drawn before (under) every train line.
+#[test]
+fn streets_sit_under_the_lines_and_ignore_the_pointer() {
+    assert!(MAP.contains("<g id=\"streets\" pointer-events=\"none\""), "#streets must have pointer-events none");
+    let streets_at = MAP.find("<g id=\"streets\"").unwrap();
+    let first_line = MAP.find("id=\"line-").expect("a #line-* group");
+    assert!(streets_at < first_line, "#streets must come before the first #line-* group (underneath it)");
+
+    let g = group("streets");
+    assert_eq!(
+        ids_in(g, "street-"),
+        set(&[
+            "street-michigan", "street-lake-shore", "street-state", "street-madison", "street-halsted",
+            "street-ashland", "street-western", "street-cicero", "street-roosevelt", "street-north",
+            "street-chicago", "street-irving-park", "street-belmont",
+        ]),
+        "#streets must hold exactly the 13 owner-approved streets"
+    );
+    assert_eq!(
+        ids_in(g, "expy-"),
+        set(&["expy-kennedy", "expy-dan-ryan", "expy-eisenhower", "expy-stevenson"]),
+        "#streets must hold the 4 expressways"
+    );
+    assert!(ids_in(MAP, "street-").len() == 13 && ids_in(MAP, "expy-").len() == 4, "street ids outside #streets");
+}
+
+/// EXP-1: grey landmark icons (ballparks, Soldier Field, United Center, Navy
+/// Pier, both airports). Decoration too: no pointer events, under the lines.
+#[test]
+fn landmarks_are_inert_and_under_the_lines() {
+    assert!(MAP.contains("<g id=\"landmarks\" pointer-events=\"none\""), "#landmarks must have pointer-events none");
+    let at = MAP.find("<g id=\"landmarks\"").unwrap();
+    assert!(at < MAP.find("id=\"line-").unwrap(), "#landmarks must come before the first #line-* group");
+    assert_eq!(
+        ids_in(group("landmarks"), "lm-"),
+        set(&[
+            "lm-wrigley-field", "lm-rate-field", "lm-soldier-field", "lm-united-center", "lm-navy-pier",
+            "lm-ohare", "lm-midway",
+        ]),
+        "#landmarks must hold exactly these icons"
+    );
+}
