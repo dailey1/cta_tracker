@@ -645,3 +645,14 @@ left in place for the owner to decide (see chat).
 **Checked:** `cargo test`, clippy, thumbv7em and riscv32imac builds (pre-commit hook).
 
 **Next:** the next wave (map, page, alerts agents) on the owner's go.
+
+## Housekeeping 3: questions.md moved, single committer, old worktree removed
+
+- `questions.md` → `housekeeping/questions.md`; references updated (CLAUDE.md,
+  SPEC, README, agents, config.rs comment).
+- CLAUDE.md rule: only the main agent (system architect) commits; sub-agents
+  report back and never commit (owner decision).
+- Old map-agent worktree and branch `worktree-agent-aac4f3b4be193fe79`
+  removed (its work was merged at cp-9; this also removed its `api.key` link).
+
+**Checked:** pre-commit hook (tests, clippy, thumbv7em, riscv32imac).

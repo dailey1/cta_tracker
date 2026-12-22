@@ -182,7 +182,7 @@ PCB/firmware work (core only has to stay reusable for it), Red Line Extension
 stations.
 
 # Open questions
-See also `questions.md`, the running log of questions and decisions.
+See also `housekeeping/questions.md`, the running log of questions and decisions.
 
 1. **Shared track and the Loop.** Brown, Orange, Pink, Purple and Green share
    the Loop, and Red/Purple share track up north. Should shared stretches be

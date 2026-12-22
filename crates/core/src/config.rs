@@ -1,4 +1,4 @@
-//! Tunable thresholds (SPEC.md; see questions.md Q3).
+//! Tunable thresholds (SPEC.md; see housekeeping/questions.md Q3).
 
 /// A train within this distance of a station is drawn *at* the station.
 pub const AT_STATION_M: f32 = 150.0;

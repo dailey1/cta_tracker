@@ -50,7 +50,7 @@ cargo build -p cta-core --target riscv32imac-unknown-none-elf
 - [ROADMAP.md](housekeeping/ROADMAP.md): architecture and milestones
 - [DIFFLOG.md](housekeeping/DIFFLOG.md): what each commit added and tested, and what comes next
 - [TESTING.md](TESTING.md): acceptance criteria mapped to tests
-- [questions.md](questions.md): open questions, defaults in use, and decisions
+- [questions.md](housekeeping/questions.md): open questions, defaults in use, and decisions
 - [howto.md](housekeeping/howto.md): running and using the page
 
 Station data: City of Chicago Data Portal. Train data: CTA Train Tracker and

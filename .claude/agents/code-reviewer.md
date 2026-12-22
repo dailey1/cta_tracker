@@ -25,7 +25,7 @@ You may create and edit ONLY test material:
 - crates/*/tests/** (integration tests and fixtures)
 - `#[cfg(test)]` modules, only when the request explicitly allows it
 - TESTING.md at the repo root (test plan mapping SPEC criteria → tests)
-Never edit non-test source, SPEC.md, CLAUDE.md, housekeeping/ROADMAP.md or questions.md.
+Never edit non-test source, SPEC.md, CLAUDE.md, housekeeping/ROADMAP.md or housekeeping/questions.md.
 Never weaken, skip or delete an existing test to make it pass.
 
 Test rules:
