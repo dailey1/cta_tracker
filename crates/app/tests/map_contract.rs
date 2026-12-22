@@ -8,16 +8,7 @@ use cta_core::network;
 const MAP: &str = include_str!("../web/map.svg");
 
 fn ids_with_prefix(prefix: &str) -> BTreeSet<String> {
-    let needle = format!("id=\"{prefix}");
-    let mut out = BTreeSet::new();
-    let mut rest = MAP;
-    while let Some(i) = rest.find(&needle) {
-        let after = &rest[i + 4..];
-        let end = after.find('"').expect("closing quote");
-        out.insert(after[..end].to_string());
-        rest = &after[end..];
-    }
-    out
+    ids_in(MAP, prefix)
 }
 
 #[test]
@@ -133,7 +124,8 @@ fn map_has_legend() {
     assert!(MAP.contains("<g id=\"legend\" pointer-events=\"none\""), "map is missing the static #legend");
 }
 
-/// The text of `<g id="{id}" ...>...</g>`, nested groups included.
+/// The text of `<g id="{id}" ...>...</g>`, nested groups included. Counts
+/// `<g ` openings only: the generator never writes a bare `<g>`.
 fn group(id: &str) -> &'static str {
     let start = MAP.find(&format!("<g id=\"{id}\"")).unwrap_or_else(|| panic!("map is missing #{id}"));
     let mut depth = 0usize;
@@ -198,7 +190,25 @@ fn streets_sit_under_the_lines_and_ignore_the_pointer() {
         set(&["expy-kennedy", "expy-dan-ryan", "expy-eisenhower", "expy-stevenson"]),
         "#streets must hold the 4 expressways"
     );
-    assert!(ids_in(MAP, "street-").len() == 13 && ids_in(MAP, "expy-").len() == 4, "street ids outside #streets");
+    assert_eq!(ids_in(MAP, "street-").len(), 13, "street-* ids outside #streets");
+    assert_eq!(ids_in(MAP, "expy-").len(), 4, "expy-* ids outside #streets");
+}
+
+/// EXP-1 review: decoration must never plug into the page code, which finds
+/// stations, labels, lanes and lines by class and id, and the street mask
+/// must never hide a station or train.
+#[test]
+fn decoration_cannot_reach_page_hooks() {
+    for id in ["streets", "landmarks"] {
+        let g = group(id);
+        assert!(!g.contains("class="), "#{id} must carry no class (app.js selects by class)");
+        for p in ["st-", "lbl-", "seg-", "segc-", "line-"] {
+            assert!(ids_in(g, p).is_empty(), "#{id} must not hold {p}* ids");
+        }
+    }
+    assert!(group("streets").contains("id=\"streetnames\""), "street names stay inside #streets (inherit pointer-events none)");
+    assert_eq!(MAP.matches("url(#streetmask)").count(), 1, "the street mask is used once");
+    assert!(group("streets").contains("url(#streetmask)"), "the street mask is only used inside #streets");
 }
 
 /// EXP-1: grey landmark icons (ballparks, Soldier Field, United Center, Navy

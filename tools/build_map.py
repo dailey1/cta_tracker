@@ -767,7 +767,7 @@ def place_street_labels(L, vb, obs, roads):
                 # walk outward from the point of the stretch nearest `near`
                 proj = max(lo, min(hi, (near[0] - a[0]) * ux + (near[1] - a[1]) * uy))
                 steps = sorted({round(proj + k * 3, 3) for k in range(-400, 401)
-                                if lo <= proj + k * 3 <= hi}, key=lambda v: abs(v - proj))
+                                if lo <= proj + k * 3 <= hi}, key=lambda v: (abs(v - proj), v))
                 for d in steps:
                     cx, cy = a[0] + ux * d, a[1] + uy * d
                     if not (inner[0] < cx < inner[2] and inner[1] < cy < inner[3]):
@@ -798,13 +798,13 @@ def streets_svg(L, vb, used, line_pts, labels, art):
     """#streets: thin grey streets and slightly darker, wider expressways
     under the water, lines and stations, knocked out under every label."""
     roads = ([dict(r, w=L.STREET_W, r=L.STREET_R, kind="street") for r in L.STREETS] +
-             [dict(r, w=L.EXPY_W, r=L.EXPY_R, kind="expy") for r in L.EXPRESSWAYS])
+             [dict(r, w=L.EXPY_W, r=L.EXPY_R, kind="expy") for r in getattr(L, "EXPRESSWAYS", [])])
     obs = deco_obstacles(L, vb, used, line_pts, labels, art)
     names = place_street_labels(L, vb, obs, roads)
     # Mask: streets disappear under station labels, line names, landmark
     # labels and street names (the way printed maps knock roads out behind text).
     holes = (station_label_polys(L, used, line_pts, labels, pad=1.4) + fixed_text_polys(L, vb, pad=2) +
-             [G.box_poly(*G.bbox(p), pad=2) for lm in L.LANDMARKS for p in landmark(L, lm)[1][1:]] +
+             [G.box_poly(*G.bbox(p), pad=2) for lm in getattr(L, "LANDMARKS", []) for p in landmark(L, lm)[1][1:]] +
              [G.text_poly(x, y, t, L.STREET_LABEL_FS, "middle", a, pad=1.2, spacing=0.3)
               for _, t, x, y, a, _ in names])
     far = L.FAR + 500

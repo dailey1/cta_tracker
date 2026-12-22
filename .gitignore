@@ -3,3 +3,5 @@ api.key
 target/
 *.log
 __pycache__/
+.DS_Store
+.claude/worktrees/

@@ -737,3 +737,18 @@ builder; DST skew in the Purple Express hold (negligible).
 regenerating v4 reproduces the committed files exactly.
 
 **Judgment calls for the owner:** Q55–Q60. Reviews pending.
+
+## EXP-1: review fixes (pass 1)
+
+- Code review: no critical findings. Fixed: generator no longer crashes for
+  a layout with streets but no landmarks/expressways; deterministic tie order
+  in street-label placement (v4 output unchanged); contract test
+  `decoration_cannot_reach_page_hooks` (no classes or page ids inside
+  #streets/#landmarks, street names stay inside #streets, the street mask is
+  used once and only there); clearer assertions; one shared id scanner.
+- `.gitignore`: `.DS_Store`, `.claude/worktrees/`.
+- Architect review: geography and single-source items logged as Q61–Q65;
+  a second map pass is running for them.
+
+**Checked:** 124 tests, clippy, both embedded builds; v4 regenerates
+identically.
