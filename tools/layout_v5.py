@@ -3,13 +3,18 @@
 - no streets or expressways (owner: they only make sense to scale);
 - landmarks (stadiums, museums, parks, ...) in one darker grey style, from
   tools/landmarks_v5.py, drawn with the shared icons in tools/icons.py;
-- the natural shoreline (no Museum Campus landfill), Soldier Field on the
-  mainland, a longer Navy Pier with its Ferris wheel;
-- runway diagrams for O'Hare (8 runways) and Midway (5), at one scale;
-- faint neighbourhood names (tools/neighborhoods_v5.py);
+- lakefront land in the plain land colour (owner): the Navy Pier complex
+  (pier, its base and Olive Park, with the Ferris wheel out by the name) and
+  the Museum Campus (causeway, Adler's point, Northerly Island) with
+  Burnham Harbor labelled; Soldier Field on the mainland;
+- runway diagrams for O'Hare (8 runways) and Midway (5), at one scale, on
+  light squircles;
+- faint, horizontal neighbourhood names (tools/neighborhoods_v5.py);
 - station labels on either side of their line (LABEL_SIDE, plus automatic
   flips where a landmark needs the room);
-- a compass rose in the lake and "The Loop" in the title.
+- a compass rose in the lake and a three-tier title (Chicago 'L', THE LOOP,
+  LIVE TRAIN MAP);
+- the South Branch 5 units west of v4's, so the Sears Tower fits east of it.
 
 Drawn and checked by tools/mapdeco_v5.py (the build fails on overlaps; use
 --lenient for drafts). Station and line geometry is exactly v3/v4's, so
@@ -24,7 +29,7 @@ DECO = "v5"                  # build_map: draw and check with mapdeco_v5
 STREETS = []
 EXPRESSWAYS = []
 LANDMARKS = []
-LANDFILL = []                # natural shoreline: no Museum Campus peninsula
+LANDFILL = []                # v4's landfill off: the lakefront land is drawn by mapdeco_v5
 
 # Fixed frame (v4's fitted viewBox), so flipping a label never moves the
 # map; mapdeco_v5 checks that every label and decoration stays inside it.
@@ -203,29 +208,6 @@ COMPASS_INK = LEGEND_TEXT
 LABEL_SIDE = {}
 FLIP = {"r": "l", "l": "r", "t": "b", "b": "t", "u": "d", "d": "u"}
 
-# ---- Catalogs from the parallel agents (stubs until they land) ------------------
-try:
-    from landmarks_v5 import LANDMARKS as LANDMARKS_V5
-except ImportError:
-    LANDMARKS_V5 = [
-        dict(slug="wrigley-field", label="Wrigley\nField", kind="diamond", near="Addison|Red",
-             dx=56, dy=3, size=14, label_side="right"),
-        dict(slug="rate-field", label="Rate Field", kind="diamond", near="Sox-35th|Red",
-             dx=-38, dy=4, size=14, label_side="below"),
-        dict(slug="soldier-field", label="Soldier Field", kind="field", near="Roosevelt|G",
-             dx=110, dy=16, size=26, label_side="left"),
-        dict(slug="united-center", label="United\nCenter", kind="arena", near="Damen|G",
-             dx=5, dy=84, size=17, label_side="left"),
-    ]
-
-try:
-    from neighborhoods_v5 import (NEIGHBORHOODS, HOOD_FONT_SIZE, HOOD_FILL,  # noqa: F401
-                                  HOOD_OPACITY, HOOD_LETTER_SPACING)
-except ImportError:
-    NEIGHBORHOODS = [
-        dict(name="HUMBOLDT PARK", near="Division|Blue", dx=-240, dy=0, angle=0),
-    ]
-    HOOD_FONT_SIZE = 22
-    HOOD_FILL = "#8A857B"
-    HOOD_OPACITY = 0.16
-    HOOD_LETTER_SPACING = 4
+# ---- Catalogs (a broken catalog import fails the build) -------------------------
+from landmarks_v5 import LANDMARKS as LANDMARKS_V5  # noqa: E402
+from neighborhoods_v5 import NEIGHBORHOODS  # noqa: E402,F401

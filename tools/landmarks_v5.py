@@ -13,8 +13,8 @@ Each entry is anchored to a station, never to a raw coordinate:
 The map build (layout_v5 / build_map) owns final placement: it may move an
 icon or flip a station label to make room, and checks overlaps strictly.
 
-Not here: Navy Pier (drawn by the map; see NAVY_PIER for its wheel) and the
-airports (drawn as runways by the map).
+Not here: Navy Pier and its Ferris wheel (drawn by the map, layout_v5.FERRIS)
+and the airports (drawn as runways by the map).
 
     python3 tools/landmarks_v5.py --check            every line covered, every near resolves
     python3 tools/landmarks_v5.py --preview IN OUT   overlay icons and labels on a built map SVG
@@ -51,13 +51,14 @@ LANDMARKS = [
         "Grant Park at Congress Pkwy, ~0.5 mi south-east of Adams/Wabash, near the lake.", priority=2),
     _lm("hancock", "Hancock Center", "tower", "Chicago|Red", 78, -12, 13, "right",
         "875 N Michigan Ave: ~3 blocks east of Chicago (Red), a little north; by the Water Tower."),
-    # ---- Museum Campus and Soldier Field (mainland lakefront, south of Roosevelt)
+    # ---- Museum Campus and Soldier Field (lakefront, south of Roosevelt)
     _lm("field-museum", "Field Museum", "museum", "Roosevelt|G", 84, 12, 12, "left",
         "~0.5 mi east of Roosevelt, on the lakefront; just north of Soldier Field."),
     _lm("shedd-aquarium", "Shedd Aquarium", "aquarium", "Roosevelt|G", 118, -2, 12, "right",
         "East of the Field Museum, at the lake's edge (Museum Campus)."),
     _lm("adler-planetarium", "Adler Planetarium", "planetarium", "Roosevelt|G", 128, 22, 11, "right",
-        "Tip of the Museum Campus point, east of Shedd. Keep it on the mainland edge, not a peninsula.",
+        "Tip of the Museum Campus point, east of Shedd: drawn on the causeway's round point "
+        "(layout_v5 LM_ADJUST).",
         priority=3),
     _lm("soldier-field", "Soldier Field", "field", "Roosevelt|G", 126, 58, 17, "below",
         "~1 mi south-east of Roosevelt, west of Lake Shore Dr on the MAINLAND lakefront (not a peninsula). "
@@ -104,7 +105,8 @@ LANDMARKS = [
         "east side here because the Pink Line bends west."),
     # ---- South side (Red / Green / Orange) ---------------------------------
     _lm("chinatown", "Chinatown", "gate", "Cermak-Chinatown|Red", -16, -14, 10, "left",
-        "Chinatown Gate on Wentworth, just west of Cermak-Chinatown; north of the Orange Line here."),
+        "Chinatown Gate on Wentworth, just west of Cermak-Chinatown (layout_v5 places it "
+        "south-west of the station, under Halsted (Orange))."),
     _lm("rate-field", "Rate Field", "diamond", "Sox-35th|Red", -34, 0, 13, "below",
         "White Sox ballpark, directly west of Sox-35th across the Dan Ryan."),
     _lm("iit", "IIT", "university", "35th-Bronzeville-IIT|G", -28, 6, 10, "left",
@@ -114,11 +116,6 @@ LANDMARKS = [
     _lm("msi", "Sci. & Industry Mus.", "museum", "Cottage Grove|G", 34, -50, 12, "above",
         "Museum of Science and Industry, 57th & Lake Shore Dr: east of UChicago, at the lake.", priority=2),
 ]
-
-# Navy Pier is drawn by the map agent; its Ferris wheel uses this icon kind.
-NAVY_PIER = dict(wheel_kind="ferris_wheel", wheel_size=12,
-                 note="Centennial Wheel stands about a third of the way out from the pier's land end, "
-                      "on the pier's centreline.")
 
 # Line (and branch) -> landmarks that orient it. Checked: every key has at
 # least one, and each landmark is within COVER_DIST of a station of that line.

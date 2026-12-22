@@ -56,11 +56,11 @@ NEIGHBORHOODS = [
     dict(name="Evanston", near="Davis|P", dx=-82, dy=-24),
     dict(name="Rogers\nPark", near="Howard|Red", dx=-64, dy=13, size=12, spacing=1),
     dict(name="Edgewater", near="Thorndale|Red", dx=-57, dy=-22, size=11, spacing=0.8),
-    dict(name="Uptown", near="Wilson|Red", dx=-60, dy=-16, size=13, spacing=1.2),
+    dict(name="Uptown", near="Wilson|Red", dx=-60, dy=-11, size=13, spacing=1.2),
     dict(name="Lakeview", near="Belmont|Red", dx=66, dy=18, size=16),
     dict(name="Lincoln\nPark", near="Fullerton|Red", dx=150, dy=43, size=12, spacing=1),
     # ---- northwest: Brown, Blue (O'Hare) --------------------------------
-    dict(name="Albany\nPark", near="Kedzie|Brn", dx=-46, dy=-53, size=16),
+    dict(name="Albany\nPark", near="Kedzie|Brn", dx=-68, dy=-53, size=16),
     dict(name="Norwood\nPark", near="Harlem|N|Blue", dx=-20, dy=55, size=16),
     # Owner (2026-12-22): keep names that repeat a station name too; the
     # faint heavy face reads as a different layer from the station label.
@@ -72,15 +72,15 @@ NEIGHBORHOODS = [
     # ---- west: Green (Lake), Blue (Forest Park), Pink --------------------
     dict(name="Oak\nPark", near="Oak Park|G", dx=-30, dy=58),
     dict(name="Austin", near="Austin|G", dx=20, dy=90),
-    dict(name="Garfield\nPark", near="Conservatory|G", dx=-5, dy=100),
-    dict(name="West\nLoop", near="Morgan|G", dx=-26, dy=95, size=14),
+    dict(name="Garfield\nPark", near="Conservatory|G", dx=-5, dy=109),
+    dict(name="West\nLoop", near="Morgan|G", dx=-32, dy=95, size=14),
     dict(name="Forest\nPark", near="Forest Park|Blue", dx=-90, dy=72, size=16),
     dict(name="Cicero", near="54th/Cermak|Pink", dx=-10, dy=72, size=16),
     dict(name="Little\nVillage", near="Central Park|Pink", dx=10, dy=62, size=16),
     dict(name="Pilsen", near="18th|Pink", dx=32, dy=27, size=13, spacing=1.6),
     # ---- south: Orange, Red, Green --------------------------------------
     dict(name="Bridgeport", near="Halsted|Org", dx=-25, dy=74, size=16),
-    dict(name="Bronzeville", near="47th|G", dx=98, dy=-27, size=12, spacing=1),
+    dict(name="Bronzeville", near="47th|G", dx=45, dy=-27, size=12, spacing=1),
     dict(name="Englewood", near="Ashland/63rd|G", dx=-25, dy=45, size=15),
     dict(name="Chinatown", near="Cermak-Chinatown|Red", dx=-50, dy=2, size=12, spacing=1.2),
     dict(name="Chatham", near="87th|Red", dx=73, dy=44, size=16),
@@ -99,7 +99,7 @@ def _f(v):
 
 
 def _esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;").replace('"', "&quot;")
 
 
 def size_of(h):
@@ -212,14 +212,16 @@ def check(L, include_optional=True):
     lms = [p for lm in getattr(L, "LANDMARKS", []) for p in D.landmark(L, lm)[1]]
     frame = None
     if getattr(L, "DECO", None) == "v5":
-        # Map v5 draws its own decoration: names keep off the runways and the
-        # pier always, off landmark icons only if the layout asks (owner:
-        # icons may sit on the faint wash), and inside the drawing frame.
+        # Map v5 draws its own decoration: names keep off the runways, the
+        # lakefront land and landmark labels always, off landmark icons only
+        # if the layout asks (owner: icons may sit on the faint wash), and
+        # inside the drawing frame. Same rules as the strict build.
         import mapdeco_v5 as D5
         deco = D5.Deco5(L, vb, BM.load_stations(), used, line_pts, labels, art)
         icons_too = getattr(L, "HOOD_CHECK_LANDMARKS", True)
         lms += [q for what, q in deco.deco_polys(hoods=False)
-                if icons_too or what.startswith(("airport ", "navy pier"))]
+                if icons_too or what.startswith(("airport ", "lakefront "))]
+        lms += [q for lm in deco.landmarks for q in lm["label_polys"]]
         frame = deco.in_frame
     lake = getattr(L, "LAKE", None)
     out, placed = [], []

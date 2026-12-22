@@ -1,6 +1,8 @@
-"""Map v5 decoration: landmarks, Navy Pier and its Ferris wheel, airport
-runway diagrams, faint neighbourhood names and a compass; station label
-side flips; and the strict checks that fail the build on overlaps.
+"""Map v5 decoration: landmarks, the lakefront land (Navy Pier with its
+Ferris wheel, the Museum Campus with Northerly Island and Burnham Harbor),
+airport runway diagrams on squircles, faint neighbourhood names and a
+compass; station label side flips; and the strict checks that fail the
+build on overlaps.
 
 Decorative only: every group here has pointer-events none and carries no
 class and no page hook id (app.js finds stations, labels and lanes by class
@@ -17,14 +19,8 @@ import build_map as BM
 import mapdeco
 import mapgeom as G
 
-try:
-    import icons
-except ImportError:          # until tools/icons.py lands: plain stand-ins
-    icons = None
-try:
-    import neighborhoods_v5 as hoodmod
-except ImportError:          # until tools/neighborhoods_v5.py lands: plain text
-    hoodmod = None
+import icons
+import neighborhoods_v5 as hoodmod
 
 GAP = 1.5                    # clearance between decoration and stations, labels, lanes
 HOOD_GAP = 2.0               # neighbourhood names: clearance from labels, markers, icons
@@ -32,70 +28,14 @@ FLIP_LANE_GAP = 0.3          # a flipped station label keeps off every lane (the
 
 
 # --------------------------------------------------------------------------
-# Icons: the shared module, or stand-ins (stubs) while it is missing
+# Icons (tools/icons.py)
 # --------------------------------------------------------------------------
-def _stub_box(kind, x, y, s):
-    w, h = {"field": (0.62 * s, s), "arena": (s, 0.72 * s), "diamond": (s, 0.8 * s),
-            "ferris_wheel": (s, s * 1.15)}.get(kind, (s, s))
-    if kind == "ferris_wheel":           # wheel centred on (x, y), legs below
-        return x - w / 2, y - s / 2, x + w / 2, y - s / 2 + h
-    return x - w / 2, y - h / 2, x + w / 2, y + h / 2
-
-
-def _stub_icon(L, kind, x, y, s):
-    f, ink, sw, fo = BM.f, L.LM_INK, L.LM_STROKE_W, L.LM_FILL_OPACITY
-    x0, y0, x1, y1 = _stub_box(kind, x, y, s)
-    if kind == "diamond":
-        hx, hy, r = x, y1, (y1 - y0)
-        k = math.sqrt(0.5)
-        o = (f'<path d="M{f(hx)} {f(hy)}L{f(hx - r * k)} {f(hy - r * k)}A{f(r)} {f(r)} 0 0 1 '
-             f'{f(hx + r * k)} {f(hy - r * k)}Z" fill="{ink}" fill-opacity="{fo}" stroke="{ink}" '
-             f'stroke-width="{f(sw)}" stroke-linejoin="round"/>')
-        d = 0.22 * r
-        o += (f'<path d="M{f(hx)} {f(hy - 0.08 * r)}l{f(d)} {f(-d)}l{f(-d)} {f(-d)}l{f(-d)} {f(d)}Z" '
-              f'fill="{L.LAND}" stroke="{ink}" stroke-width="{f(sw * 0.6)}"/>')
-        return o
-    if kind == "field":
-        w, h = x1 - x0, y1 - y0
-        return (f'<rect x="{f(x0)}" y="{f(y0)}" width="{f(w)}" height="{f(h)}" rx="{f(w * 0.3)}" '
-                f'fill="{ink}" fill-opacity="{fo}" stroke="{ink}" stroke-width="{f(sw)}"/>'
-                f'<rect x="{f(x0 + w * 0.22)}" y="{f(y0 + h * 0.16)}" width="{f(w * 0.56)}" '
-                f'height="{f(h * 0.68)}" fill="{L.LAND}" stroke="{ink}" stroke-width="{f(sw * 0.6)}"/>'
-                f'<path d="M{f(x0 + w * 0.22)} {f(y)}H{f(x0 + w * 0.78)}" stroke="{ink}" '
-                f'stroke-width="{f(sw * 0.6)}"/>')
-    if kind == "arena":
-        w, h = x1 - x0, y1 - y0
-        return (f'<rect x="{f(x0)}" y="{f(y0)}" width="{f(w)}" height="{f(h)}" rx="{f(h / 2)}" '
-                f'fill="{ink}" fill-opacity="{fo}" stroke="{ink}" stroke-width="{f(sw)}"/>'
-                f'<rect x="{f(x - w * 0.24)}" y="{f(y - h * 0.2)}" width="{f(w * 0.48)}" '
-                f'height="{f(h * 0.4)}" rx="{f(h * 0.06)}" fill="{L.LAND}" stroke="{ink}" '
-                f'stroke-width="{f(sw * 0.6)}"/>')
-    if kind == "ferris_wheel":
-        r = s / 2
-        o = [f'<path d="M{f(x - r * 0.55)} {f(y1)}L{f(x)} {f(y)}L{f(x + r * 0.55)} {f(y1)}" fill="none" '
-             f'stroke="{ink}" stroke-width="{f(sw)}" stroke-linejoin="round"/>',
-             f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="none" stroke="{ink}" stroke-width="{f(sw)}"/>']
-        spokes = "".join(f"M{f(x)} {f(y)}L{f(x + r * math.cos(a))} {f(y + r * math.sin(a))}"
-                         for a in (i * math.pi / 6 for i in range(12)))
-        o.append(f'<path d="{spokes}" stroke="{ink}" stroke-width="{f(sw * 0.45)}"/>')
-        o.extend(f'<circle cx="{f(x + r * math.cos(a))}" cy="{f(y + r * math.sin(a))}" r="{f(s * 0.045)}" '
-                 f'fill="{ink}"/>' for a in (i * math.pi / 6 for i in range(12)))
-        o.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(s * 0.06)}" fill="{ink}"/>')
-        return "".join(o)
-    return (f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(s / 2)}" fill="{ink}" fill-opacity="{fo}" '
-            f'stroke="{ink}" stroke-width="{f(sw)}"/>')
-
-
 def icon_svg(L, kind, x, y, s, ink=None):
-    if icons is not None:
-        return icons.icon(kind, x, y, s, ink or L.LM_INK)
-    return _stub_icon(L, kind, x, y, s)
+    return icons.icon(kind, x, y, s, ink or L.LM_INK)
 
 
 def icon_box(L, kind, x, y, s):
-    if icons is not None:
-        return icons.icon_box(kind, x, y, s)
-    return _stub_box(kind, x, y, s)
+    return icons.icon_box(kind, x, y, s)
 
 
 # --------------------------------------------------------------------------
@@ -113,6 +53,8 @@ def rounded_closed(pts, radii, steps=10):
     """A closed polygon with each corner rounded by its own radius (0: sharp),
     sampled as points: drawn as is and used by the checks, so what is
     checked is what is drawn."""
+    if len(radii) != len(pts):
+        raise ValueError(f"rounded_closed: {len(radii)} radii for {len(pts)} corners")
     n, out = len(pts), []
     for i in range(n):
         p, v, q = pts[i - 1], pts[i], pts[(i + 1) % n]
@@ -265,7 +207,7 @@ class Deco5:
         top, bot, hx = y - w / 2, y + w / 2, x1 - hl
         edge = self.land_edge(bot, top)                      # land end, south to north
         pts = edge + [(hx, top), (hx, y - hw / 2), (x1, y - hw / 2), (x1, y + hw / 2), (hx, y + hw / 2), (hx, bot)]
-        rr = [0] * len(edge) + [L.PIER_R, L.PIER_R, L.PIER_R, hw * 0.4, hw * 0.4, L.PIER_R, L.PIER_R]
+        rr = [0] * len(edge) + [L.PIER_R, L.PIER_R, hw * 0.4, hw * 0.4, L.PIER_R, L.PIER_R]   # round east end
         body = rounded_closed(pts, rr)
         bx, by0, by1 = L.PIER_BASE
         e = self.land_edge(by1, by0)
@@ -347,13 +289,7 @@ class Deco5:
         L = self.L
         _, anchor = self.station_ref(h["near"])
         x, y = anchor[0] + h.get("dx", 0), anchor[1] + h.get("dy", 0)
-        if hoodmod is not None:
-            poly = hoodmod.polygon(L, h)
-        else:
-            fs = L.HOOD_FONT_SIZE
-            poly = G.text_poly(x, y + fs * 0.35, h["name"], fs, "middle", h.get("angle", 0),
-                               spacing=L.HOOD_LETTER_SPACING)
-        return dict(h, x=x, y=y, poly=poly)
+        return dict(h, x=x, y=y, poly=hoodmod.polygon(L, h))
 
     # ---- polygons by kind ------------------------------------------------
     def deco_polys(self, hoods=True):
@@ -492,6 +428,14 @@ class Deco5:
                 if bad:
                     out.append(f"lakefront {key} overlaps {bad}")
                     break
+        # The wheel and the "Navy Pier" name share the pier's tag (both sit on
+        # the pier land), so check them against each other explicitly.
+        wheel = G.box_poly(*self.pier["fbox"])
+        for q in self.pier["label_polys"]:
+            d = G.poly_poly(wheel, q)
+            if d < GAP:
+                out.append(f"navy pier: Ferris wheel overlaps its label (gap {d:.1f}; wheel {self.pier['fbox']}, "
+                           f"label {G.bbox(q)})")
         land = self.lakefront_land()
         for poly in self.campus["harbor_polys"]:
             if not all(G.inside(v, self.lake) for v in poly):
@@ -569,9 +513,11 @@ class Deco5:
             if getattr(L, "HOOD_CHECK_LANDMARKS", True):
                 bad += sorted({w for w, q in deco if not w.startswith("neighbourhood ")
                                and G.poly_poly(h["poly"], q) < HOOD_GAP})
-            else:   # icons may sit on the faint wash, never runways or the pier
+            else:   # icons may sit on the faint wash; labels, runways and the lakefront may not
                 bad += sorted({w for w, q in deco if w.startswith(("airport ", "lakefront "))
                                and G.poly_poly(h["poly"], q) < HOOD_GAP})
+                bad += sorted({f"landmark {lm['slug']} label" for lm in self.landmarks
+                               if any(G.poly_poly(h["poly"], q) < HOOD_GAP for q in lm["label_polys"])})
             bad += sorted({f"neighbourhood {o['name']}" for o in self.hoods
                            if o is not h and G.poly_poly(h["poly"], o["poly"]) < HOOD_GAP})
             if self.on_water(h["poly"]):
@@ -601,20 +547,7 @@ class Deco5:
 
     # ---- drawing ---------------------------------------------------------
     def neighborhoods_svg(self):
-        L, f = self.L, BM.f
-        if hoodmod is not None:
-            return hoodmod.svg_group(L, L.NEIGHBORHOODS)
-        o = [f'<g id="neighborhoods" pointer-events="none" font-size="{f(L.HOOD_FONT_SIZE)}" '
-             f'fill="{L.HOOD_FILL}" opacity="{L.HOOD_OPACITY}" letter-spacing="{f(L.HOOD_LETTER_SPACING)}" '
-             f'text-anchor="middle">']
-        fs = L.HOOD_FONT_SIZE
-        for h in self.hoods:
-            x, y = h["x"], h["y"] + fs * 0.35
-            ang = h.get("angle", 0)
-            rot = f' transform="rotate({f(ang)} {f(x)} {f(y)})"' if ang else ""
-            o.append(f'<text x="{f(x)}" y="{f(y)}"{rot}>{BM.esc(h["name"])}</text>')
-        o.append("</g>")
-        return "\n".join(o)
+        return hoodmod.svg_group(self.L, self.L.NEIGHBORHOODS)
 
     def _label(self, lx, ly, anchor, lead, rows, fill):
         L, f, esc = self.L, BM.f, BM.esc

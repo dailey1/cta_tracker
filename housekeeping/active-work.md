@@ -10,20 +10,19 @@ questions.md, and the work itself to a commit (by the main agent only).
 
 | Agent | Work | Status |
 |---|---|---|
-| Architect | Review EXP-1 / map v5 against SPEC.md, CLAUDE.md, ROADMAP (structure, layering, docs) | running |
-| Code reviewer | Review EXP-1 / map v5 for bugs, key leaks, test gaps, weakened tests | running |
+| — | No agents running. | — |
 
-Map v5 is committed on `exp-1` and served by the app on that branch (133
+Map v5 is committed on `exp-1` and served by the app on that branch (139
 tests). Main is still at cp-10.
 
 ## Next
 
-1. Architect + code-reviewer pass on map v5 (now including the owner
-   revision: horizontal names, bigger landmarks, squircles, lakefront).
+1. After merge (ROADMAP §7): fold LM_ADJUST into the catalogue, move shared
+   geometry helpers into mapgeom.py, simplify lakefront shape tuples.
 2. Possible follow-up: better Orange Line title spot.
 
 ## Waiting on the Manager
 
 - Look at the revised map v5 on `exp-1` (lakefront hybrid, bigger landmarks)
   and pick the next route; decide on the merge.
-- Q55–Q65 (EXP-1 judgment calls) in questions.md; what is built is listed in each.
+- Q55–Q68 (EXP-1 judgment calls) in questions.md; what is built is listed in each.

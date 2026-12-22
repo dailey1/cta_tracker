@@ -287,10 +287,21 @@ fn navy_pier_is_a_long_pier_with_its_parks() {
 
 /// Owner (round 2): every lakefront land shape is the plain map land colour.
 fn assert_lakefront_is_plain_land(id: &str) {
+    // The map's own land colour (the background rect), so a palette tweak
+    // keeps the rule without editing the test.
+    let land_rect = &MAP[MAP.find("<rect id=\"land\"").expect("map has a land rect")..];
+    let land = attr_str(&land_rect[..land_rect.find("/>").unwrap()], "fill");
     let g = group(id);
     let fills: Vec<&str> = g.split("fill=\"").skip(1).map(|t| &t[..t.find('"').unwrap()]).collect();
-    assert!(fills.contains(&"#F6F4EF"), "#{id} draws land");
-    assert!(fills.iter().all(|f| *f == "#F6F4EF" || *f == "none"), "#{id}: only the land colour ({fills:?})");
+    assert!(fills.contains(&land), "#{id} draws land");
+    assert!(fills.iter().all(|f| *f == land || *f == "none"), "#{id}: only the land colour {land} ({fills:?})");
+}
+
+/// The string value of attribute `name` in a tag.
+fn attr_str<'a>(tag: &'a str, name: &str) -> &'a str {
+    let k = format!(" {name}=\"");
+    let i = tag.find(&k).unwrap_or_else(|| panic!("no {name} in {tag}")) + k.len();
+    &tag[i..i + tag[i..].find('"').unwrap()]
 }
 
 /// Owner (2026-12-22): the Museum Campus lakefront like the real thing: a
@@ -369,4 +380,145 @@ fn soldier_field_is_on_the_mainland_south_of_roosevelt() {
     assert!(cx > roosevelt.0, "Soldier Field must be east of the Green Line");
     let water = group("water");
     assert_eq!(water.matches("fill=\"#F6F4EF\"").count(), 0, "no landfill peninsula drawn in #water");
+}
+
+// ---- EXP-1 review (code-reviewer): owner decisions not yet pinned ----------
+
+/// The `<text ...>` tag (opening tag only) whose content is exactly `content`.
+fn text_tag(content: &str) -> &'static str {
+    let end = MAP.find(&format!(">{content}</text>")).unwrap_or_else(|| panic!("map has no text {content:?}"));
+    let start = MAP[..end].rfind("<text").expect("an opening <text");
+    &MAP[start..=end]
+}
+
+/// Owner (2026-12-22): three-tier title: "Chicago 'L'", then "THE LOOP" at
+/// subtitle size, then "LIVE TRAIN MAP" smaller; "& Beyond" is gone.
+#[test]
+fn title_has_three_tiers_and_no_beyond() {
+    let title = attr(text_tag("Chicago &#8216;L&#8217;"), "font-size");
+    let sub = attr(text_tag("THE LOOP"), "font-size");
+    let tag = attr(text_tag("LIVE TRAIN MAP"), "font-size");
+    assert!(title > sub && sub > tag, "title tiers must shrink: {title} > {sub} > {tag}");
+    let (ty, sy, gy) = (attr(text_tag("Chicago &#8216;L&#8217;"), "y"), attr(text_tag("THE LOOP"), "y"),
+                        attr(text_tag("LIVE TRAIN MAP"), "y"));
+    assert!(ty < sy && sy < gy, "tiers top to bottom: title, THE LOOP, LIVE TRAIN MAP ({ty}, {sy}, {gy})");
+    assert!(!MAP.contains("Beyond"), "owner: no \"The Loop & Beyond\"");
+}
+
+/// x where a polyline (path points, control points included) crosses height y.
+fn crossings_at(pts: &[(f32, f32)], y: f32) -> Vec<f32> {
+    pts.windows(2)
+        .filter(|w| (w[0].1 <= y) != (w[1].1 <= y))
+        .map(|w| w[0].0 + (y - w[0].1) * (w[1].0 - w[0].0) / (w[1].1 - w[0].1))
+        .collect()
+}
+
+/// Points and stroke width of every river path in #water (stroked, unfilled).
+fn river_paths() -> Vec<(Vec<(f32, f32)>, f32)> {
+    let water = group("water");
+    water
+        .split("<path ")
+        .skip(1)
+        .filter(|p| p.contains("fill=\"none\"") && p.contains("stroke-width=\""))
+        .map(|p| {
+            let i = p.find("d=\"").unwrap() + 3;
+            let d = &p[i..i + p[i..].find('"').unwrap()];
+            let nums: Vec<f32> = d
+                .split(|c: char| c.is_ascii_alphabetic() || c == ' ' || c == ',')
+                .filter(|s| !s.is_empty())
+                .map(|s| s.parse().unwrap())
+                .collect();
+            (nums.chunks(2).map(|c| (c[0], c[1])).collect(), attr(p, "stroke-width"))
+        })
+        .collect()
+}
+
+/// Owner (2026-12-22): Willis Tower is called Sears Tower and stands on the
+/// east bank of the South Branch (the Loop side), just west of Quincy/Wells,
+/// between Washington/Wells and Quincy/Wells.
+#[test]
+fn sears_tower_is_east_of_the_river_by_quincy_wells() {
+    assert!(!MAP.contains("Willis"), "owner: Sears Tower, not Willis Tower");
+    let g = group("lm-sears-tower");
+    assert!(g.contains("data-name=\"Sears Tower\"") && g.contains(">Sears Tower</text>"), "Sears Tower is labelled");
+    let (cx, cy) = icon_center("sears-tower");
+    let quincy = station_center("Quincy/Wells", "Brn Org P Pink");
+    let washington = station_center("Washington/Wells", "Brn Org P Pink");
+    assert!(cx < quincy.0, "Sears Tower ({cx}) must be west of Quincy/Wells ({quincy:?})");
+    assert!(washington.1 < cy && cy < quincy.1, "Sears Tower ({cy}) must be between Washington/Wells and Quincy/Wells");
+    assert!(dist((cx, cy), quincy) < 60.0, "Sears Tower must sit next to Quincy/Wells");
+    // The South Branch at the tower's height: the nearest river crossing to
+    // the west of the tower, and the icon's whole box clear east of its bank.
+    let i = g.find("scale(").unwrap() + 6;
+    let scale: f32 = g[i..i + g[i..].find(')').unwrap()].parse().unwrap();
+    let icon_west = cx - 0.32 * scale; // unit-box icon: the tower is ~0.27 wide each side, plus stroke
+    let mut west_banks = vec![];
+    for (pts, w) in river_paths() {
+        for x in crossings_at(&pts, cy) {
+            assert!((x - cx).abs() > w / 2.0, "Sears Tower ({cx}) must not stand in the river (x {x})");
+            if x < cx {
+                west_banks.push(x + w / 2.0);
+            }
+        }
+    }
+    let bank = west_banks.into_iter().fold(f32::MIN, f32::max);
+    assert!(bank > f32::MIN, "there must be a river west of Sears Tower");
+    assert!(icon_west > bank, "Sears Tower's icon (west edge {icon_west}) must be east of the river bank ({bank})");
+}
+
+/// Owner (2026-12-22): the Ferris wheel stands out on the pier next to the
+/// "Navy Pier" name (not at the shore), drawn darker than the other icons.
+#[test]
+fn ferris_wheel_is_out_on_the_pier_by_its_name() {
+    let g = group("lm-navy-pier-ferris-wheel");
+    let i = g.find("translate(").expect("the wheel is placed with translate") + 10;
+    let v: Vec<f32> = g[i..i + g[i..].find(')').unwrap()].split(' ').map(|n| n.parse().unwrap()).collect();
+    let (wx, wy) = (v[0], v[1]);
+    let (px0, py0, px1, py1) = bbox(&path_points("lm-navy-pier-pier"));
+    let (_, _, ox1, _) = bbox(&path_points("lm-navy-pier-olive-park"));
+    assert!(py0 < wy && wy < py1, "the wheel ({wy}) must be on the pier's line ({py0}..{py1})");
+    assert!(wx > ox1 && wx > px0 + 0.5 * (px1 - px0), "the wheel ({wx}) must be out on the pier, past Olive Park ({ox1})");
+    let label = text_tag("Navy Pier");
+    let lx = attr(label, "x");
+    assert!(lx > wx && lx - wx < 70.0, "the wheel ({wx}) must stand just west of the Navy Pier name ({lx})");
+    let ink = |s: &str| {
+        let i = s.find("fill=\"#").unwrap() + 7;
+        let h = &s[i..i + 6];
+        (0..3).map(|k| u32::from_str_radix(&h[2 * k..2 * k + 2], 16).unwrap()).sum::<u32>()
+    };
+    assert!(ink(g) < ink(group("lm-hancock")), "the wheel must be drawn darker than the other icons");
+}
+
+/// Owner (2026-12-22): every neighbourhood name is horizontal; two-word
+/// names may wrap onto two lines.
+#[test]
+fn neighborhood_names_are_horizontal() {
+    let g = group("neighborhoods");
+    assert!(!g.contains("rotate(") && !g.contains("transform="), "no rotated neighbourhood names");
+    assert!(g.matches("<text").count() >= 20, "the neighbourhood names are drawn");
+    assert!(g.contains("<tspan"), "two-word names wrap onto two lines");
+}
+
+/// Owner (2026-12-22): Chinatown is back, with its gate, by Cermak-Chinatown;
+/// every stadium stays when minor landmarks are dropped.
+#[test]
+fn chinatown_is_by_cermak_chinatown() {
+    let c = icon_center("chinatown");
+    let station = station_center("Cermak-Chinatown", "Red");
+    assert!(dist(c, station) < 70.0, "Chinatown ({c:?}) must be by Cermak-Chinatown ({station:?})");
+    assert!(group("lm-chinatown").contains(">Chinatown</text>"), "Chinatown is labelled");
+}
+
+/// Owner (2026-12-22): the squircle behind each runway diagram is a lighter
+/// grey than the runways drawn on it.
+#[test]
+fn airport_squircle_is_lighter_than_its_runways() {
+    let sum = |hex: &str| (0..3).map(|k| u32::from_str_radix(&hex[2 * k..2 * k + 2], 16).unwrap()).sum::<u32>();
+    for slug in ["ohare", "midway"] {
+        let g = group(&format!("lm-{slug}"));
+        let s = g.find("stroke=\"#").expect("runway ink") + 9;
+        let a = g.find(&format!("id=\"lm-{slug}-apron\"")).unwrap();
+        let f = a + g[a..].find("fill=\"#").expect("apron fill") + 7;
+        assert!(sum(&g[f..f + 6]) > sum(&g[s..s + 6]) + 120, "the {slug} squircle must be clearly lighter than its runways");
+    }
 }

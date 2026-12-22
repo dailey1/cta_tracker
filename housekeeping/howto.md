@@ -109,9 +109,14 @@ cargo test                                            # all tests (fake CTA data
 cargo clippy --all-targets -- -D warnings
 cargo build -p cta-core --target thumbv7em-none-eabihf   # core still builds for the microcontroller
 cargo build -p cta-core --target riscv32imac-unknown-none-elf  # ...and for the ESP32-C5
-python3 tools/build_map.py --version 2                # after changing the map layout → artifacts/map_v2.svg
+python3 tools/build_map.py --version 5                # after changing the map → served map.svg, core tables, artifacts/map_v5.svg
+python3 tools/landmarks_v5.py --check                 # landmark catalogue: anchors and line coverage
+python3 tools/neighborhoods_v5.py --check             # neighbourhood names: overlaps
 ```
 
-**Roll back to a known-good checkpoint:** `git tag` lists `cp-0` … `cp-8`.
+Older drafts (`--version 1` to `4`) only rewrite their own `artifacts/map_vN.svg`;
+they never replace the served map unless you add `--serve`.
+
+**Roll back to a known-good checkpoint:** `git tag` lists `cp-0` … `cp-10` (EXP-1 lives on branch `exp-1`).
 `git switch -c recover cp-6` starts a branch from that checkpoint. DIFFLOG.md
 says what each checkpoint contains.

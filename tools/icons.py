@@ -92,7 +92,7 @@ SHAPES = {
         ("path", dict(d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z"), "F"),
         ("path", dict(d="M0 -.13L.4 -.06V.24"), "S"),
         ("circle", dict(cx=.4, cy=.27, r=.05), "F")]),
-    # Skyscraper: stepped tower with twin antennas (Willis / Hancock).
+    # Skyscraper: stepped tower with twin antennas (Sears / Hancock).
     "tower": ((-0.27, -0.5, 0.27, 0.5), [
         ("path", dict(d="M-.27 .5V-.12H-.13V-.3H.13V0H.27V.5Z"), "T"),
         ("path", dict(d="M-.06 -.3V-.5M.06 -.3V-.5M-.27 .2H.27"), "S")]),

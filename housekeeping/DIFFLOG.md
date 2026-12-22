@@ -972,3 +972,37 @@ landmark and neighbourhood checks.
 
 **Checked:** 133 tests, clippy, both embedded builds, strict v5 build (v1-v4
 unchanged), landmark and neighbourhood checks.
+
+## EXP-1 review: architect + code-reviewer, reconciled and fixed
+
+Both reviews: nothing blocking; key safety, no_std, page hooks and
+reproducibility hold. They agreed on the fallbacks, the stale neighbourhood
+check, the served-map trap, stale prose and missing tests; the code-reviewer
+also found three real generator bugs.
+
+- Pier head corners were off by one (sharp NE, big round SE): fixed to a
+  symmetric round east end; `rounded_closed` now raises on a radius/corner
+  count mismatch.
+- The Ferris wheel and "Navy Pier" were never checked against each other
+  (same tag): explicit check added (verified it fires).
+- Landmark labels could sit on neighbourhood names (only icons were meant
+  to): now checked in the build and in `neighborhoods_v5.py --check`; Uptown,
+  Albany Park, Garfield Park, West Loop and Bronzeville nudged clear.
+- `neighborhoods_v5.py --check` used a stale "navy pier" prefix: now uses the
+  lakefront tags, same rules as the build (gaps still 3 vs 2).
+- Import fallbacks and stand-in icons/catalogues removed: a broken import
+  fails the build (output was byte-identical, so they were dead).
+- `build_map.py`: only `SERVED_VERSION` (5) writes map.svg, network.json and
+  network_gen.rs; older drafts write artifacts only unless `--serve`.
+  howto.md updated (v5 commands, checkpoint list).
+- Stale prose fixed (natural shoreline, Adler, Chinatown, Willis, dead
+  `NAVY_PIER` dict); `esc` escapes `"`.
+- Tests: +6 from the code-reviewer (title tiers, Sears Tower east of the
+  river, wheel by its name, horizontal names, Chinatown, squircle lighter);
+  land-colour test reads the map's own land fill. None removed.
+- ROADMAP (architect): EXP-1 row, v5 id contract, planned cp-11 merge
+  milestone, cleanup list with status.
+- Q66-Q68 opened for the Manager.
+
+**Checked:** 139 tests, clippy, both embedded builds, strict v5 build, v1-v4
+artifacts unchanged, landmark and neighbourhood checks.

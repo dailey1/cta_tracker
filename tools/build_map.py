@@ -10,11 +10,14 @@ Inputs:  data/cta_l_stops.json  (City of Chicago open data: ids, names, lat/lon)
                                  compass, label flips)
                                  Decoration checks fail the build (v4+),
                                  --lenient for drafts.
-Outputs: data/network.json                (human-readable dump)
-         crates/core/src/network_gen.rs   (static tables for core)
-         crates/app/web/map.svg           (served by the app)
+Outputs: data/network.json                (human-readable dump)        } served version
+         crates/core/src/network_gen.rs   (static tables for core)     } only (SERVED_VERSION,
+         crates/app/web/map.svg           (served by the app)          } or --serve / --out)
          artifacts/map_v<N>.svg           (review copy)
          artifacts/map_v<N>_preview.svg   (review copy with demo trains)
+
+Rebuilding an older draft (--version 1-4) only rewrites its artifacts, so
+it can't replace the served map or core's tables by accident.
 
 Standard library only. Run from the repo root:
     python3 tools/build_map.py --version 5
@@ -307,7 +310,7 @@ def build(L):
 # --------------------------------------------------------------------------
 
 def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;").replace('"', "&quot;")
 
 
 def text_box(x, y, text, fs, anchor="start", rot=0):
@@ -658,12 +661,18 @@ def write(path_, text):
     print("wrote", path_)
 
 
+SERVED_VERSION = 5           # the map the app serves and core's tables come from
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", type=int, required=True, help="map version N for artifacts/map_vN.svg")
     ap.add_argument("--no-rust", action="store_true", help="skip network_gen.rs")
     ap.add_argument("--layout", type=int, help="layout to use (default: same as --version; 5 for 5+)")
     ap.add_argument("--out", help="write into this directory instead of the repo (for review)")
+    ap.add_argument("--serve", action="store_true",
+                    help=f"also write map.svg, network.json and network_gen.rs for a version other than "
+                         f"{SERVED_VERSION} (replaces the served map)")
     ap.add_argument("--lenient", action="store_true",
                     help="map v4+: report decoration problems as warnings, not errors (drafts only)")
     args = ap.parse_args()
@@ -687,14 +696,20 @@ def main():
         if problems and not args.lenient:
             sys.exit(f"build_map: {len(problems)} map problem(s); nothing written "
                      "(fix the layout, or use --lenient for a draft)")
-    write(os.path.join(out, "data", "network.json"),
-          json.dumps(network_json(used, line_pts, segments), indent=1) + "\n")
+    serve = args.serve or args.out or args.version == SERVED_VERSION
+    if not serve:
+        print(f"build_map: v{args.version} is a draft: artifacts only (map.svg, network.json and "
+              f"network_gen.rs stay v{SERVED_VERSION}; --serve to replace them)")
+    if serve:
+        write(os.path.join(out, "data", "network.json"),
+              json.dumps(network_json(used, line_pts, segments), indent=1) + "\n")
     base = svg(L, args.version, used, line_pts, labels, art, segments, seg_cls, deco=deco)
-    write(os.path.join(out, "crates", "app", "web", "map.svg"), base)
+    if serve:
+        write(os.path.join(out, "crates", "app", "web", "map.svg"), base)
     write(os.path.join(out, "artifacts", f"map_v{args.version}.svg"), base)
     write(os.path.join(out, "artifacts", f"map_v{args.version}_preview.svg"),
           svg(L, args.version, used, line_pts, labels, art, segments, seg_cls, demo=True, deco=deco))
-    if not args.no_rust:
+    if serve and not args.no_rust:
         import rustgen  # noqa: E402  (sibling module)
         write(os.path.join(out, "crates", "core", "src", "network_gen.rs"),
               rustgen.render(LINES, used, line_pts, segments))

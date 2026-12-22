@@ -22,7 +22,9 @@ Map redesigns (`artifacts/map_vN.svg`) may land at any time as
 
 ### Data flow
     data/cta_l_stops.json (open data: ids, names, lat/lon)
-            + layout in tools/build_map.py (schematic x/y, label hints)
+            + tools/layout_vN.py (schematic x/y, label hints, palette, water)
+            + map v5 decoration (EXP-1): tools/mapdeco_v5.py draws and checks
+              tools/landmarks_v5.py, tools/neighborhoods_v5.py, tools/icons.py
             │
             └─ tools/build_map.py ──> data/network.json        (readable dump)
                                   ──> crates/core/src/network_gen.rs (static tables)
@@ -61,6 +63,14 @@ every station resolved from open data, only 0/45/90° runs) and fails loudly.
   lane path. An at-station dot goes at the lane path's endpoint.
 - The visible line art is drawn separately (one smooth path per route,
   two lanes), so shared track is never drawn twice.
+- **[EXP-1, map v5]** Decoration lives in three inert groups, `#neighborhoods`,
+  `#landmarks` (airports, Navy Pier, Museum Campus, icons; ids `lm-*`) and
+  `#compass`, each with `pointer-events="none"`, no `class` and no page-hook
+  id prefix (`st-`, `lbl-`, `seg-`, `segc-`, `line-`). Neighbourhoods and
+  landmarks sit after `#water` and before the first `#line-*`. Every
+  decoration is anchored to a station (`near="Name|Line"` + dx/dy), never a
+  raw coordinate, except the lakefront land (Navy Pier, Museum Campus), which
+  is anchored to the drawn shore. The strict build fails on overlaps.
 
 ### Rendering decision
 A pre-rendered static SVG, inlined into `index.html` at load. The browser
@@ -150,6 +160,7 @@ axum + tokio, reqwest (rustls, connect 5 s / total 10 s), tracing.
 | 8 | Polish + docs | README, howto.md, architect + reviewer pass clean | `cp-8`, `v0.1` |
 | 9 | Map v2 + train dots rev 2 | landscape NYC-style map; comet tails, two flash rates, midpoint drawing | `cp-9` |
 | 10 | Map v3 + page polish + alert states | 4 checks pass; map contract incl. pexp tag + legend; status tests (elevator dropped, long_term/closed/unclear/notice, Purple Express hold); 12-hour clock tests; routes assert 15 s refresh and 45/min burst 12 | `cp-10` |
+| 11 | *(planned)* Merge EXP-1: map v5 into main | 4 checks pass; `build_map.py --version 5` strict build clean and reproduces the committed map.svg/network_gen.rs exactly; network tables byte-identical to cp-10; no file under `crates/core` or `crates/app/src` changed by EXP-1; architect should-fix items closed (see §7); stale Q55–Q60 closed as moot (streets removed); Manager sign-off | `cp-11` |
 
 Milestones 2–4 depend only on fixtures. Milestone 6 needs a map that follows
 the id contract, not an approved one.
@@ -197,7 +208,28 @@ Q37, Q38).
 
 | Campaign | Branch | What | Revert point |
 |---|---|---|---|
-| EXP-1 | `exp-1` | Map v4: streets (13 + 4 expressways), landmarks, darker water. Streets and landmarks are anchored to stations (`through=[...]`, `near=...`) in `tools/layout_v4.py`; drawing and checks in `tools/mapdeco.py`. `build_map.py --version 4` fails if a street misses a named station or a landmark overlaps anything (`--lenient` for drafts). | `cp-10` (main) |
+| EXP-1 | `exp-1` | Started as map v4 (streets, landmarks, darker water; `tools/layout_v4.py`, `tools/mapdeco.py`, kept only so v4 regenerates). Now **map v5**, served: no streets (owner); `tools/layout_v5.py` (frame, river shift, lakefront, airports, title tiers, landmark adjustments), `tools/mapdeco_v5.py` (placement, drawing, strict checks), catalogues `tools/landmarks_v5.py` (22 of 31 drawn, all stadiums) and `tools/neighborhoods_v5.py` (29 horizontal names), `tools/icons.py`. Lakefront land (Navy Pier complex, Museum Campus, Northerly Island) in plain land colour; airports on squircles; Sears Tower east of the river. Map contract: 24 tests in `crates/app/tests/map_contract.rs`. | `cp-10` (main) |
 
 Exit criteria for merging an experiment: the four checks, the map builds with
 no problems in strict mode, network tables unchanged, Manager sign-off.
+
+**EXP-1 cleanup before merge (architect review, 2026-12-22; status after the main agent's fix pass):**
+1. **Done.** Remove the import fallbacks and stand-ins now that the catalogues exist
+   (`mapdeco_v5.py` icon/neighbourhood stubs, `layout_v5.py` catalogue
+   stubs): a broken import must fail the build, not draw a different map.
+2. **Partly done** (prefix fixed; both checks now test landmark labels; gaps still differ, 3 vs 2). One overlap check for neighbourhood names (the build's), not two that
+   disagree (`neighborhoods_v5.check` has its own gaps and a stale
+   `"navy pier"` prefix).
+3. **Done.** Stale docstrings/notes that contradict owner decisions ("natural
+   shoreline", Adler "not a peninsula", `NAVY_PIER` wheel spec, Willis).
+4. **Done** (code-reviewer added 6). Contract tests for the owner's latest decisions (Sears Tower east of the
+   river, names horizontal, title tiers, wheel out on the pier), land colour
+   read from `#land` instead of a literal.
+5. **Done** (`SERVED_VERSION`, `--serve`). `build_map.py` writes `crates/app/web/map.svg` only for the served
+   version, so regenerating an old draft can't replace the served map;
+   howto.md's map command updated.
+
+**After merge:** fold `LM_ADJUST` into `landmarks_v5.py` (one place per
+landmark position); move the shared geometry helpers v5 borrows from
+`mapdeco.py` (v4 streets) into `mapgeom.py`; drop the `fill`/`outer` fields
+of lakefront shapes that only existed for green/sand.

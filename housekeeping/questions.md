@@ -26,6 +26,9 @@ The default is what's built until you answer. To answer: tell me in chat
 | Q63 | (EXP-1 architect) Michigan Ave ends like a hook near Chicago Ave. Run it up to meet Lake Shore Dr at Oak St? Halsted north to North/Clybourn too? | Michigan yes; Halsted no (more clutter on the north side). → Done: Michigan meets Lake Shore Dr north of Chicago Ave. |
 | Q64 | (EXP-1 architect) The Kennedy is drawn on the south-west side of the Blue Line all the way in (really it crosses to the east side near Logan Square), to keep it clear of station labels. Accept? | Accept (decorative map). |
 | Q65 | (EXP-1 architect) Before merging exp-1 into main: make streets and landmarks follow the stations automatically (so they can't drift), split the street code into its own file, and make the map build fail on overlaps instead of warning? | Yes. → Done on exp-1: streets/landmarks are anchored to stations (`through` / `near`), street code is in tools/mapdeco.py, and the build fails if a street misses its station or a landmark overlaps anything. Merge is your call. |
+| Q66 | (EXP-1 review) The "Sears Tower" label reads left of the icon, across the South Branch onto the west bank (as the Washington/Wells and Quincy/Wells labels do). Between the river and the Loop there is room for the icon but not for horizontal text unless the Clinton stations (Green, Blue) move west, which changes station geometry. Keep it, or move Clinton west to fit the label on the east bank? | Keep (icon on the correct side; label like its neighbours). |
+| Q67 | (EXP-1 review) "THE LOOP" is now the title's second tier and also the faint neighbourhood name in the Loop. Keep both? | Keep both (one is the heading, one names the place). |
+| Q68 | (EXP-1 review) Q55-Q60 are about map v4 (streets, plane icons, the old landfill), which v5 replaced. Close them as "superseded by map v5"? | Yes, close them (moved to CLOSED, not deleted). |
 
 ## CLOSED QUESTIONS
 
