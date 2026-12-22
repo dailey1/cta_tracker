@@ -15,7 +15,9 @@ The default is what's built until you answer. To answer: tell me in chat
 
 | # | Question | Default in use |
 |---|----------|----------------|
-| — | None open. | — |
+| Q39 | (from Q10) When is the Purple Express "active"? CTA reports express runs as ordinary Purple trains. | Band shows when any Purple train is placed south of Howard (on the Red/Purple trunk or the Loop); fades 10 min after the last one leaves. |
+| Q40 | (from Q34) What goes in the basic legend? | Five rows: moving train, stopped train, closed station, unclear alert (amber ring), no service (hatched). Small, grey text, lower right in the lake. |
+| Q41 | Before I commit the wave as checkpoint cp-10: run the architect and code-reviewer agents over it (they report only, never commit)? | Yes, then you check it live before the tag. |
 
 ## CLOSED QUESTIONS
 
