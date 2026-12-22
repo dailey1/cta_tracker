@@ -1,0 +1,163 @@
+"""Map v5 layout (EXP-1, third pass): v4's stations, lines and water, with
+
+- no streets or expressways (owner: they only make sense to scale);
+- landmarks (stadiums, museums, parks, ...) in one darker grey style, from
+  tools/landmarks_v5.py, drawn with the shared icons in tools/icons.py;
+- the natural shoreline (no Museum Campus landfill), Soldier Field on the
+  mainland, a longer Navy Pier with its Ferris wheel;
+- runway diagrams for O'Hare (8 runways) and Midway (5), at one scale;
+- faint neighbourhood names (tools/neighborhoods_v5.py);
+- station labels on either side of their line (LABEL_SIDE, plus automatic
+  flips where a landmark needs the room);
+- a compass rose in the lake and "The Loop" in the title.
+
+Drawn and checked by tools/mapdeco_v5.py (the build fails on overlaps; use
+--lenient for drafts). Station and line geometry is exactly v3/v4's, so
+data/network.json and core's tables don't change.
+"""
+from layout_v4 import *  # noqa: F401,F403  (stations, lines, palette, water)
+from layout_v4 import at, node, _x_at  # noqa: F401  (underscore names aren't star-exported)
+
+DECO = "v5"                  # build_map: draw and check with mapdeco_v5
+
+# v4 decoration off: v5 draws its own (mapdeco_v5).
+STREETS = []
+EXPRESSWAYS = []
+LANDMARKS = []
+LANDFILL = []                # natural shoreline: no Museum Campus peninsula
+
+# Fixed frame (v4's fitted viewBox), so flipping a label never moves the
+# map; mapdeco_v5 checks that every label and decoration stays inside it.
+VIEWBOX = (-1021, -577, 1567, 979)
+FRAME_MARGIN = 8
+
+# ---- Title ------------------------------------------------------------------
+TITLE_TEXT = "Chicago &#8216;L&#8217;"
+TITLE_PLAIN = "Chicago 'L'"            # for measuring
+SUBTITLE_TEXT = "THE LOOP &amp; BEYOND &#183; LIVE TRAIN MAP"
+SUBTITLE_PLAIN = "THE LOOP & BEYOND . LIVE TRAIN MAP"
+
+# ---- Line names (owner: Yellow and Orange off the water, Brown clear of
+# Montrose (Blue)). (line, x, y, anchor); checked against water and labels.
+_LN = {("Blue", "middle"): ("Blue", -845, -388, "middle"),   # east of O'Hare's south runways
+       ("Blue", "end"): ("Blue", -757, 124.5, "end"),          # a little clear of Forest Park
+       ("Pink", "end"): ("Pink", -657, 214.5, "end"),          # and of 54th/Cermak
+       ("Y", "middle"): ("Y", -290, -511, "end"),              # above Dempster-Skokie, east of the river
+       ("Org", "middle"): ("Org", -420, 372, "middle"),         # south of Midway, across the river
+       ("Brn", "end"): ("Brn", -390, -404, "end")}
+LINE_NAMES = [_LN.get((ln[0], ln[3]), ln) for ln in LINE_NAMES]
+
+# ---- Landmark style (every landmark shares it) --------------------------------
+LM_INK = "#77736B"           # darker than v4's #9B9890, still well under station names (#454545)
+LM_STROKE_W = 1.3            # icon outlines (v4: ~0.8-1.1)
+LM_FILL_OPACITY = 0.35
+LM_LABEL = "#6F6B63"
+LM_LABEL_FS = 9              # station names are 9.5 px, weight 500
+LM_LABEL_WEIGHT = "400"
+LM_LABEL_SPACING = 0.3
+LM_LABEL_GAP = 2.5
+LM_WITHIN = 120              # default: a landmark at most this far from its anchor station
+LM_ON_WATER = "#4F5D69"      # labels on the lake (Navy Pier): darker, readable on blue
+
+# Landmark icons may sit on the faint neighbourhood wash (the two catalogs
+# were made in parallel); runways, the pier, labels and lanes may not.
+HOOD_CHECK_LANDMARKS = False
+
+# Placement fixes on top of tools/landmarks_v5.py (slug -> changed keys),
+# and the ones left out where the map is crowded (priority 2/3 first).
+LM_SIZE_SCALE = 1.0
+LM_DROP = {"adler-planetarium", "north-park-univ",
+           "chinatown"}   # no room by Cermak-Chinatown between the Orange and Red Lines and their labels
+LM_ADJUST = {
+    "willis-tower": dict(dx=-44),                       # west of the river: no room between it and the Loop
+    "hancock": dict(dx=92, dy=-8, label_side="below"),  # clear of the Clark/Division label
+    "soldier-field": dict(dx=127, dy=36, within=150, label_side="right"),  # mainland, south of Shedd
+    "wrigley-field": dict(dx=60, dy=1, label="Wrigley\nField"),
+    "uptown-theatres": dict(dy=-40, label="Uptown\nTheatres"),
+    "holocaust-museum": dict(dx=16, dy=36, label_side="left", label="Holocaust\nMuseum"),  # east of the North Branch
+    "mexican-art": dict(label="Mexican Art\nMuseum"),
+    "iit": dict(dy=9),
+    "united-center": dict(dx=5),                        # clear of the Pink Line
+}
+
+# ---- Navy Pier (at Grand / Illinois) -------------------------------------------
+NAVY_PIER_Y = -128
+PIER_LEN = 124
+PIER_W = 8
+PIER_HEAD = (20, 14)         # wider east end (the Festival Hall / head): length, width
+PIER_X0 = round(_x_at(SHORE, NAVY_PIER_Y) - 8, 2)   # land end, just inside the shore
+FERRIS = dict(dx=30, size=24)  # wheel centre this far out along the pier; diameter
+
+# ---- Airports: runway diagrams, one scale for both (map units per 1000 ft) -----
+RWY_SCALE = 5.0
+RWY_W = 1.7
+RWY_INK = "#6B675F"
+# Runways as (name, centre x, centre y, heading in degrees true, length),
+# kft from the airfield's centre; x east, y south. Simplified from the FAA
+# airport diagrams: right count, rough relative position and length.
+# O'Hare: three east-west runways north of the terminal, three south of it,
+# the two NE-SW runways either side of the terminal core.
+OHARE_RWYS = [
+    ("9L-27R", 0.6, -7.6, 90, 7.5),
+    ("9C-27C", -0.6, -6.1, 90, 11.2),
+    ("9R-27L", -0.2, -4.6, 90, 8.0),
+    ("10L-28R", 0.0, 2.2, 90, 13.0),
+    ("10C-28C", 0.6, 3.9, 90, 10.8),
+    ("10R-28L", -0.6, 5.6, 90, 7.5),
+    ("4L-22R", 0.3, -1.2, 45, 7.5),
+    ("4R-22L", -4.9, -1.2, 45, 8.1),
+]
+# Midway: a one-mile square; 13C and 4R run corner to corner, each with a
+# parallel (13L north-east of 13C, 13R short to the south-west; 4L north-west of 4R).
+MIDWAY_RWYS = [
+    ("4L-22R", -0.75, -0.75, 45, 5.5),
+    ("4R-22L", 0.2, 0.2, 45, 6.4),
+    ("13C-31C", 0.0, 0.0, 135, 6.5),
+    ("13L-31R", 0.85, -0.85, 135, 5.1),
+    ("13R-31L", -0.9, 0.9, 135, 3.9),
+]
+# Placed from the terminal stations. O'Hare: the Blue Line ends between the
+# north and south runways, at the terminal core, as in life. Midway: the
+# airfield is west of the station.
+AIRPORTS = [
+    dict(slug="ohare", name="O'Hare", near="O'Hare|Blue", dx=-20, dy=5.4, runways=OHARE_RWYS),
+    dict(slug="midway", name="Midway", near="Midway|Org", dx=-36, dy=-6, runways=MIDWAY_RWYS),
+]
+
+# ---- Compass (top right, on the lake) ------------------------------------------
+COMPASS = (486, -508, 34)    # centre x, y; needle length
+COMPASS_INK = LEGEND_TEXT
+
+# ---- Station label sides --------------------------------------------------------
+# "Name|Line" -> hint (r l t b u d). Overrides the layout's own side; the
+# label keeps its id and group, only its position changes. mapdeco_v5 also
+# flips a label to the other side by itself when a landmark needs the room.
+LABEL_SIDE = {}
+FLIP = {"r": "l", "l": "r", "t": "b", "b": "t", "u": "d", "d": "u"}
+
+# ---- Catalogs from the parallel agents (stubs until they land) ------------------
+try:
+    from landmarks_v5 import LANDMARKS as LANDMARKS_V5
+except ImportError:
+    LANDMARKS_V5 = [
+        dict(slug="wrigley-field", label="Wrigley\nField", kind="diamond", near="Addison|Red",
+             dx=56, dy=3, size=14, label_side="right"),
+        dict(slug="rate-field", label="Rate Field", kind="diamond", near="Sox-35th|Red",
+             dx=-38, dy=4, size=14, label_side="below"),
+        dict(slug="soldier-field", label="Soldier Field", kind="field", near="Roosevelt|G",
+             dx=110, dy=16, size=26, label_side="left"),
+        dict(slug="united-center", label="United\nCenter", kind="arena", near="Damen|G",
+             dx=5, dy=84, size=17, label_side="left"),
+    ]
+
+try:
+    from neighborhoods_v5 import (NEIGHBORHOODS, HOOD_FONT_SIZE, HOOD_FILL,  # noqa: F401
+                                  HOOD_OPACITY, HOOD_LETTER_SPACING)
+except ImportError:
+    NEIGHBORHOODS = [
+        dict(name="HUMBOLDT PARK", near="Division|Blue", dx=-240, dy=0, angle=0),
+    ]
+    HOOD_FONT_SIZE = 22
+    HOOD_FILL = "#8A857B"
+    HOOD_OPACITY = 0.16
+    HOOD_LETTER_SPACING = 4

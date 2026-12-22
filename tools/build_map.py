@@ -3,10 +3,13 @@
 
 Inputs:  data/cta_l_stops.json  (City of Chicago open data: ids, names, lat/lon)
          tools/layout_v<N>.py    (map x/y, bends, label hints, palette);
-                                 v4 (default for --version 4+) is served,
-                                 v1-v3 are earlier drafts
-         tools/mapdeco.py        (map v4+: streets, expressways, landmarks;
-                                 their checks fail the build, --lenient for drafts)
+                                 v5 (default for --version 5+) is served,
+                                 v1-v4 are earlier drafts
+         tools/mapdeco.py        (map v4: streets, expressways, landmarks)
+         tools/mapdeco_v5.py     (map v5: landmarks, runways, neighbourhoods,
+                                 compass, label flips)
+                                 Decoration checks fail the build (v4+),
+                                 --lenient for drafts.
 Outputs: data/network.json                (human-readable dump)
          crates/core/src/network_gen.rs   (static tables for core)
          crates/app/web/map.svg           (served by the app)
@@ -14,7 +17,7 @@ Outputs: data/network.json                (human-readable dump)
          artifacts/map_v<N>_preview.svg   (review copy with demo trains)
 
 Standard library only. Run from the repo root:
-    python3 tools/build_map.py --version 4
+    python3 tools/build_map.py --version 5
 """
 import argparse
 import importlib
@@ -29,6 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.modules.setdefault("build_map", sys.modules[__name__])
 import mapgeom as G  # noqa: E402  (sibling module)
 import mapdeco  # noqa: E402  (sibling module)
+import mapdeco_v5  # noqa: E402  (sibling module)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -291,6 +295,10 @@ def build(L):
     for m in used:
         if m not in labels:
             labels[m] = ("r", None)
+    for ref, hint in getattr(L, "LABEL_SIDE", {}).items():   # map v5: either side of the line
+        line, name = L.node(ref)
+        m = resolve(stations, line, name)["map_id"]
+        labels[m] = (hint, labels[m][1])
     return stations, used, line_pts, labels, art, segments, seg_cls
 
 
@@ -406,6 +414,9 @@ def label_attrs(L, hint, box, nudge=(0, 0)):
 def svg(L, version, used, line_pts, labels, art, segments, seg_cls=None, demo=False, deco=None):
     seg_cls = seg_cls or {}
     minx, miny, w, h = viewbox(L, line_pts, labels, used)
+    v5 = getattr(L, "DECO", None) == "v5"
+    if deco is None and v5:
+        deco = mapdeco_v5.Deco5(L, (minx, miny, w, h), load_stations(), used, line_pts, labels, art)
     if deco is None and getattr(L, "STREETS", None):
         deco = mapdeco.Deco(L, (minx, miny, w, h), used, line_pts, labels, art)
     lane, corner, st_r = L.LANE, L.CORNER, L.ST_R
@@ -429,7 +440,7 @@ def svg(L, version, used, line_pts, labels, art, segments, seg_cls=None, demo=Fa
              "</style></defs>")
     o.append(f'<rect id="land" x="{f(minx - 4000)}" y="{f(miny - 4000)}" '
              f'width="{f(w + 8000)}" height="{f(h + 8000)}" fill="{L.LAND}"/>')
-    if deco:                                        # map v4+: under the water and the lines
+    if deco and not v5:                             # map v4: under the water and the lines
         o.append(deco.streets_svg())
     o.append('<g id="water">')
     o.append(f'<path d="{rounded(L.LAKE, L.LAKE_R, True)}" fill="{L.WATER}"/>')
@@ -439,21 +450,27 @@ def svg(L, version, used, line_pts, labels, art, segments, seg_cls=None, demo=Fa
     for poly in getattr(L, "LANDFILL", []):
         o.append(f'<path d="{rounded(poly, L.LANDFILL_R, True)}" fill="{L.LAND}"/>')
     o.append("</g>")
-    if deco:
+    if deco and not v5:
         o.append(deco.streetnames_svg())
+    if v5:                                          # map v5: under the lines, over the water
+        o.append(deco.neighborhoods_svg())
+        o.append(deco.landmarks_svg())
     if getattr(L, "LANDMARKS", None):
         o.append('<g id="landmarks" pointer-events="none">')
         o.extend(mapdeco.landmark(L, lm)[0] for lm in L.LANDMARKS)
         o.append("</g>")
     tx, ty, tfs = L.TITLE
     o.append(f'<text x="{f(minx + tx)}" y="{f(miny + ty)}" fill="{L.LABEL_SOFT}" '
-             f'font-size="{f(tfs)}" font-weight="300" letter-spacing="1">Chicago &#8216;L&#8217;</text>')
+             f'font-size="{f(tfs)}" font-weight="300" letter-spacing="1">'
+             f'{getattr(L, "TITLE_TEXT", "Chicago &#8216;L&#8217;")}</text>')
     sub = getattr(L, "SUBTITLE", (tx + 2, ty + 20, 10))
     o.append(f'<text x="{f(minx + sub[0])}" y="{f(miny + sub[1])}" fill="{L.LABEL_SOFT}" '
-             f'font-size="{f(sub[2])}" letter-spacing="2.4">LIVE TRAIN MAP</text>')
+             f'font-size="{f(sub[2])}" letter-spacing="2.4">{getattr(L, "SUBTITLE_TEXT", "LIVE TRAIN MAP")}</text>')
     lx, ly, lfs, lcol = L.LAKE_TEXT
     o.append(f'<text x="{f(lx)}" y="{f(ly)}" fill="{lcol}" font-size="{f(lfs)}" '
              f'font-weight="300" letter-spacing="3">LAKE MICHIGAN</text>')
+    if v5:
+        o.append(deco.compass_svg())
 
     # Visible line art: two lanes per route, grouped so overlaps don't darken.
     o.append('<g id="lines">')
@@ -641,19 +658,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", type=int, required=True, help="map version N for artifacts/map_vN.svg")
     ap.add_argument("--no-rust", action="store_true", help="skip network_gen.rs")
-    ap.add_argument("--layout", type=int, help="layout to use (default: same as --version; 4 for 4+)")
+    ap.add_argument("--layout", type=int, help="layout to use (default: same as --version; 5 for 5+)")
     ap.add_argument("--out", help="write into this directory instead of the repo (for review)")
     ap.add_argument("--lenient", action="store_true",
-                    help="map v4+: report street/landmark problems as warnings, not errors (drafts only)")
+                    help="map v4+: report decoration problems as warnings, not errors (drafts only)")
     args = ap.parse_args()
     out = os.path.abspath(args.out) if args.out else ROOT
-    default = {1: 1, 2: 2, 3: 3}.get(args.version, 4)
+    default = {1: 1, 2: 2, 3: 3, 4: 4}.get(args.version, 5)
     L = importlib.import_module(f"layout_v{args.layout or default}")
     stations, used, line_pts, labels, art, segments, seg_cls = build(L)
     deco = None
-    if getattr(L, "STREETS", None):                 # map v4+: check before writing anything
-        deco = mapdeco.Deco(L, viewbox(L, line_pts, labels, used), used, line_pts, labels, art)
-        problems = deco.check(stations)
+    if getattr(L, "DECO", None) == "v5" or getattr(L, "STREETS", None):   # map v4+: check before writing
+        vb = viewbox(L, line_pts, labels, used)
+        if getattr(L, "DECO", None) == "v5":
+            deco = mapdeco_v5.Deco5(L, vb, stations, used, line_pts, labels, art)
+            problems = deco.check()
+            for m, (a, b) in sorted(deco.flips.items()):
+                print(f"build_map: label {used[m]['name']} ({m}) flipped {a} -> {b}")
+        else:
+            deco = mapdeco.Deco(L, vb, used, line_pts, labels, art)
+            problems = deco.check(stations)
         for p in problems:
             print(f"build_map: {'warning' if args.lenient else 'error'}: {p}", file=sys.stderr)
         if problems and not args.lenient:

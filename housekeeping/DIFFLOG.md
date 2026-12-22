@@ -814,3 +814,41 @@ byte-identical; network tables unchanged.
 
 **Checked:** `neighborhoods_v5.py --check`: 29 names, 0 problems; preview
 render on the v4 map (station names stay readable).
+
+## Map v5: landmarks, runways, Navy Pier, neighbourhoods, compass (exp-1)
+
+Built by three parallel agents (map base, landmarks, neighbourhoods), merged
+by the main agent. `tools/layout_v5.py` + `tools/mapdeco_v5.py`; the app now
+serves v5. v1–v4 regenerate unchanged; network tables unchanged.
+
+- Streets and expressways removed (owner: only makes sense to scale).
+- Landmarks darker and bolder (#77736B, 9 px labels; darker ink on water):
+  28 of the 31 catalogue entries drawn (Adler Planetarium, North Park Univ.
+  and Chinatown gate left out for room).
+- Navy Pier: 124 long with a rounded end and a Ferris wheel.
+- Soldier Field on the mainland; the peninsula is gone, shoreline natural.
+- Airports as runway diagrams at one scale: O'Hare 8 runways, Midway 5.
+- Station labels can flip sides (`LABEL_SIDE`, plus automatic flip when a
+  landmark covers one); none needed in the final layout.
+- Compass on the lake, top right; subtitle "THE LOOP & BEYOND · LIVE TRAIN
+  MAP".
+- Line titles: Yellow and Orange moved onto land, Brown away from Montrose
+  (Blue); strict check that titles stay off water and labels.
+- Neighbourhood names drawn faint under the lines (allowed behind labels and
+  lines, per owner); Rosemont moved clear of O'Hare's runways.
+- Strict build fails on overlaps among landmarks, runways, pier, names,
+  labels, lanes, titles, water and frame (`--lenient` for drafts).
+
+**Tests:** map contract 15: street tests replaced by `served_map_has_no_streets`
+(owner removed streets); plane test replaced by runway counts (8/5, O'Hare
+footprint > 3× Midway); new compass, Ferris wheel, Soldier Field mainland and
+layering tests; decoration hook test now covers landmarks, neighbourhoods
+and compass.
+
+**Checked:** 130 tests, clippy, both embedded builds, strict v5 build.
+
+**Not done yet (next session):** architect + code-reviewer pass; landmark
+icons may sit on faint neighbourhood names in ~20 places (busy around
+Uptown/Edgewater/Lincoln Park); Chinatown gate redraw (Chinese style) and
+put back; icons could be larger; Orange Line title spot is acceptable, not
+ideal.

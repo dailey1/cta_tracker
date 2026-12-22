@@ -162,80 +162,79 @@ fn ids_in(text: &str, prefix: &str) -> BTreeSet<String> {
     out
 }
 
-fn set(ids: &[&str]) -> BTreeSet<String> {
-    ids.iter().map(|s| s.to_string()).collect()
-}
-
-/// EXP-1: quiet background streets and expressways. They are decoration:
-/// no pointer events, and drawn before (under) every train line.
+/// Map v5 (owner): streets and expressways are gone (they only make sense
+/// drawn to scale), names included.
 #[test]
-fn streets_sit_under_the_lines_and_ignore_the_pointer() {
-    assert!(MAP.contains("<g id=\"streets\" pointer-events=\"none\""), "#streets must have pointer-events none");
-    let streets_at = MAP.find("<g id=\"streets\"").unwrap();
-    let first_line = MAP.find("id=\"line-").expect("a #line-* group");
-    assert!(streets_at < first_line, "#streets must come before the first #line-* group (underneath it)");
-
-    let g = group("streets");
-    assert_eq!(
-        ids_in(g, "street-"),
-        set(&[
-            "street-michigan", "street-lake-shore", "street-state", "street-madison", "street-halsted",
-            "street-ashland", "street-western", "street-cicero", "street-roosevelt", "street-north",
-            "street-chicago", "street-irving-park", "street-belmont",
-        ]),
-        "#streets must hold exactly the 13 owner-approved streets"
-    );
-    assert_eq!(
-        ids_in(g, "expy-"),
-        set(&["expy-kennedy", "expy-dan-ryan", "expy-eisenhower", "expy-stevenson"]),
-        "#streets must hold the 4 expressways"
-    );
-    assert_eq!(ids_in(MAP, "street-").len(), 13, "street-* ids outside #streets");
-    assert_eq!(ids_in(MAP, "expy-").len(), 4, "expy-* ids outside #streets");
+fn served_map_has_no_streets() {
+    for id in ["streets", "streetnames", "streetmask"] {
+        assert!(!MAP.contains(&format!("id=\"{id}\"")), "map v5 must not contain #{id}");
+    }
+    assert!(ids_in(MAP, "street-").is_empty(), "no street-* paths");
+    assert!(ids_in(MAP, "expy-").is_empty(), "no expy-* paths");
 }
 
 /// EXP-1 review: decoration must never plug into the page code, which finds
-/// stations, labels, lanes and lines by class and id, and the street mask
-/// must never hide a station or train.
+/// stations, labels, lanes and lines by class and id.
 #[test]
 fn decoration_cannot_reach_page_hooks() {
-    for id in ["streets", "streetnames", "landmarks"] {
+    for id in ["landmarks", "neighborhoods", "compass"] {
         let g = group(id);
+        assert!(g.starts_with(&format!("<g id=\"{id}\" pointer-events=\"none\"")), "#{id} must have pointer-events none");
         assert!(!g.contains("class="), "#{id} must carry no class (app.js selects by class)");
         for p in ["st-", "lbl-", "seg-", "segc-", "line-"] {
             assert!(ids_in(g, p).is_empty(), "#{id} must not hold {p}* ids");
         }
+        assert_eq!(MAP.matches(&format!("id=\"{id}\"")).count(), 1, "one #{id} group");
     }
-    // Street names are drawn after the water (so the river and landfill never
-    // cover one) but still under every line, and ignore the pointer themselves.
-    assert!(
-        MAP.contains("<g id=\"streetnames\" pointer-events=\"none\""),
-        "#streetnames must have pointer-events none"
-    );
-    assert_eq!(MAP.matches("id=\"streetnames\"").count(), 1, "one #streetnames group");
-    let names_at = MAP.find("<g id=\"streetnames\"").unwrap();
-    assert!(MAP.find("<g id=\"water\"").expect("#water") < names_at, "#streetnames must come after #water");
-    assert!(names_at < MAP.find("id=\"line-").unwrap(), "#streetnames must come before the first #line-* group");
-    assert!(!group("streets").contains("<text"), "street names live in #streetnames, not under the water in #streets");
-    assert_eq!(MAP.matches("url(#streetmask)").count(), 1, "the street mask is used once");
-    assert!(group("streets").contains("url(#streetmask)"), "the street mask is only used inside #streets");
 }
 
-/// EXP-1: grey landmark icons (ballparks, Soldier Field, United Center, Navy
-/// Pier, both airports). Decoration too: no pointer events, under the lines.
+/// Landmarks and neighbourhood names are drawn over the water but under
+/// every line (and so under the stations, labels and trains).
 #[test]
-fn landmarks_are_inert_and_under_the_lines() {
-    assert!(MAP.contains("<g id=\"landmarks\" pointer-events=\"none\""), "#landmarks must have pointer-events none");
-    let at = MAP.find("<g id=\"landmarks\"").unwrap();
-    assert!(at < MAP.find("id=\"line-").unwrap(), "#landmarks must come before the first #line-* group");
-    assert_eq!(
-        ids_in(group("landmarks"), "lm-"),
-        set(&[
-            "lm-wrigley-field", "lm-rate-field", "lm-soldier-field", "lm-united-center", "lm-navy-pier",
-            "lm-ohare", "lm-midway",
-        ]),
-        "#landmarks must hold exactly these icons"
-    );
+fn landmarks_and_neighborhoods_sit_between_the_water_and_the_lines() {
+    let water = MAP.find("<g id=\"water\"").expect("#water");
+    let first_line = MAP.find("id=\"line-").expect("a #line-* group");
+    for id in ["neighborhoods", "landmarks"] {
+        let at = MAP.find(&format!("<g id=\"{id}\"")).unwrap();
+        assert!(water < at && at < first_line, "#{id} must come after #water and before the first #line-* group");
+    }
+    for key in ["wrigley-field", "rate-field", "soldier-field", "united-center", "navy-pier", "ohare", "midway"] {
+        assert!(group("landmarks").contains(&format!("id=\"lm-{key}\"")), "#landmarks is missing lm-{key}");
+    }
+}
+
+#[test]
+fn map_has_a_compass() {
+    let g = group("compass");
+    assert!(g.contains(">N</text>"), "the compass shows N");
+}
+
+/// Owner: the airports are runway diagrams at one scale, O'Hare 8 runways,
+/// Midway 5, so O'Hare is visibly the bigger airport.
+#[test]
+fn airports_are_runway_diagrams_and_ohare_is_bigger() {
+    let footprint = |slug: &str| {
+        let g = group(&format!("lm-{slug}"));
+        let ids = ids_in(g, &format!("lm-{slug}-rwy-"));
+        let pts: Vec<(f32, f32)> = ids.iter().flat_map(|id| path_points(id)).collect();
+        let (x0, x1) = pts.iter().fold((f32::MAX, f32::MIN), |(a, b), p| (a.min(p.0), b.max(p.0)));
+        let (y0, y1) = pts.iter().fold((f32::MAX, f32::MIN), |(a, b), p| (a.min(p.1), b.max(p.1)));
+        (ids.len(), (x1 - x0) * (y1 - y0))
+    };
+    let (ohare_n, ohare_area) = footprint("ohare");
+    let (midway_n, midway_area) = footprint("midway");
+    assert_eq!(ohare_n, 8, "O'Hare has 8 runways");
+    assert_eq!(midway_n, 5, "Midway has 5 runways");
+    assert!(ohare_area > midway_area * 3.0, "O'Hare ({ohare_area}) must look much bigger than Midway ({midway_area})");
+    assert!(!group("lm-ohare").contains("scale("), "no plane icon left at O'Hare");
+}
+
+/// Owner: Navy Pier is bigger and has its Ferris wheel.
+#[test]
+fn navy_pier_has_a_ferris_wheel() {
+    let g = group("lm-navy-pier");
+    assert!(g.contains("id=\"lm-navy-pier-ferris-wheel\""), "Navy Pier needs its Ferris wheel");
+    assert!(group("lm-navy-pier-ferris-wheel").contains("<circle"), "the wheel is drawn");
 }
 
 /// Number after `key="` in `tag` (an SVG element's text).
@@ -256,79 +255,40 @@ fn station_center(name: &str, lines: &str) -> (f32, f32) {
     (attr(tag, "x") + attr(tag, "width") / 2.0, attr(tag, "y") + attr(tag, "height") / 2.0)
 }
 
-/// Distance from p to a polyline through `pts` (path control points included).
-fn to_polyline(p: (f32, f32), pts: &[(f32, f32)]) -> f32 {
-    pts.windows(2)
-        .map(|w| {
-            let (a, b) = (w[0], w[1]);
-            let (dx, dy) = (b.0 - a.0, b.1 - a.1);
-            let l2 = dx * dx + dy * dy;
-            let t = if l2 == 0.0 { 0.0 } else { (((p.0 - a.0) * dx + (p.1 - a.1) * dy) / l2).clamp(0.0, 1.0) };
-            dist(p, (a.0 + t * dx, a.1 + t * dy))
-        })
-        .fold(f32::INFINITY, f32::min)
+/// Centre of a landmark icon: icons are drawn as `translate(x y) scale(s)`.
+fn icon_center(slug: &str) -> (f32, f32) {
+    let g = group(&format!("lm-{slug}"));
+    let i = g.find("translate(").unwrap_or_else(|| panic!("#lm-{slug} has no icon")) + 10;
+    let v: Vec<f32> = g[i..i + g[i..].find(')').unwrap()].split(' ').map(|n| n.parse().unwrap()).collect();
+    (v[0], v[1])
 }
 
-/// EXP-1 (owner): O'Hare is the bigger airport, so its plane is drawn bigger
-/// than Midway's (same icon, scaled).
-#[test]
-fn ohare_plane_is_bigger_than_midway() {
-    let scale = |id: &str| {
-        let g = group(id);
-        let i = g.find("scale(").unwrap_or_else(|| panic!("#{id} has no scaled plane")) + 6;
-        g[i..i + g[i..].find(')').unwrap()].parse::<f32>().unwrap()
-    };
-    let (ohare, midway) = (scale("lm-ohare"), scale("lm-midway"));
-    assert!(ohare > midway * 1.2, "O'Hare plane ({ohare}) must be clearly bigger than Midway's ({midway})");
-}
-
-/// EXP-1 second pass (Q61): Wrigley Field sits beside Addison (Red), level
-/// with it (not up by Wilson). The ballpark's home plate starts its path.
+/// Q61: Wrigley Field sits beside Addison (Red), level with it.
 #[test]
 fn wrigley_field_is_level_with_addison_red() {
     let addison = station_center("Addison", "Red");
-    let plate = path_points_in(group("lm-wrigley-field"))[0];
-    assert!((plate.1 - addison.1).abs() < 8.0, "Wrigley ({plate:?}) must be level with Addison Red ({addison:?})");
-    assert!(dist(plate, addison) < 70.0, "Wrigley ({plate:?}) must be next to Addison Red ({addison:?})");
+    let c = icon_center("wrigley-field");
+    assert!((c.1 - addison.1).abs() < 8.0, "Wrigley ({c:?}) must be level with Addison Red ({addison:?})");
+    assert!(dist(c, addison) < 70.0, "Wrigley ({c:?}) must be next to Addison Red ({addison:?})");
 }
 
-/// EXP-1 second pass (Q62, Q63): Cicero Ave passes Midway station; Michigan
-/// Ave runs up to Lake Shore Dr instead of ending in a hook.
+/// United Center is between Damen and Ashland (Green), south of the Green Line.
 #[test]
-fn cicero_passes_midway_and_michigan_meets_lake_shore() {
-    let midway = station_center("Midway", "Org");
-    let cicero = path_points("street-cicero");
-    assert!(to_polyline(midway, &cicero) < 6.5, "Cicero Ave must pass Midway station {midway:?}");
-
-    let michigan = path_points("street-michigan");
-    let north_end = michigan.iter().copied().min_by(|a, b| a.1.total_cmp(&b.1)).unwrap();
-    let lsd = path_points("street-lake-shore");
-    assert!(to_polyline(north_end, &lsd) < 1.0, "Michigan Ave's north end {north_end:?} must meet Lake Shore Dr");
-}
-
-/// EXP-1 second pass: United Center is on Madison between Damen and Ashland
-/// (Green), on the south side of Madison.
-#[test]
-fn united_center_is_south_of_madison_between_damen_and_ashland() {
-    let g = group("lm-united-center");
-    let r = g.find("<rect").unwrap();
-    let tag = &g[r..r + g[r..].find("/>").unwrap()];
-    let (x0, y0) = (attr(tag, "x"), attr(tag, "y"));
-    let (cx, cy) = (x0 + attr(tag, "width") / 2.0, y0 + attr(tag, "height") / 2.0);
+fn united_center_is_between_damen_and_ashland() {
+    let (cx, cy) = icon_center("united-center");
     let (damen, ashland) = (station_center("Damen", "G"), station_center("Ashland", "G Pink"));
     assert!(damen.0 < cx && cx < ashland.0, "United Center x {cx} must be between Damen {damen:?} and Ashland {ashland:?}");
-    let madison_y = path_points("street-madison")[0].1;
-    assert!(y0 > madison_y, "United Center (top {y0}, centre {cy}) must be south of Madison St (y {madison_y})");
+    assert!(cy > damen.1 + 20.0, "United Center ({cy}) must be south of the Green Line ({})", damen.1);
 }
 
-/// Points of the first path `d` in `text` (pairs of numbers; good for M/L/A starts).
-fn path_points_in(text: &str) -> Vec<(f32, f32)> {
-    let i = text.find(" d=\"").expect("a path") + 4;
-    let d = &text[i..i + text[i..].find('"').unwrap()];
-    let nums: Vec<f32> = d
-        .split(|c: char| c.is_ascii_alphabetic() || c == ' ' || c == ',')
-        .filter(|s| !s.is_empty())
-        .filter_map(|s| s.parse().ok())
-        .collect();
-    nums.chunks(2).filter(|c| c.len() == 2).map(|c| (c[0], c[1])).collect()
+/// Owner (v5): Soldier Field is on the mainland: south of Roosevelt, east of
+/// the Green Line, and not on the lake.
+#[test]
+fn soldier_field_is_on_the_mainland_south_of_roosevelt() {
+    let (cx, cy) = icon_center("soldier-field");
+    let roosevelt = station_center("Roosevelt", "G Org Red");
+    assert!(cy > roosevelt.1, "Soldier Field ({cy}) must be south of Roosevelt ({roosevelt:?})");
+    assert!(cx > roosevelt.0, "Soldier Field must be east of the Green Line");
+    let water = group("water");
+    assert_eq!(water.matches("fill=\"#F6F4EF\"").count(), 0, "no landfill peninsula drawn in #water");
 }

@@ -1,95 +1,188 @@
-<svg xmlns="http://www.w3.org/2000/svg" id="cta-map" viewBox="-1021 -577 1567 979" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" data-map-version="4">
+<svg xmlns="http://www.w3.org/2000/svg" id="cta-map" viewBox="-1021 -577 1567 979" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" data-map-version="5">
 <title>Chicago 'L' schematic</title>
 <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F6F4EF"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9A9A9A" stroke-width="2"/></pattern><style>.lbl{fill:#454545;font-size:9.5px;letter-spacing:.15px;font-weight:500}.lname{font-size:13px;font-weight:700;letter-spacing:.4px}.st{fill:#fff;stroke:#3A3A3A;stroke-width:1.35}.lane{fill:none;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}</style></defs>
 <rect id="land" x="-5021" y="-4577" width="9567" height="8979" fill="#F6F4EF"/>
-<g id="streets" pointer-events="none">
-<defs><mask id="streetmask" maskUnits="userSpaceOnUse" x="-3500" y="-3500" width="7000" height="7000"><rect x="-3500" y="-3500" width="7000" height="7000" fill="#fff"/>
-<path fill="#000" d="M-623.43 145.27L-598.24 120.08L-589.41 128.91L-614.6 154.1ZM-774.22 -92.54L-729.69 -137.07L-720.86 -128.23L-765.39 -83.71ZM-459.22 -92.54L-430.16 -121.59L-421.33 -112.76L-450.39 -83.71ZM-184.84 19.49L-116.4 19.49L-116.4 31.98L-184.84 31.98ZM-67.6 -480.01L-37.45 -480.01L-37.45 -467.52L-67.6 -467.52ZM-402.27 -311.51L-361.18 -311.51L-361.18 -299.02L-402.27 -299.02ZM-51.57 13.27L-14.4 13.27L-14.4 24.74L-51.57 24.74ZM-55.6 -292.51L-9.04 -292.51L-9.04 -280.02L-55.6 -280.02ZM-204.22 -404.54L-182.9 -425.86L-174.07 -417.03L-195.39 -395.71ZM-55.6 -405.01L-25.45 -405.01L-25.45 -392.52L-55.6 -392.52ZM-143.6 210.49L-80.63 210.49L-80.63 222.98L-143.6 222.98ZM128.4 246.49L153.08 246.49L153.08 258.98L128.4 258.98ZM-361.25 -497.51L-276.4 -497.51L-276.4 -485.02L-361.25 -485.02ZM-542.29 239.14L-513.24 210.08L-504.41 218.91L-533.46 247.97ZM-109.9 74.49L-14.1 74.49L-14.1 86.98L-109.9 86.98ZM-234.22 -92.54L-205.16 -121.59L-196.33 -112.76L-225.39 -83.71ZM-681.16 153L-648.24 120.08L-639.41 128.91L-672.33 161.84ZM28.4 174.49L74.96 174.49L74.96 186.98L28.4 186.98ZM-309.56 231.4L-288.24 210.08L-279.41 218.91L-300.73 240.23ZM-377.29 149.14L-348.24 120.08L-339.41 128.91L-368.46 157.97ZM-744.22 -424.54L-703.56 -465.2L-694.73 -456.37L-735.39 -415.71ZM28.4 300.49L53.08 300.49L53.08 312.98L28.4 312.98ZM-446.63 168.47L-398.24 120.08L-389.41 128.91L-437.8 177.31ZM29.25 -96.61L86.75 -96.61L86.75 -84.12L29.25 -84.12ZM-67.6 -455.01L-42.92 -455.01L-42.92 -442.52L-67.6 -442.52ZM-594.22 -92.54L-565.16 -121.59L-556.33 -112.76L-585.39 -83.71ZM-124.22 296.49L-55.78 296.49L-55.78 308.98L-124.22 308.98ZM128.4 196.49L169.49 196.49L169.49 208.98L128.4 208.98ZM-198.6 235.49L-157.51 235.49L-157.51 247.98L-198.6 247.98ZM-225.04 -178.18L-178.48 -178.18L-178.48 -165.69L-225.04 -165.69ZM28.4 -128.51L58.55 -128.51L58.55 -116.02L28.4 -116.02ZM-55.6 -342.51L-19.98 -342.51L-19.98 -330.02L-55.6 -330.02ZM-246.77 164.61L-202.24 120.08L-193.41 128.91L-237.93 173.44ZM-168.43 -289.51L-116.4 -289.51L-116.4 -277.02L-168.43 -277.02ZM-66.3 -22.73L-14.4 -22.73L-14.4 -11.26L-66.3 -11.26ZM-68.75 -108.61L-11.25 -108.61L-11.25 -96.12L-68.75 -96.12ZM-792.77 164.61L-748.24 120.08L-739.41 128.91L-783.93 173.44ZM-67.6 -505.01L-37.45 -505.01L-37.45 -492.52L-67.6 -492.52ZM-628.43 235.27L-603.24 210.08L-594.41 218.91L-619.6 244.1ZM-195.29 149.14L-166.24 120.08L-157.41 128.91L-186.46 157.97ZM-418.9 250.74L-378.24 210.08L-369.41 218.91L-410.07 259.57ZM28.4 344.49L102.31 344.49L102.31 356.98L28.4 356.98ZM-67.6 -128.51L-4.63 -128.51L-4.63 -116.02L-67.6 -116.02ZM-226.22 107.46L-201.03 82.27L-192.2 91.1L-217.39 116.29ZM-504.22 -92.54L-479.03 -117.73L-470.2 -108.9L-495.39 -83.71ZM-157.6 -129.51L-127.45 -129.51L-127.45 -117.02L-157.6 -117.02ZM128.4 264.49L174.96 264.49L174.96 276.98L128.4 276.98ZM-67.6 -492.51L-31.98 -492.51L-31.98 -480.02L-67.6 -480.02ZM-138.96 -231.51L-92.4 -231.51L-92.4 -219.02L-138.96 -219.02ZM-55.6 -305.01L-19.98 -305.01L-19.98 -292.52L-55.6 -292.52ZM-473.16 -364.84L-410.19 -364.84L-410.19 -352.35L-473.16 -352.35ZM28.4 13.27L65.57 13.27L65.57 24.74L28.4 24.74ZM-331.38 -258.18L-273.88 -258.18L-273.88 -245.69L-331.38 -245.69ZM-692.77 254.61L-648.24 210.08L-639.41 218.91L-683.93 263.44ZM-260.49 -204.84L-230.34 -204.84L-230.34 -192.35L-260.49 -192.35ZM-587.29 239.14L-558.24 210.08L-549.41 218.91L-578.46 247.97ZM-684.22 -92.54L-647.43 -129.33L-638.6 -120.5L-675.39 -83.71ZM28.4 -155.51L107.78 -155.51L107.78 -143.02L28.4 -143.02ZM-23.6 -183.51L55.78 -183.51L55.78 -171.02L-23.6 -171.02ZM-138.96 -191.51L-92.4 -191.51L-92.4 -179.02L-138.96 -179.02ZM-295.93 -231.51L-254.84 -231.51L-254.84 -219.02L-295.93 -219.02ZM128.4 19.49L196.84 19.49L196.84 31.98L128.4 31.98ZM-67.6 -467.51L-21.04 -467.51L-21.04 -455.02L-67.6 -455.02ZM-549.22 -92.54L-520.16 -121.59L-511.33 -112.76L-540.39 -83.71ZM-67.6 -145.51L-26.51 -145.51L-26.51 -133.02L-67.6 -133.02ZM198.04 296.49L271.95 296.49L271.95 308.98L198.04 308.98ZM-206.72 -30.51L-116.4 -30.51L-116.4 -18.02L-206.72 -18.02ZM-362.29 239.14L-333.24 210.08L-324.41 218.91L-353.46 247.97ZM-664.22 -424.54L-639.03 -449.73L-630.2 -440.9L-655.39 -415.71ZM-55.6 -380.01L-3.57 -380.01L-3.57 -367.52L-55.6 -367.52ZM-55.6 -317.51L-9.04 -317.51L-9.04 -305.02L-55.6 -305.02ZM-516.63 258.47L-468.24 210.08L-459.41 218.91L-507.8 267.31ZM-46.66 -4.73L-14.4 -4.73L-14.4 6.74L-46.66 6.74ZM-67.6 -167.51L-21.04 -167.51L-21.04 -155.02L-67.6 -155.02ZM-357.11 183.95L-293.24 120.08L-284.41 128.91L-348.27 192.78ZM-824.22 -424.54L-791.3 -457.46L-782.46 -448.63L-815.39 -415.71ZM-281.08 180.49L-256.4 180.49L-256.4 192.98L-281.08 192.98ZM-67.6 -442.51L17.25 -442.51L17.25 -430.02L-67.6 -430.02ZM39.45 74.49L80.55 74.49L80.55 86.98L39.45 86.98ZM-312.22 -404.54L-275.43 -441.33L-266.6 -432.5L-303.39 -395.71ZM-55.6 -367.51L-3.57 -367.51L-3.57 -355.02L-55.6 -355.02ZM-904.22 -424.54L-879.03 -449.73L-870.2 -440.9L-895.39 -415.71ZM-55.6 -430.01L-19.98 -430.01L-19.98 -417.52L-55.6 -417.52ZM28.4 246.49L53.08 246.49L53.08 258.98L28.4 258.98ZM-497.29 149.14L-468.24 120.08L-459.41 128.91L-488.46 157.97ZM-437.81 316.49L-402.19 316.49L-402.19 328.98L-437.81 328.98ZM-50.55 296.49L-9.45 296.49L-9.45 308.98L-50.55 308.98ZM-323.6 280.49L-282.51 280.49L-282.51 292.98L-323.6 292.98ZM-548.43 145.27L-523.24 120.08L-514.41 128.91L-539.6 154.1ZM-723.43 145.27L-698.24 120.08L-689.41 128.91L-714.6 154.1ZM28.4 268.49L53.08 268.49L53.08 280.98L28.4 280.98ZM28.4 147.49L118.72 147.49L118.72 159.98L28.4 159.98ZM-276.22 -404.54L-243.3 -437.46L-234.46 -428.63L-267.39 -395.71ZM-366.82 -284.84L-298.38 -284.84L-298.38 -272.35L-366.82 -272.35ZM-281.08 154.49L-256.4 154.49L-256.4 166.98L-281.08 166.98ZM-448.43 235.27L-423.24 210.08L-414.41 218.91L-439.6 244.1ZM-67.6 -530.01L-31.98 -530.01L-31.98 -517.52L-67.6 -517.52ZM-88.6 185.49L-47.51 185.49L-47.51 197.98L-88.6 197.98ZM-369.22 -92.54L-344.03 -117.73L-335.2 -108.9L-360.39 -83.71ZM128.4 230.49L153.08 230.49L153.08 242.98L128.4 242.98ZM28.4 -4.73L60.66 -4.73L60.66 6.74L28.4 6.74ZM128.4 179.49L240.6 179.49L240.6 191.98L128.4 191.98ZM-33.6 160.49L7.49 160.49L7.49 172.98L-33.6 172.98ZM136.25 296.49L193.75 296.49L193.75 308.98L136.25 308.98ZM-253.6 257.49L-217.98 257.49L-217.98 269.98L-253.6 269.98ZM-195.29 -38.86L-166.24 -67.92L-157.41 -59.09L-186.46 -30.03ZM28.4 222.49L74.96 222.49L74.96 234.98L28.4 234.98ZM-348.22 -404.54L-323.03 -429.73L-314.2 -420.9L-339.39 -395.71ZM-55.6 -417.51L-19.98 -417.51L-19.98 -405.02L-55.6 -405.02ZM-55.6 -330.01L-19.98 -330.01L-19.98 -317.52L-55.6 -317.52ZM-149.9 -249.51L-92.4 -249.51L-92.4 -237.02L-149.9 -237.02ZM-55.6 -213.51L-3.57 -213.51L-3.57 -201.02L-55.6 -201.02ZM28.4 198.49L53.08 198.49L53.08 210.98L28.4 210.98ZM-437.71 -338.18L-396.62 -338.18L-396.62 -325.69L-437.71 -325.69ZM-67.6 -517.51L-26.51 -517.51L-26.51 -505.02L-67.6 -505.02ZM-639.22 -92.54L-614.03 -117.73L-605.2 -108.9L-630.39 -83.71ZM128.4 213.49L153.08 213.49L153.08 225.98L128.4 225.98ZM-584.22 -424.54L-528.09 -480.67L-519.26 -471.84L-575.39 -415.71ZM-384.22 -404.54L-355.16 -433.59L-346.33 -424.76L-375.39 -395.71ZM-55.6 -392.51L-19.98 -392.51L-19.98 -380.02L-55.6 -380.02ZM-183.49 -307.51L-142.4 -307.51L-142.4 -295.02L-183.49 -295.02ZM-55.6 -267.51L-14.51 -267.51L-14.51 -255.02L-55.6 -255.02ZM-508.6 -391.51L-462.04 -391.51L-462.04 -379.02L-508.6 -379.02ZM-87.29 149.14L-58.24 120.08L-49.41 128.91L-78.46 157.97ZM-729.22 -92.54L-696.3 -125.46L-687.46 -116.63L-720.39 -83.71ZM-324.22 -92.54L-283.56 -133.2L-274.73 -124.37L-315.39 -83.71ZM-55.6 -355.01L-3.57 -355.01L-3.57 -342.52L-55.6 -342.52ZM128.4 116.49L180.43 116.49L180.43 128.98L128.4 128.98ZM-189.6 -151.51L-148.51 -151.51L-148.51 -139.02L-189.6 -139.02ZM-55.6 -280.01L-14.51 -280.01L-14.51 -267.52L-55.6 -267.52ZM28.4 322.49L53.08 322.49L53.08 334.98L28.4 334.98ZM-209.49 -335.51L-168.4 -335.51L-168.4 -323.02L-209.49 -323.02ZM28.4 -139.51L69.49 -139.51L69.49 -127.02L28.4 -127.02ZM-231.37 -355.51L-168.4 -355.51L-168.4 -343.02L-231.37 -343.02ZM-240.22 -404.54L-211.16 -433.59L-202.33 -424.76L-231.39 -395.71ZM28.4 94.49L74.96 94.49L74.96 106.98L28.4 106.98ZM-214.96 -375.51L-168.4 -375.51L-168.4 -363.02L-214.96 -363.02ZM-229.43 -42.73L-204.24 -67.92L-195.41 -59.09L-220.6 -33.9ZM28.4 -22.73L50.84 -22.73L50.84 -11.26L28.4 -11.26ZM-414.22 -92.54L-365.83 -140.93L-356.99 -132.1L-405.39 -83.71ZM-226.96 -468.61L-153.04 -468.61L-153.04 -456.12L-226.96 -456.12ZM128.4 157.49L240.6 157.49L240.6 169.98L128.4 169.98ZM128.4 -30.51L224.19 -30.51L224.19 -18.02L128.4 -18.02ZM-279.22 -92.54L-257.9 -113.86L-249.07 -105.03L-270.39 -83.71ZM-53.44 342.36L12 342.36L12 359.62L-53.44 359.62ZM-936.56 -400.14L-863.44 -400.14L-863.44 -382.88L-936.56 -382.88ZM-823.12 112.36L-750 112.36L-750 129.62L-823.12 129.62ZM-470.8 -400.14L-390 -400.14L-390 -382.88L-470.8 -382.88ZM-860.8 -87.64L-780 -87.64L-780 -70.38L-860.8 -70.38ZM-100.4 309.86L-19.6 309.86L-19.6 327.12L-100.4 327.12ZM159.6 311.86L240.4 311.86L240.4 329.12L159.6 329.12ZM-464.24 325.86L-375.76 325.86L-375.76 343.12L-464.24 343.12ZM-172.48 -532.14L-84 -532.14L-84 -514.88L-172.48 -514.88ZM-723.12 202.36L-650 202.36L-650 219.62L-723.12 219.62ZM-314.24 -520.14L-225.76 -520.14L-225.76 -502.88L-314.24 -502.88ZM-993 -555.52L-768.56 -555.52L-768.56 -516.84L-993 -516.84ZM-990 -517.58L-866.16 -517.58L-866.16 -502.36L-990 -502.36ZM288 -276.04L462.04 -276.04L462.04 -253.68L288 -253.68ZM348 262L460.56 262L460.56 350L348 350ZM-2 -283.36L31.54 -283.36L31.54 -272.22L-2 -272.22ZM-2 -275.66L23.1 -275.66L23.1 -264.52L-2 -264.52ZM-35.1 184.32L11.1 184.32L11.1 195.46L-35.1 195.46ZM258.57 141.58L317.43 141.58L317.43 152.72L258.57 152.72ZM-300.82 -4.86L-271.5 -4.86L-271.5 6.28L-300.82 6.28ZM-300.82 2.84L-271.5 2.84L-271.5 13.98L-300.82 13.98ZM229.01 -142.86L270.99 -142.86L270.99 -131.72L229.01 -131.72ZM-536.02 -224.65L-543.77 -271.41L-533.86 -273.05L-526.11 -226.29ZM-323 -17.23L-312.22 -68L-302.39 -65.91L-313.17 -15.14ZM-123.15 -431.05L-123.15 -482.95L-113.1 -482.95L-113.1 -431.05ZM-45.47 246.22L-49.28 198.97L-39.26 198.16L-35.45 245.41ZM1.3 119.2L1.3 80.8L11.35 80.8L11.35 119.2ZM130.1 91.2L130.1 34.8L140.15 34.8L140.15 91.2ZM224.37 -34.65L219.75 -95.37L229.78 -96.13L234.39 -35.41ZM264.2 197.47L282.09 255.68L272.49 258.63L254.59 200.42ZM-812.7 -371.23L-747.3 -371.23L-747.3 -361.18L-812.7 -361.18ZM-685.95 -317.9L-634.05 -317.9L-634.05 -307.85L-685.95 -307.85ZM-631.45 -211.23L-588.55 -211.23L-588.55 -201.18L-631.45 -201.18ZM-425.95 -157.9L-374.05 -157.9L-374.05 -147.85L-425.95 -147.85ZM-663.7 -20.9L-616.3 -20.9L-616.3 -10.85L-663.7 -10.85ZM166.3 -7.15L213.7 -7.15L213.7 2.9L166.3 2.9ZM181.8 110.1L238.2 110.1L238.2 120.15L181.8 120.15ZM-748.2 -396.5L-691.8 -396.5L-691.8 -386.45L-748.2 -386.45ZM-594.95 95.45L-525.05 95.45L-525.05 105.5L-594.95 105.5ZM-0.55 283.45L-0.55 222.55L9.5 222.55L9.5 283.45ZM-425.35 279.82L-361.98 263.67L-359.5 273.4L-422.87 289.56Z"/>
-</mask></defs>
-<g mask="url(#streetmask)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path id="street-cicero" d="M-555 -3000L-555 -428Q-555 -412 -552.39 -396.22L-502.61 -95.78Q-500 -80 -501.2 -64.04L-513.8 104.04Q-515 120 -525.63 131.96L-584.37 198.04Q-595 210 -595 226L-595 306.85Q-595 322.85 -579 322.6L-556 322.25Q-540 322 -524.5 318.05L-429.01 293.71Q-420 291.41 -420 300.71L-420 310L-420 3000" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-western" d="M-236 -3000L-236 -408Q-236 -392 -241.94 -377.14L-296.39 -240.86Q-302.33 -226 -301.8 -210.01L-298.03 -95.99Q-297.5 -80 -300.83 -64.35L-336.67 104.35Q-340 120 -337.37 135.78L-327.63 194.22Q-325 210 -325 226L-325 250.46Q-325 266.46 -309.8 261.47L-281.02 252.01Q-265.82 247.02 -250.96 241.08L-215.09 226.72Q-211.68 225.36 -208.34 223.84L-208.34 223.84Q-205 222.32 -205 225.99L-205 241L-205 3000" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-ashland" d="M-125 -3000L-125 -312Q-125 -296 -135.45 -283.89L-220.99 -184.78Q-231.44 -172.67 -231.19 -156.67L-230.09 -86Q-230 -80 -230 -74L-230 -74Q-230 -68 -234.46 -63.99L-240 -59Q-250 -50 -250 -36.55L-250 224.69Q-250 240.69 -235.14 234.75L-226.54 231.3Q-211.68 225.36 -197.11 218.74L-103.5 176.19Q-95 172.32 -95 181.66L-95 181.66Q-95 191 -94.53 200.33L-90.81 274.02Q-90 290 -90 306L-90 3000" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-halsted" d="M-194 108L-194 201.32Q-194 217.32 -179.43 210.7L-50.23 151.97Q-47.03 150.52 -43.52 150.52L-43.52 150.52Q-40 150.52 -40 154.04L-40 158.26Q-40 166 -39.38 173.71L-31.29 274.05Q-30 290 -30 306L-30 3000" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-state" d="M22 -176L22 150" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-michigan" d="M142 150L142 -152.37" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-lake-shore" d="M30 -380L30 -344.11Q30 -328.11 35.83 -313.21L70.76 -223.96Q76.59 -209.06 88.68 -198.58L142.63 -151.82Q154.72 -141.34 169.58 -135.4L215.64 -116.97Q230.5 -111.03 231.71 -95.08L240.82 24.88Q242.03 40.83 243.48 56.76L250.69 136.01Q252.14 151.94 256.84 167.23L297.65 300" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-irving-park" d="M-3000 -359.33L-495.56 -359.33Q-479.56 -359.33 -463.57 -358.86L-177.99 -350.47Q-162 -350 -146 -350L-125 -350" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-belmont" d="M-3000 -306L-424.67 -306Q-408.67 -306 -392.82 -303.84L-101.85 -264.16Q-86 -262 -70 -262L3000 -262" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-north" d="M-3000 -199.33L-282.89 -199.33Q-266.89 -199.33 -251.12 -196.61L-135.77 -176.72Q-120 -174 -104.02 -174.71L-45.98 -177.29Q-30 -178 -14 -178L3000 -178" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-chicago" d="M-3000 -146L-212 -146Q-196 -146 -180.02 -145.17L-95.98 -140.83Q-80 -140 -64.03 -139.06L6.03 -134.94Q22 -134 38 -134L3000 -134" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-madison" d="M-3000 -9L3000 -9" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="street-roosevelt" d="M-250 173L-234.39 147.63Q-226 134 -210 134L-36 134Q-20 134 -4.78 129.06L1.78 126.94Q17 122 33 122L3000 122" stroke="#DAD6CD" stroke-width="1.7"/>
-<path id="expy-kennedy" d="M-858 -399L-567.5 -399Q-549.85 -399 -536.51 -387.44L-536.51 -387.44Q-523.17 -375.88 -509.06 -365.27L-217.71 -146.06Q-203.82 -135.61 -189.91 -125.18L-189.91 -125.18Q-176 -114.75 -176 -97.36L-176 108" stroke="#CBC6BA" stroke-width="3"/>
-<path id="expy-eisenhower" d="M-3000 108L-748 108L-176 108" stroke="#CBC6BA" stroke-width="3"/>
-<path id="expy-dan-ryan" d="M-176 108L-176 138.52Q-176 150.52 -164 150.52L0 150.52Q12 150.52 12 162.52L12 338" stroke="#CBC6BA" stroke-width="3"/>
-<path id="expy-stevenson" d="M-3000 360L-566 322.4Q-540 322 -514.81 315.58L-360.04 276.12Q-334.85 269.7 -310.15 261.58L-290.52 255.14Q-265.82 247.02 -241.68 237.36L-235.82 235.02Q-211.68 225.36 -188.01 214.6L-47.03 150.52" stroke="#CBC6BA" stroke-width="3"/>
-</g>
-</g>
 <g id="water">
 <path d="M40 -2940L40 -390Q40 -330 61.86 -274.13L66.92 -261.21Q85 -215 122.5 -182.5L127.44 -178.22Q160 -150 200 -134L200 -134Q240 -118 243.26 -75.04L247.82 -15.07Q252 40 257 95L257 95Q262 150 278.23 202.79L327.37 362.65Q345 420 346.98 479.97L428.02 2940.03Q430 3000 490 3000L5940 3000Q6000 3000 6000 2940L6000 -2940Q6000 -3000 5940 -3000L100 -3000Q40 -3000 40 -2940Z" fill="#81A9C9"/>
 <path d="M262 -109L-138 -109" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M-138 -109L-143 -129.5Q-148 -150 -157.35 -168.92L-172.28 -199.14Q-190 -235 -211.36 -268.82L-228.64 -296.18Q-250 -330 -258.16 -369.16L-266.84 -410.84Q-275 -450 -275.24 -490L-290 -3000" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M-138 -109L-138 135.6Q-138 170 -156.5 199L-156.5 199Q-175 228 -204.75 245.27L-295.41 297.91Q-330 318 -369.37 325.05L-480.63 344.95Q-520 352 -560 352.45L-3000 380" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M267.96 97L292.04 99Q304 100 306.29 111.78L315.71 160.22Q318 172 306.33 174.8L279.67 181.2Q268 184 266.38 172.11L257.62 107.89Q256 96 267.96 97Z" fill="#F6F4EF"/>
 </g>
-<g id="streetnames" pointer-events="none" font-size="7.5" fill="#A8A39A" letter-spacing=".3" text-anchor="middle">
-<text x="-532.94" y="-249.18" transform="rotate(-99.41 -532.94 -249.18)">Cicero Ave</text>
-<text x="-310.71" y="-41.15" transform="rotate(-78 -310.71 -41.15)">Western Ave</text>
-<text x="-116.1" y="-457" transform="rotate(-90 -116.1 -457)">Ashland Ave</text>
-<text x="-40.35" y="222.03" transform="rotate(-94.61 -40.35 222.03)">Halsted St</text>
-<text x="8.35" y="100" transform="rotate(-90 8.35 100)">State St</text>
-<text x="137.15" y="63" transform="rotate(-90 137.15 63)">Michigan Ave</text>
-<text x="229.09" y="-65.54" transform="rotate(-94.34 229.09 -65.54)">Lake Shore Dr</text>
-<text x="266.41" y="228.65" transform="rotate(72.91 266.41 228.65)">Lake Shore Dr</text>
-<text x="-780" y="-364.18">Irving Park Rd</text>
-<text x="-660" y="-310.85">Belmont Ave</text>
-<text x="-610" y="-204.18">North Ave</text>
-<text x="-400" y="-150.85">Chicago Ave</text>
-<text x="-640" y="-13.85">Madison St</text>
-<text x="190" y="-0.1">Madison St</text>
-<text x="210" y="117.15">Roosevelt Rd</text>
-<text x="-720" y="-389.45">Kennedy Expy</text>
-<text x="-560" y="102.5">Eisenhower Expy</text>
-<text x="6.5" y="253" transform="rotate(-90 6.5 253)">Dan Ryan Expy</text>
-<text x="-391.93" y="278.57" transform="rotate(-14.3 -391.93 278.57)">Stevenson Expy</text>
+<g id="neighborhoods" pointer-events="none" font-size="18" font-family="'Avenir Next', Futura, 'Trebuchet MS', sans-serif" font-weight="800" fill="#3E4C59" fill-opacity="0.11" letter-spacing="2.4" text-anchor="middle">
+<text x="-348.8" y="-527.52">SKOKIE</text>
+<text x="-154.8" y="-492.02">EVANSTON</text>
+<text x="27.2" y="-443.1" font-size="15" transform="rotate(-90 26 -448.5)">ROGERS PARK</text>
+<text x="-121.3" y="-354.96" font-size="14" letter-spacing="1.4" transform="rotate(-90 -122 -360)">EDGEWATER</text>
+<text x="27.2" y="-321.1" font-size="15" transform="rotate(-90 26 -326.5)">UPTOWN</text>
+<text x="5.2" y="-238.24" font-size="16">LAKEVIEW</text>
+<text x="100.7" y="-170.6" font-size="15" letter-spacing="1.4" transform="rotate(41 100 -176)">LINCOLN PARK</text>
+<text x="-363.8" y="-446.24" font-size="16">ALBANY PARK</text>
+<text x="-698.8" y="-376.24" font-size="16">NORWOOD PARK</text>
+<text x="-818.8" y="-360.6" font-size="15">ROSEMONT</text>
+<text x="-638.8" y="-356.96" font-size="14">JEFFERSON PARK</text>
+<text x="-352.58" y="-225.91" font-size="16" transform="rotate(36.8 -353.78 -231.67)">LOGAN SQUARE</text>
+<text x="-494.36" y="-332.57" font-size="16" transform="rotate(36.8 -495.56 -338.33)">AVONDALE</text>
+<text x="-218.8" y="-108.24" font-size="16" transform="rotate(36.8 -220 -114)">WICKER PARK</text>
+<text x="-743.8" y="-39.52">OAK PARK</text>
+<text x="-613.8" y="16.48">AUSTIN</text>
+<text x="-413.8" y="26.48">GARFIELD PARK</text>
+<text x="-212.8" y="33.04" font-size="14" transform="rotate(-90 -214 28)">WEST LOOP</text>
+<text x="-828.8" y="197.76" font-size="16">FOREST PARK</text>
+<text x="-648.8" y="287.76" font-size="16">CICERO</text>
+<text x="-468.8" y="281.76" font-size="16">LITTLE VILLAGE</text>
+<text x="-203.3" y="190.04" font-size="14">PILSEN</text>
+<text x="-63.8" y="245.76" font-size="16">BRIDGEPORT</text>
+<text x="97.45" y="225.68" font-size="13" letter-spacing="0.9" transform="rotate(-90 97 221)">BRONZEVILLE</text>
+<text x="-113.8" y="340.4" font-size="15">ENGLEWOOD</text>
+<text x="-36.8" y="164.04" font-size="14">CHINATOWN</text>
+<text x="96.2" y="377.76" font-size="16">CHATHAM</text>
+<text x="226.2" y="350.76" font-size="16">WOODLAWN</text>
+<text x="190.2" y="5.76" font-size="16">THE LOOP</text>
 </g>
-<g id="landmarks" pointer-events="none">
-<g id="lm-wrigley-field" data-name="Wrigley Field">
-<path d="M-8 -270.62L-13.49 -276.11A7.76 7.76 0 0 1 -2.51 -276.11Z" fill="#9B9890" fill-opacity=".55" stroke="#9B9890" stroke-width=".8" stroke-linejoin="round"/>
-<path d="M-8 -270.99l1.85 -1.85l-1.85 -1.85l-1.85 1.85Z" fill="#F6F4EF"/>
-<text x="0" y="-275.9" text-anchor="start" font-size="7" fill="#9B9890" letter-spacing=".3">Wrigley<tspan x="0" dy="7.7">Field</tspan></text>
+<g id="landmarks" pointer-events="none" color="#77736B">
+<g id="lm-ohare" data-name="O&#39;Hare" stroke="#6B675F" stroke-width="1.7" fill="none">
+<path id="lm-ohare-rwy-9L-27R" d="M-935.75 -444.6L-898.25 -444.6"/>
+<path id="lm-ohare-rwy-9C-27C" d="M-951 -437.1L-895 -437.1"/>
+<path id="lm-ohare-rwy-9R-27L" d="M-941 -429.6L-901 -429.6"/>
+<path id="lm-ohare-rwy-10L-28R" d="M-952.5 -395.6L-887.5 -395.6"/>
+<path id="lm-ohare-rwy-10C-28C" d="M-944 -387.1L-890 -387.1"/>
+<path id="lm-ohare-rwy-10R-28L" d="M-941.75 -378.6L-904.25 -378.6"/>
+<path id="lm-ohare-rwy-4L-22R" d="M-931.76 -399.34L-905.24 -425.86"/>
+<path id="lm-ohare-rwy-4R-22L" d="M-958.82 -398.28L-930.18 -426.92"/>
 </g>
-<g id="lm-rate-field" data-name="Rate Field">
-<path d="M-12 184.24L-17.99 178.25A8.47 8.47 0 0 1 -6.01 178.25Z" fill="#9B9890" fill-opacity=".55" stroke="#9B9890" stroke-width=".8" stroke-linejoin="round"/>
-<path d="M-12 183.83l2.02 -2.02l-2.02 -2.02l-2.02 2.02Z" fill="#F6F4EF"/>
-<text x="-12" y="191.78" text-anchor="middle" font-size="7" fill="#9B9890" letter-spacing=".3">Rate Field</text>
-</g>
-<g id="lm-soldier-field" data-name="Soldier Field">
-<rect x="283.35" y="126.5" width="9.3" height="15" rx="1.2" fill="#9B9890" fill-opacity=".3" stroke="#9B9890" stroke-width="1"/>
-<path d="M283.35 134H292.65" stroke="#9B9890" stroke-width=".8"/>
-<circle cx="288" cy="134" r="1.65" fill="none" stroke="#9B9890" stroke-width=".8"/>
-<text x="288" y="149.04" text-anchor="middle" font-size="7" fill="#9B9890" letter-spacing=".3">Soldier Field</text>
-</g>
-<g id="lm-united-center" data-name="United Center">
-<rect x="-271" y="-1.04" width="14" height="10.08" rx="5.04" fill="#9B9890" fill-opacity=".3" stroke="#9B9890" stroke-width="1.1"/>
-<rect x="-267.08" y="2.18" width="6.16" height="3.64" rx="0.56" fill="#F6F4EF" stroke="#9B9890" stroke-width=".7"/>
-<text x="-273.5" y="2.6" text-anchor="end" font-size="7" fill="#9B9890" letter-spacing=".3">United<tspan x="-273.5" dy="7.7">Center</tspan></text>
+<g id="lm-midway" data-name="Midway" stroke="#6B675F" stroke-width="1.7" fill="none">
+<path id="lm-midway-rwy-4L-22R" d="M-469.47 309.97L-450.03 290.53"/>
+<path id="lm-midway-rwy-4R-22L" d="M-466.31 316.31L-443.69 293.69"/>
+<path id="lm-midway-rwy-13C-31C" d="M-467.49 292.51L-444.51 315.49"/>
+<path id="lm-midway-rwy-13L-31R" d="M-460.77 290.73L-442.73 308.77"/>
+<path id="lm-midway-rwy-13R-31L" d="M-467.39 301.61L-453.61 315.39"/>
 </g>
 <g id="lm-navy-pier" data-name="Navy Pier">
-<rect x="206" y="-131.5" width="64" height="7" rx="3.5" fill="#F6F4EF"/>
-<text x="250" y="-135.4" text-anchor="middle" font-size="7" fill="#5B6873" letter-spacing=".3">Navy Pier</text>
+<path d="M207 -132H311V-135H324A7 7 0 0 1 324 -121H311V-124H207" fill="#F6F4EF" stroke="#77736B" stroke-width=".8" stroke-opacity=".6"/>
+<g id="lm-navy-pier-ferris-wheel"><g transform="translate(237 -143.88) scale(24)" fill="#77736B" stroke="#77736B" stroke-width="0.074" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><circle cx="0" cy="-0.1" r="0.38" fill="none"/><path d="M-.27 .5L0 -0.1L.27 .5M-.36 .5H.36" fill="none"/><circle cx="0" cy="-0.1" r="0.07" stroke="none"/><path d="M-0.38 -0.1L0.38 -0.1M-0.269 -0.369L0.269 0.169M0 -0.48L0 0.28M0.269 -0.369L-0.269 0.169" stroke-width="0.044" fill="none"/><circle cx="0.351" cy="0.045" r="0.055" stroke="none"/><circle cx="0.145" cy="0.251" r="0.055" stroke="none"/><circle cx="-0.145" cy="0.251" r="0.055" stroke="none"/><circle cx="-0.351" cy="0.045" r="0.055" stroke="none"/><circle cx="-0.351" cy="-0.245" r="0.055" stroke="none"/><circle cx="-0.145" cy="-0.451" r="0.055" stroke="none"/><circle cx="0.145" cy="-0.451" r="0.055" stroke="none"/><circle cx="0.351" cy="-0.245" r="0.055" stroke="none"/></g></g>
+<text x="292" y="-136.66" text-anchor="middle" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Navy Pier</text>
 </g>
-<g id="lm-ohare" data-name="O&#39;Hare">
-<path d="M0 -10.5C1.1 -10.5 1.6 -9.4 1.6 -8.2L1.6 -3.2L10 1.8L10 4.2L1.6 1.7L1.6 6.4L4.2 8.4L4.2 10.3L0 9.2L-4.2 10.3L-4.2 8.4L-1.6 6.4L-1.6 1.7L-10 4.2L-10 1.8L-1.6 -3.2L-1.6 -8.2C-1.6 -9.4 -1.1 -10.5 0 -10.5Z" transform="translate(-927 -413) rotate(45) scale(0.76)" fill="#9B9890"/>
+<g id="lm-willis-tower" data-name="Willis Tower">
+<g transform="translate(-154 51) scale(13)" fill="#77736B" stroke="#77736B" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.27 .5V-.12H-.13V-.3H.13V0H.27V.5Z" fill-opacity="0.3"/><path d="M-.06 -.3V-.5M.06 -.3V-.5M-.27 .2H.27" fill="none"/></g>
+<text x="-160.59" y="54.15" text-anchor="end" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Willis Tower</text>
 </g>
-<g id="lm-midway" data-name="Midway">
-<path d="M0 -10.5C1.1 -10.5 1.6 -9.4 1.6 -8.2L1.6 -3.2L10 1.8L10 4.2L1.6 1.7L1.6 6.4L4.2 8.4L4.2 10.3L0 9.2L-4.2 10.3L-4.2 8.4L-1.6 6.4L-1.6 1.7L-10 4.2L-10 1.8L-1.6 -3.2L-1.6 -8.2C-1.6 -9.4 -1.1 -10.5 0 -10.5Z" transform="translate(-442 310) rotate(45) scale(0.5)" fill="#9B9890"/>
+<g id="lm-millennium-park" data-name="Millennium Park">
+<g transform="translate(164 -3) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.4 .3C-.56 .1 -.46 -.3 0 -.3C.46 -.3 .56 .1 .4 .3C.3 .3 .26 .04 0 .04C-.26 .04 -.3 .3 -.4 .3Z" fill-opacity="0.3"/></g>
+<text x="173.06" y="0.15" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Millennium Park</text>
+</g>
+<g id="lm-art-institute" data-name="Art Institute">
+<g transform="translate(162 43) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.17L0 -.46L.5 -.17Z" stroke="none"/><path d="M-.33 -.08V.28M-.11 -.08V.28M.11 -.08V.28M.33 -.08V.28" fill="none"/><rect x="-0.5" y="0.32" width="1" height="0.12" stroke="none"/></g>
+<text x="171.06" y="46.03" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Art Institute</text>
+</g>
+<g id="lm-buckingham-fountain" data-name="Buckingham Fountain">
+<g transform="translate(180 91) scale(11)" fill="#77736B" stroke="#77736B" stroke-width="0.096" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M0 -.16V-.5M0 -.42C-.2 -.46 -.32 -.3 -.36 -.06M0 -.42C.2 -.46 .32 -.3 .36 -.06" fill="none"/><path d="M-.2 -.16H.2L.12 -.04H-.12Z" stroke="none"/><path d="M0 -.04V.18" fill="none"/><path d="M-.5 .18H.5L.38 .42H-.38Z" stroke="none"/></g>
+<text x="180" y="105.67" text-anchor="middle" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Buckingham Fountain</text>
+</g>
+<g id="lm-hancock" data-name="Hancock Center">
+<g transform="translate(114 -142) scale(13)" fill="#77736B" stroke="#77736B" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.27 .5V-.12H-.13V-.3H.13V0H.27V.5Z" fill-opacity="0.3"/><path d="M-.06 -.3V-.5M.06 -.3V-.5M-.27 .2H.27" fill="none"/></g>
+<text x="114" y="-125.4" text-anchor="middle" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Hancock Center</text>
+</g>
+<g id="lm-field-museum" data-name="Field Museum">
+<g transform="translate(206 134) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.17L0 -.46L.5 -.17Z" stroke="none"/><path d="M-.33 -.08V.28M-.11 -.08V.28M.11 -.08V.28M.33 -.08V.28" fill="none"/><rect x="-0.5" y="0.32" width="1" height="0.12" stroke="none"/></g>
+<text x="196.94" y="137.03" text-anchor="end" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Field Museum</text>
+</g>
+<g id="lm-shedd-aquarium" data-name="Shedd Aquarium">
+<g transform="translate(240 120) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M.5 0C.3 -.32 -.05 -.32 -.2 0C-.05 .32 .3 .32 .5 0Z" fill-opacity="0.3"/><path d="M-.2 0L-.5 -.24V.24Z" stroke="none"/><circle cx="0.26" cy="-0.05" r="0.05" stroke="none"/></g>
+<text x="249.06" y="123.15" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Shedd Aquarium</text>
+</g>
+<g id="lm-soldier-field" data-name="Soldier Field">
+<g transform="translate(249 158) scale(17)" fill="#77736B" stroke="#77736B" stroke-width="0.081" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><rect x="-0.33" y="-0.5" width="0.66" height="1" rx="0.2" fill-opacity="0.3"/><rect x="-0.17" y="-0.3" width="0.34" height="0.6" fill="none"/><path d="M-.17 0H.17" fill="none"/></g>
+<text x="257.8" y="161.15" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Soldier Field</text>
+</g>
+<g id="lm-lincoln-park-zoo" data-name="Lincoln Park Zoo">
+<g transform="translate(18 -200) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M0 .02C.17 .02 .3 .2 .3 .32C.3 .44 .17 .46 0 .42C-.17 .46 -.3 .44 -.3 .32C-.3 .2 -.17 .02 0 .02Z" stroke="none"/><ellipse cx="-0.36" cy="-0.06" rx="0.1" ry="0.13" transform="rotate(-20 -0.36 -0.06)" stroke="none"/><ellipse cx="-0.14" cy="-0.3" rx="0.1" ry="0.14" transform="rotate(-8 -0.14 -0.3)" stroke="none"/><ellipse cx="0.14" cy="-0.3" rx="0.1" ry="0.14" transform="rotate(8 0.14 -0.3)" stroke="none"/><ellipse cx="0.36" cy="-0.06" rx="0.1" ry="0.13" transform="rotate(20 0.36 -0.06)" stroke="none"/></g>
+<text x="26.7" y="-196.79" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Lincoln Park Zoo</text>
+</g>
+<g id="lm-depaul" data-name="DePaul">
+<g transform="translate(-116 -208) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="-125.06" y="-205.09" text-anchor="end" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">DePaul</text>
+</g>
+<g id="lm-wrigley-field" data-name="Wrigley Field">
+<g transform="translate(-2 -273.5) scale(13)" fill="#77736B" stroke="#77736B" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M0 .4L-.495 -.095A.7 .7 0 0 1 .495 -.095Z" fill-opacity="0.3"/><path d="M0 .3L.15 .15L0 0L-.15 .15Z" stroke="none"/></g>
+<text x="7.58" y="-274.52" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Wrigley<tspan x="7.58" dy="9.9">Field</tspan></text>
+</g>
+<g id="lm-montrose-beach" data-name="Montrose Beach">
+<g transform="translate(24 -305.5) scale(11)" fill="#77736B" stroke="#77736B" stroke-width="0.096" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.42 -.04C-.36 -.36 -.12 -.46 0 -.46C.12 -.46 .36 -.36 .42 -.04Z" fill-opacity="0.3"/><path d="M0 -.04V.24" fill="none"/><path d="M-.5 .38C-.38 .26 -.25 .26 -.17 .34C-.08 .42 .08 .42 .17 .34C.25 .26 .38 .26 .5 .38" fill="none"/></g>
+<text x="32.53" y="-302.46" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Montrose Beach</text>
+</g>
+<g id="lm-uptown-theatres" data-name="Uptown Theatres">
+<g transform="translate(-118 -352) scale(11)" fill="#77736B" stroke="#77736B" stroke-width="0.096" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><rect x="-0.11" y="-0.5" width="0.22" height="0.42" fill-opacity="0.3"/><path d="M-.5 -.08H.5L.42 .14H-.42Z" stroke="none"/><path d="M-.34 .14V.48H.34V.14M0 .26V.48" fill="none"/></g>
+<text x="-118" y="-336.67" text-anchor="middle" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Uptown<tspan x="-118" dy="9.9">Theatres</tspan></text>
+</g>
+<g id="lm-loyola" data-name="Loyola">
+<g transform="translate(18 -387) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="18" y="-373.09" text-anchor="middle" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Loyola</text>
+</g>
+<g id="lm-northwestern" data-name="Northwestern">
+<g transform="translate(16 -487) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="25.05" y="-484.1" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Northwestern</text>
+</g>
+<g id="lm-bahai-temple" data-name="Bahá&#39;í Temple">
+<g transform="translate(8 -528.5) scale(13)" fill="#77736B" stroke="#77736B" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.4 .26C-.4 -.12 -.18 -.36 0 -.5C.18 -.36 .4 -.12 .4 .26Z" fill-opacity="0.3"/><path d="M0 -.5C-.12 -.3 -.2 -.05 -.2 .26M0 -.5V.26M0 -.5C.12 -.3 .2 -.05 .2 .26" fill="none"/><rect x="-0.5" y="0.26" width="1" height="0.14" stroke="none"/></g>
+<text x="17.58" y="-526" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Bahá&#39;í Temple</text>
+</g>
+<g id="lm-holocaust-museum" data-name="Holocaust Museum">
+<g transform="translate(-254 -456) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.17L0 -.46L.5 -.17Z" stroke="none"/><path d="M-.33 -.08V.28M-.11 -.08V.28M.11 -.08V.28M.33 -.08V.28" fill="none"/><rect x="-0.5" y="0.32" width="1" height="0.12" stroke="none"/></g>
+<text x="-263.06" y="-457.92" text-anchor="end" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Holocaust<tspan x="-263.06" dy="9.9">Museum</tspan></text>
+</g>
+<g id="lm-logan-square" data-name="Logan Sq. Monument">
+<g transform="translate(-397.22 -263.33) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.11 .36L-.07 -.32L0 -.5L.07 -.32L.11 .36Z" fill-opacity="0.3"/><rect x="-0.3" y="0.36" width="0.6" height="0.14" stroke="none"/></g>
+<text x="-403.88" y="-260.18" text-anchor="end" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Logan Sq. Monument</text>
+</g>
+<g id="lm-uic" data-name="UIC">
+<g transform="translate(-178 98) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="-178" y="88.46" text-anchor="middle" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">UIC</text>
+</g>
+<g id="lm-united-center" data-name="United Center">
+<g transform="translate(-270 4) scale(15)" fill="#77736B" stroke="#77736B" stroke-width="0.085" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><rect x="-0.5" y="-0.36" width="1" height="0.72" rx="0.36" fill-opacity="0.3"/><rect x="-0.22" y="-0.13" width="0.44" height="0.26" rx="0.03" fill="none"/></g>
+<text x="-280.64" y="7.15" text-anchor="end" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">United Center</text>
+</g>
+<g id="lm-garfield-conservatory" data-name="Garfield Park">
+<g transform="translate(-410 -56) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 .4V-.02C-.5 -.3 -.25 -.4 0 -.4C.25 -.4 .5 -.3 .5 -.02V.4Z" fill-opacity="0.3"/><path d="M-.17 -.37V.4M.17 -.37V.4M-.5 .06H.5" fill="none"/></g>
+<text x="-410" y="-41.13" text-anchor="middle" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Garfield Park</text>
+</g>
+<g id="lm-wright-home" data-name="F.L. Wright Home">
+<g transform="translate(-725 -56) scale(11)" fill="#77736B" stroke="#77736B" stroke-width="0.096" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.04L-.24 -.3H.24L.5 -.04Z" stroke="none"/><rect x="-0.38" y="-0.04" width="0.76" height="0.4" fill-opacity="0.3"/><path d="M-.06 .36V.14H.06V.36" fill="none"/></g>
+<text x="-725" y="-41.99" text-anchor="middle" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">F.L. Wright Home</text>
+</g>
+<g id="lm-douglass-park" data-name="Douglass Park">
+<g transform="translate(-370 188) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M0 .5V.1" fill="none"/><circle cx="0" cy="-0.14" r="0.34" fill-opacity="0.3"/></g>
+<text x="-377.38" y="191.15" text-anchor="end" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Douglass Park</text>
+</g>
+<g id="lm-mexican-art" data-name="Mexican Art Museum">
+<g transform="translate(-226 192) scale(11)" fill="#77736B" stroke="#77736B" stroke-width="0.096" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.17L0 -.46L.5 -.17Z" stroke="none"/><path d="M-.33 -.08V.28M-.11 -.08V.28M.11 -.08V.28M.33 -.08V.28" fill="none"/><rect x="-0.5" y="0.32" width="1" height="0.12" stroke="none"/></g>
+<text x="-217.47" y="190.09" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Mexican Art<tspan x="-217.47" dy="9.9">Museum</tspan></text>
+</g>
+<g id="lm-rate-field" data-name="Rate Field">
+<g transform="translate(-12 180) scale(13)" fill="#77736B" stroke="#77736B" stroke-width="0.09" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M0 .4L-.495 -.095A.7 .7 0 0 1 .495 -.095Z" fill-opacity="0.3"/><path d="M0 .3L.15 .15L0 0L-.15 .15Z" stroke="none"/></g>
+<text x="-12" y="195.56" text-anchor="middle" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">Rate Field</text>
+</g>
+<g id="lm-iit" data-name="IIT">
+<g transform="translate(94 194) scale(10)" fill="#77736B" stroke="#77736B" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="86" y="196.95" text-anchor="end" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">IIT</text>
+</g>
+<g id="lm-uchicago" data-name="UChicago">
+<g transform="translate(215 264) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.28 -.02V.2C-.1 .32 .1 .32 .28 .2V-.02" fill-opacity="0.3"/><path d="M-.5 -.13L0 -.36L.5 -.13L0 .1Z" stroke="none"/><path d="M0 -.13L.4 -.06V.24" fill="none"/><circle cx="0.4" cy="0.27" r="0.05" stroke="none"/></g>
+<text x="215" y="254.46" text-anchor="middle" font-size="9" font-weight="400" fill="#6F6B63" letter-spacing="0.3">UChicago</text>
+</g>
+<g id="lm-msi" data-name="Sci. &amp; Industry Mus.">
+<g transform="translate(269 240) scale(12)" fill="#77736B" stroke="#77736B" stroke-width="0.093" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.5 -.17L0 -.46L.5 -.17Z" stroke="none"/><path d="M-.33 -.08V.28M-.11 -.08V.28M.11 -.08V.28M.33 -.08V.28" fill="none"/><rect x="-0.5" y="0.32" width="1" height="0.12" stroke="none"/></g>
+<text x="269" y="229.26" text-anchor="middle" font-size="9" font-weight="400" fill="#4F5D69" letter-spacing="0.3">Sci. &amp; Industry Mus.</text>
 </g>
 </g>
 <text x="-991" y="-527" fill="#7A8590" font-size="34" font-weight="300" letter-spacing="1">Chicago &#8216;L&#8217;</text>
-<text x="-988" y="-507" fill="#7A8590" font-size="11" letter-spacing="2.4">LIVE TRAIN MAP</text>
+<text x="-988" y="-507" fill="#7A8590" font-size="11" letter-spacing="2.4">THE LOOP &amp; BEYOND &#183; LIVE TRAIN MAP</text>
 <text x="290" y="-260" fill="#3B6A91" font-size="18" font-weight="300" letter-spacing="3">LAKE MICHIGAN</text>
+<g id="compass" pointer-events="none" transform="translate(486 -508)" fill="#5B6873" stroke="#5B6873" stroke-width=".9" stroke-linejoin="round">
+<path d="M0 -17L5.44 0H-5.44Z"/>
+<path d="M0 17L5.44 0H-5.44Z" fill="none"/>
+<text y="-21" text-anchor="middle" font-size="10" font-weight="500" stroke="none" letter-spacing=".5">N</text>
+</g>
 <g id="lines">
 <g id="line-Red" class="line" stroke="#C60C30" opacity="0.62">
 <path class="lane" d="M-59.1 -424.5L-59.1 -412L-59.1 -399.5L-59.1 -387L-59.1 -374.5L-59.1 -362L-59.1 -349.5L-59.1 -337L-59.1 -324.5L-59.1 -312L-59.1 -299.5L-59.1 -287L-59.1 -274.5L-59.1 -262L-59.1 -208L-59.1 -202.85Q-59.1 -197.7 -54.61 -195.17L-43.93 -189.16Q-28.76 -180.63 -12.52 -174.38L20.24 -161.79Q24.9 -159.99 24.9 -155L24.9 -150L24.9 -134L24.9 -123L24.9 -18L24.9 0L24.9 18L24.9 100L24.9 122L24.9 153L24.9 180L24.9 204L24.9 228L24.9 252L24.9 274L24.9 306L24.9 328L24.9 350"/>
@@ -1294,16 +1387,16 @@
 <text id="lbl-41700" class="lbl" x="129.8" y="-21.7">Washington/Wabash</text>
 <text id="lbl-41710" class="lbl" x="-272" y="-87.3" transform="rotate(-45 -272 -87.3)">Damen</text>
 <text class="lname" x="10" y="354.5" text-anchor="end" fill="#C60C30" opacity="1">Red Line</text>
-<text class="lname" x="-900" y="-388" text-anchor="middle" fill="#00A1DE" opacity="1">Blue Line</text>
-<text class="lname" x="-752" y="124.5" text-anchor="end" fill="#00A1DE" opacity="1">Blue Line</text>
-<text class="lname" x="-392" y="-388" text-anchor="end" fill="#62361B" opacity="1">Brown Line</text>
+<text class="lname" x="-845" y="-388" text-anchor="middle" fill="#00A1DE" opacity="1">Blue Line</text>
+<text class="lname" x="-757" y="124.5" text-anchor="end" fill="#00A1DE" opacity="1">Blue Line</text>
+<text class="lname" x="-390" y="-404" text-anchor="end" fill="#62361B" opacity="1">Brown Line</text>
 <text class="lname" x="-782" y="-75.5" text-anchor="end" fill="#009B3A" opacity="1">Green Line</text>
 <text class="lname" x="-60" y="322" text-anchor="middle" fill="#009B3A" opacity="1">Green Line</text>
 <text class="lname" x="200" y="324" text-anchor="middle" fill="#009B3A" opacity="1">Green Line</text>
-<text class="lname" x="-420" y="338" text-anchor="middle" fill="#F9461C" opacity="1">Orange Line</text>
+<text class="lname" x="-420" y="372" text-anchor="middle" fill="#F9461C" opacity="1">Orange Line</text>
 <text class="lname" x="-86" y="-520" text-anchor="end" fill="#522398" opacity="1">Purple Line</text>
-<text class="lname" x="-652" y="214.5" text-anchor="end" fill="#E27EA6" opacity="1">Pink Line</text>
-<text class="lname" x="-270" y="-508" text-anchor="middle" fill="#B39B00" opacity="1">Yellow Line</text>
+<text class="lname" x="-657" y="214.5" text-anchor="end" fill="#E27EA6" opacity="1">Pink Line</text>
+<text class="lname" x="-290" y="-511" text-anchor="end" fill="#B39B00" opacity="1">Yellow Line</text>
 </g>
 <g id="legend" pointer-events="none" transform="translate(350 272)" font-size="9" fill="#5B6873" letter-spacing=".3">
 <defs><linearGradient id="legend-tail" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="22" y2="0"><stop offset="0" stop-color="#C60C30" stop-opacity="0"/><stop offset="1" stop-color="#C60C30" stop-opacity=".55"/></linearGradient></defs>

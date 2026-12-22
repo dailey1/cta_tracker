@@ -65,7 +65,7 @@ NEIGHBORHOODS = [
     dict(name="Norwood Park", near="Harlem|N|Blue", dx=-40, dy=30, size=16),
     # Owner (2026-12-22): keep names that repeat a station name too; the
     # faint heavy face reads as a different layer from the station label.
-    dict(name="Rosemont", near="Rosemont|Blue", dx=-40, dy=38, size=15),
+    dict(name="Rosemont", near="Rosemont|Blue", dx=0, dy=46, size=15),
     dict(name="Jefferson Park", near="Jefferson Park|Blue", dx=-60, dy=50, size=14),
     dict(name="Logan Square", near="California|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
     dict(name="Avondale", near="Irving Park|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
