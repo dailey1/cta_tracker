@@ -17,37 +17,37 @@ needs the network or reads `api.key`. Any key-like value in a test is
 | core builds for thumbv7em-none-eabihf | `cargo build -p cta-core --target thumbv7em-none-eabihf` (run at every checkpoint) | in place (command) |
 | key never hardcoded/committed | app/tests/no_hardcoded_key.rs (scans repo, never opens api.key) | in place |
 | fixtures are valid / intentionally malformed | core/tests/fixtures_valid.rs | in place |
-| request specs never contain the key | core/tests/request.rs | planned (cp-3) |
-| logs never contain key or full URL | app/tests/logging_no_key.rs (fake key through failing fake transport) | planned (cp-5) |
-| no endpoint response contains the key | app/tests/endpoints_no_key.rs | planned (cp-5) |
-| `ApiKey` Debug/Display redacted | app key unit tests | planned (cp-5) |
-| missing/empty api.key → clear exit, no contents echoed | app/tests/key_loading.rs (temp files) | planned (cp-5) |
+| request specs never contain the key | core/tests/request_error.rs | in place |
+| logs never contain key or full URL | app/tests/key_leak.rs (real transport → local fake CTA, logs captured at trace) | in place |
+| no endpoint response contains the key | app/tests/key_leak.rs | in place |
+| `ApiKey` Debug/Display redacted | app/tests/key_and_options.rs | in place |
+| missing/empty api.key → clear error, no contents echoed | app/tests/key_and_options.rs (temp files) | in place |
 | app holds no parsing logic | review checklist + app depends on core parse API only | planned (review) |
 
 ## Parsing & errors (core)
 | Criterion | Fixture(s) | Status |
 |---|---|---|
-| positions parse (multi-route, strings-as-numbers) | positions_normal.json | planned (cp-3) |
-| `train` as single object | positions_single_train_object.json | planned (cp-3) |
-| route without `train` (overnight) = empty, not error | positions_empty_route.json | planned (cp-3) |
-| delayed / approaching flags | positions_delayed.json, positions_approaching.json | planned (cp-3) |
-| arrivals parse; none → "No upcoming trains" | arrivals_normal.json, arrivals_none.json | planned (cp-3) |
-| errCd ≠ 0 → `ErrorClass::Cta` | error_invalid_key.json, error_limit_exceeded.json | planned (cp-3) |
-| malformed / truncated → `Malformed` | malformed_syntax.json, malformed_truncated.json | planned (cp-3) |
-| timeout / HTTP 500 / network → own classes | synthetic `TransportOutcome` | planned (cp-3) |
-| slow (> 5 s) flagged, success kept | synthetic elapsed | planned (cp-3) |
+| positions parse (multi-route, strings-as-numbers) | positions_normal.json | in place (parse.rs / request_error.rs) |
+| `train` as single object | positions_single_train_object.json | in place (parse.rs / request_error.rs) |
+| route without `train` (overnight) = empty, not error | positions_empty_route.json | in place (parse.rs / request_error.rs) |
+| delayed / approaching flags | positions_delayed.json, positions_approaching.json | in place (parse.rs / request_error.rs) |
+| arrivals parse; none → "No upcoming trains" | arrivals_normal.json, arrivals_none.json | in place (parse.rs / request_error.rs) |
+| errCd ≠ 0 → `ErrorClass::Cta` | error_invalid_key.json, error_limit_exceeded.json | in place (parse.rs / request_error.rs) |
+| malformed / truncated → `Malformed` | malformed_syntax.json, malformed_truncated.json | in place (parse.rs / request_error.rs) |
+| timeout / HTTP 500 / network → own classes | synthetic `TransportOutcome` | in place (parse.rs / request_error.rs) |
+| slow (> 5 s) flagged, success kept | synthetic elapsed | in place (parse.rs / request_error.rs) |
 
 ## Placement, style, time (core)
 | Criterion | Status |
 |---|---|
-| within 150 m of station → AtStation (next and previous) | planned (cp-4) |
-| in transit → segment + fraction ∈ [0,1], non-decreasing as train nears next | planned (cp-4) |
-| lane = right of travel, incl. Loop and junctions (Green branches, Loop tails) | planned (cp-4) |
-| flash period 2000 → 500 ms, monotonic | planned (cp-4) |
-| delayed → ring; data older than 300 s hidden | planned (cp-4) |
-| line with no trains → no dots, no error | planned (cp-4) |
-| CST/CDT label by US DST rule (boundary dates) | planned (cp-2) |
-| network tables: 144 stations, segment counts per line, lookups | planned (cp-2) |
+| within 150 m of station → AtStation (next and previous) | in place (placement.rs) |
+| in transit → segment + fraction ∈ [0,1], non-decreasing as train nears next | in place (placement.rs) |
+| lane = right of travel, incl. Loop and junctions (Green branches, Loop tails) | in place (placement.rs) |
+| flash period 2000 → 500 ms, monotonic | in place (placement.rs) |
+| delayed → ring; data older than 300 s hidden | in place (placement.rs) |
+| line with no trains → no dots, no error | in place (placement.rs) |
+| CST/CDT label by US DST rule (boundary dates) | in place (network.rs / time.rs) |
+| network tables: 144 stations, segment counts per line, lookups | in place (network.rs / time.rs) |
 
 ## Alerts (core)
 | Criterion | Fixture | Status |
@@ -61,18 +61,22 @@ needs the network or reads `api.key`. Any key-like value in a test is
 ## Server (app)
 | Criterion | Status |
 |---|---|
-| binds 127.0.0.1:8080 by default; `--bind/--port` override | planned (cp-5) |
-| `/health` JSON without key/URLs | planned (cp-5) |
-| caches 30 s / 30 s / 5 min; concurrent requests → one CTA call | planned (cp-5) |
-| no CTA call without a browser request | planned (cp-5) |
-| CTA failure → 503 with error class | planned (cp-5) |
-| every SVG lane path exists for every core segment (map contract) | planned (cp-6) |
+| binds 127.0.0.1:8080 by default; `--bind/--port` override | in place (routes.rs / key_and_options.rs) |
+| `/health` JSON without key/URLs | in place (routes.rs / key_and_options.rs) |
+| caches 30 s / 30 s / 5 min; concurrent requests → one CTA call | in place (routes.rs / key_and_options.rs) |
+| no CTA call without a browser request | in place (routes.rs / key_and_options.rs) |
+| CTA failure → 503 with error class | in place (routes.rs / key_and_options.rs) |
+| every SVG lane path exists for every core segment (map contract) | in place (app/tests/map_contract.rs) |
 
-## Browser (manual checklist, cp-6/cp-7)
-- [ ] palette: off-white land, gray water, faded lines, bright dots
-- [ ] at-station solid dot; in-transit smaller/dimmer, flashing faster near the next station
-- [ ] hover popup; click pins; click-outside/Esc closes; "All times CST/CDT"
+## Browser (checked in headless Chrome via a CDP script against live data, cp-6)
+- [x] palette: off-white land, gray water, faded lines, bright dots
+- [x] at-station solid dot; in-transit smaller/dimmer, flashing faster near the next station
+- [x] hover popup; click pins; click-outside/Esc closes; "All times CST/CDT"
 - [ ] tab hidden → polling stops; shown → immediate refresh
-- [ ] CTA down → whole map faint + full-screen warning; server down → banner
-- [ ] "Last updated" small translucent text bottom-right
-- [ ] zoom/pan from 1280×800 to 4K
+- [x] CTA down → whole map faint + full-screen warning; server down → banner
+- [x] "Last updated" small translucent text bottom-right
+- [x] zoom/pan from 1280×800 to 4K
+
+Not yet automated in the browser: tab-hidden pause (code path reviewed), the
+server-down banner (needs the server killed mid-session). Both are on the
+manual list for the Manager.

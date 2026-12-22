@@ -3,11 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chicago 'L'</title>
+<title>Chicago &#8216;L&#8217;</title>
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-<main id="stage"><!--MAP--></main>
+<main id="stage" aria-label="Live map of Chicago 'L' trains"><!--MAP--></main>
+
+<div id="banner" class="banner" role="status" hidden></div>
+<div id="note" class="note" role="status" hidden></div>
+<div id="updated" class="updated" aria-live="polite"></div>
+<button id="reset" class="reset" type="button" title="Reset view" hidden>Reset view</button>
+
+<div id="popup" class="popup" role="dialog" aria-live="polite" hidden></div>
+
+<div id="overlay" class="overlay" role="alert" hidden>
+  <div class="overlay-card">
+    <div class="overlay-mark" aria-hidden="true"></div>
+    <h1>Connection to the CTA is down</h1>
+    <p>Live train data isn&#8217;t available right now. Please try again later.</p>
+    <p class="overlay-sub" id="overlay-sub"></p>
+  </div>
+</div>
+
 <script src="/app.js" defer></script>
 </body>
 </html>

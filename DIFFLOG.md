@@ -300,3 +300,77 @@ was added.
 - CTA-down full-screen fade with a warning; server-down banner; slow note.
 - "Last updated" in the corner; zoom/pan.
 - Map contract test (every core segment has its SVG lane paths).
+
+---
+
+## Checkpoint 6 (tag `cp-6`): live map page
+(Checkpoint 5 is commit `8f85d1f`.)
+
+**Added** (`crates/app/web/`)
+- `index.html`: the map SVG is inlined by the server. The page also has a
+  banner, a slow note, "Last updated", a reset-view button, the popup and
+  the CTA-down overlay.
+- `app.css`: calm palette, frosted popups and banner, the flash animation,
+  and states for CTA down, server down and stale data. It respects
+  "reduced motion".
+- `app.js`:
+  - **Dots**: placed on the exact SVG lane path with
+    `getPointAtLength(t × length)`.
+    - At a station: solid, full size, with a soft halo.
+    - In transit: 70% size and dimmer, flashing at core's period (faster
+      near the next station).
+    - Delayed trains get a ring.
+    - Trains **glide** to their new position on each update (1.6 s ease),
+      and fade in and out as they appear and leave.
+  - **Popups**: hover shows them; click pins them until you click outside or
+    press Esc.
+    - Trains show line, run, destination, next/current station,
+      approaching and delayed.
+    - Stations show line colour chips, the next 3 arrivals ("Due" / "N min",
+      with HH:MM) and "All times CST/CDT".
+    - All CTA text goes in via `textContent`, never `innerHTML`.
+  - **Polling**: every 30 s while the tab is visible. Stops when hidden, and
+    refreshes right away when shown.
+  - **States**:
+    - 503: the whole map fades very faint (blur and grayscale) behind
+      "Connection to the CTA is down. Please try again later."
+      - Invalid key (101) and daily limit (102) each get a hint line.
+    - fetch fails: "Can't reach the local server — showing data from HH:MM
+      CST", with the dots dimmed and frozen.
+    - Slow: a small "CTA responding slowly" note.
+  - **Zoom/pan**: mouse wheel zooms around the cursor, drag pans,
+    double-click or "Reset view" goes back. Clamped.
+- Map: the land and lake now run past the map edges to the window edges.
+  The map in `artifacts/map_v1.svg` was regenerated (same design).
+- Alert rendering hooks (`renderStatus`) are ready for Checkpoint 7.
+
+**Tests added**
+- `map_contract.rs`, 3 tests:
+  - every core segment has both lane paths and a centreline in the served
+    SVG, with nothing extra;
+  - every station has a marker and a label;
+  - the page hooks exist, and there are no demo trains in the served map.
+
+**Checked**
+- `cargo test` passes (72 tests).
+- clippy with `-D warnings` is clean.
+- The thumbv7em build passes.
+- `node --check` passes on app.js.
+- **Browser, against live CTA data**, using a small Chrome DevTools-protocol
+  script (in the scratchpad, not committed):
+  - 99 train dots drawn, "Last updated 17:57:59 CST";
+  - hovering Clark/Lake showed its next 3 arrivals and "All times CST";
+  - a clicked train stayed pinned after the mouse left;
+  - Esc closed the popup;
+  - wheel zoom worked and the reset button appeared;
+  - with a fake key file, the CTA-down overlay appeared (CTA errCd 101).
+  - Screenshots were checked by eye.
+- Not automated: the tab-hidden pause and the server-down banner (on the
+  manual list).
+
+**Next (Checkpoint 7)**: alerts become blockages.
+- Core `status` maps alerts to: station closed (ring + ✕), stretch partial
+  (dashed), stretch no service (hatched + banner), line notes. Elevator
+  alerts stay in the popup only.
+- The app fetches alerts every 5 min (cached) and adds the status to the
+  snapshot.
