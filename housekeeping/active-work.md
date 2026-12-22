@@ -10,7 +10,8 @@ questions.md, and the work itself to a commit (by the main agent only).
 
 | Agent | Work | Status |
 |---|---|---|
-| — | No agents running. | — |
+| Architect | Review EXP-1 / map v5 against SPEC.md, CLAUDE.md, ROADMAP (structure, layering, docs) | running |
+| Code reviewer | Review EXP-1 / map v5 for bugs, key leaks, test gaps, weakened tests | running |
 
 Map v5 is committed on `exp-1` and served by the app on that branch (133
 tests). Main is still at cp-10.
