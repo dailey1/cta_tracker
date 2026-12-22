@@ -160,6 +160,10 @@ BRANCH = {
     "Y": ("Y", None),
 }
 COVER_DIST = 140      # map units: "near some station of the line" (the Loop is ~245 across)
+# Lines oriented by an airport's runway diagram (drawn by the map, not in
+# this catalogue): they need no catalogue landmark once the map drops the
+# minor ones (owner, 2026-12-22: Logan Sq. Monument dropped, O'Hare remains).
+AIRPORT_COVER = {"Blue (O'Hare)": "ohare"}
 
 
 def _layout():
@@ -231,6 +235,16 @@ def check(L=None):
     return out
 
 
+def check_drawn(drop):
+    """Every line still has a landmark the map draws (catalogue minus the
+    layout's LM_DROP), or an airport (AIRPORT_COVER)."""
+    out = []
+    for key, got in COVERAGE.items():
+        if not [s for s in got if s not in drop] and key not in AIRPORT_COVER:
+            out.append(f"coverage {key}: every landmark is dropped by the layout ({sorted(got)})")
+    return out
+
+
 def overlay(L=None, color="#77736B", fs=8.5):
     """SVG fragment of every landmark (icon + label) at its suggested place;
     for previews only (the map build does its own placement)."""
@@ -257,6 +271,11 @@ def main():
     args = ap.parse_args()
     if args.check:
         probs = check()
+        try:
+            import layout_v5
+            probs += check_drawn(layout_v5.LM_DROP)
+        except ImportError:
+            pass
         for p in probs:
             print("landmarks_v5:", p)
         n = len(LANDMARKS)

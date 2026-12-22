@@ -144,6 +144,24 @@ def path_d(pts):
     return "M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts) + "Z"
 
 
+def squircle(x0, y0, x1, y1, r, n=5.0, steps=24):
+    """Closed outline of a squircle (iOS-style continuous rounded square)
+    filling the box: each corner is a quarter superellipse
+    |u/r|^n + |v/r|^n = 1 of radius r, so the curvature eases in from the
+    straight sides instead of jumping as a circular arc does. With r half
+    the short side, a square box gives the full superellipse."""
+    r = min(r, (x1 - x0) / 2, (y1 - y0) / 2)
+    pts = []
+    for i in range(4 * steps):          # clockwise on screen (y down), from the right side
+        t = 2 * math.pi * (i + 0.5) / (4 * steps)
+        c, sn = math.cos(t), math.sin(t)
+        cx = x1 - r if c >= 0 else x0 + r
+        cy = y1 - r if sn >= 0 else y0 + r
+        pts.append((cx + math.copysign(r * abs(c) ** (2 / n), c),
+                    cy + math.copysign(r * abs(sn) ** (2 / n), sn)))
+    return pts
+
+
 def label_rows(text):
     return text.split("\n")
 
@@ -158,11 +176,12 @@ class Deco5:
         self.problems = []
         self.short = dict(BM.SHORT, **getattr(L, "SHORT", {}))
         self.nudges = getattr(L, "LABEL_NUDGE", {})
-        self.lanes = []
+        self.lanes, self.lanes_by_line = [], []
         half = L.LANE + L.LANE_W / 2
         for lid in art:
             for pts, closed, _ in art[lid]:
                 self.lanes.append((pts + pts[:1] if closed else pts, half))
+                self.lanes_by_line.append((lid, pts + pts[:1] if closed else pts, half))
         self.river = [(r, L.RIVER_W / 2) for r in L.RIVER]
         # the shore as drawn (rounded corners), for the water checks
         self.lake = mapdeco.rounded_pts(L.LAKE + L.LAKE[:1], L.LAKE_R)
@@ -307,7 +326,28 @@ class Deco5:
             a = (ox + k * (cx - ux * ln / 2), oy + k * (cy - uy * ln / 2))
             b = (ox + k * (cx + ux * ln / 2), oy + k * (cy + uy * ln / 2))
             rwys.append((name, a, b, bar_poly(a, b, L.RWY_W)))
-        return dict(ap, anchor=anchor, ox=ox, oy=oy, rwys=rwys)
+        term, _ = self.station_ref(ap["near"])
+        return dict(ap, anchor=anchor, ox=ox, oy=oy, rwys=rwys, terminal=term, apron=self.apron(rwys, ap.get("apron_pad", L.APRON_PAD),
+                                                                    ap.get("apron_r", L.APRON_R)))
+
+    def apron(self, rwys, pad, radius):
+        """Squircle behind a runway diagram: the runways' box plus `pad`
+        (APRON_PAD, or the airport's apron_pad), corner radius APRON_R (or apron_r) x half
+        the short side; grown until every runway end sits
+        inside it (the eased corners cut in further than a round rect's)."""
+        L = self.L
+        pts = [q for r in rwys for q in r[3]]
+        x0, y0, x1, y1 = G.bbox(pts)
+        want = pad
+        while True:
+            box = (x0 - pad, y0 - pad, x1 + pad, y1 + pad)
+            r = min(box[2] - box[0], box[3] - box[1]) / 2 * radius
+            poly = squircle(*box, r, L.APRON_N)
+            ring = poly + poly[:1]
+            if all(G.inside(q, poly) and min(G.point_seg(q, ring[i], ring[i + 1]) for i in range(len(poly)))
+                   >= want - 1 for q in pts):
+                return poly
+            pad += 0.5
 
     def place_hood(self, h):
         L = self.L
@@ -330,6 +370,7 @@ class Deco5:
         out += self.lakefront_polys()
         for ap in self.airports:
             out += [(f"airport {ap['slug']}", r[3]) for r in ap["rwys"]]
+            out.append((f"airport {ap['slug']} apron", ap["apron"]))
         if hoods:
             out += [(f"neighbourhood {h['name']}", h["poly"]) for h in self.hoods]
         return out
@@ -369,8 +410,10 @@ class Deco5:
         runway or the pier sits on it and the other side is clear."""
         L = self.L
         flips = {}
-        deco = self.deco_polys(hoods=False)
+        own = {f"airport {ap['slug']} apron": ap["terminal"] for ap in self.airports}
+        deco_all = self.deco_polys(hoods=False)
         for m in sorted(self.used):
+            deco = [(w, q) for w, q in deco_all if own.get(w) != m]
             poly = self.label_poly(m)
             if not any(G.poly_poly(poly, q) < GAP for _, q in deco):
                 continue
@@ -398,6 +441,14 @@ class Deco5:
         if G.poly_polyline(poly, self.lake) < gap:
             return True
         return any(G.poly_polyline(poly, pts) < hw + gap for pts, hw in self.river)
+
+    def mostly_on_water(self, poly):
+        """A label row whose middle is on the lake or a river: drawn in the
+        darker on-water ink (a row that only grazes the shore stays grey)."""
+        x0, y0, x1, y1 = G.bbox(poly)
+        c = ((x0 + x1) / 2, (y0 + y1) / 2)
+        return G.inside(c, self.lake) or any(G.point_seg(c, a, b) < hw
+                                                  for pts, hw in self.river for a, b in zip(pts, pts[1:]))
 
     def hits(self, poly, gap, skip_marker=None, lanes=True):
         """Names of the base map things `poly` comes within `gap` of."""
@@ -488,6 +539,28 @@ class Deco5:
                     bad.append("frame")
                 if bad:
                     out.append(f"airport {ap['slug']} runway {name} overlaps {bad}")
+            # The apron (light squircle) is part of the airport: under the
+            # lines, so its own terminal station, label and line may cross it;
+            # nothing else may.
+            poly, term = ap["apron"], ap["terminal"]
+            bad = []
+            if any(G.poly_poly(poly, self.label_poly(m)) < GAP for m in self.used if m != term):
+                bad.append("station labels")
+            if any(G.poly_poly(poly, q) < GAP for m, q in self.markers.items() if m != term):
+                bad.append("station markers")
+            own_lines = set(self.line_pts[term])
+            if any(G.poly_polyline(poly, pts) < hw + GAP for lid, pts, hw in self.lanes_by_line
+                   if lid not in own_lines):
+                bad.append("lanes")
+            if any(G.poly_poly(poly, q) < GAP for q in self.fixed_polys()):
+                bad.append("titles/legend/compass")
+            bad += sorted({w for w, q in deco if not w.startswith("airport ") and G.poly_poly(poly, q) < GAP})
+            if self.on_water(poly, GAP):
+                bad.append("water")
+            if not self.in_frame(poly):
+                bad.append("frame")
+            if bad:
+                out.append(f"airport {ap['slug']} apron overlaps {bad}")
             d = math.dist((ap["ox"], ap["oy"]), ap["anchor"])
             if d > ap.get("within", 90):
                 out.append(f"airport {ap['slug']}: {d:.0f} from {ap['near']}")
@@ -562,6 +635,8 @@ class Deco5:
         for ap in self.airports:
             o.append(f'<g id="lm-{ap["slug"]}" data-name="{esc(ap["name"])}" stroke="{L.RWY_INK}" '
                      f'stroke-width="{f(L.RWY_W)}" fill="none">')
+            d = "M" + "L".join(f"{f(x)} {f(y)}" for x, y in ap["apron"]) + "Z"
+            o.append(f'<path id="lm-{ap["slug"]}-apron" d="{d}" fill="{L.APRON_FILL}" stroke="none"/>')
             for name, a, b, _ in ap["rwys"]:
                 o.append(f'<path id="lm-{ap["slug"]}-rwy-{name}" d="M{f(a[0])} {f(a[1])}L{f(b[0])} {f(b[1])}"/>')
             o.append("</g>")
@@ -570,7 +645,7 @@ class Deco5:
             o.append(f'<g id="lm-{lm["slug"]}" data-name="{esc(lm["label"].replace(chr(10), " "))}">')
             o.append(icon_svg(L, lm["kind"], lm["x"], lm["y"], lm["size"]))
             if lm["label_polys"]:
-                wet = any(self.on_water(q) for q in lm["label_polys"])
+                wet = any(self.mostly_on_water(q) for q in lm["label_polys"])
                 o.append(self._label(lm["lx"], lm["ly"], lm["la"], lm["lead"], lm["rows"],
                                      lm.get("label_color", L.LM_ON_WATER if wet else L.LM_LABEL)))
             o.append("</g>")

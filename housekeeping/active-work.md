@@ -10,19 +10,20 @@ questions.md, and the work itself to a commit (by the main agent only).
 
 | Agent | Work | Status |
 |---|---|---|
-| Landmarks | Bigger icons/labels, drop minor ones (keep every stadium), airport runways on a light-grey squircle, Chinatown back on the map | running (worktree) |
+| — | No agents running. | — |
 
 Map v5 is committed on `exp-1` and served by the app on that branch (130
 tests). Main is still at cp-10.
 
 ## Next
 
-1. Architect + code-reviewer pass on map v5.
-2. Declutter where landmark icons sit on neighbourhood names (Uptown,
-   Edgewater, Lincoln Park); redraw the Chinatown gate and put it back;
-   consider larger icons; better Orange Line title spot.
+1. Architect + code-reviewer pass on map v5 (now including the owner
+   revision: horizontal names, bigger landmarks, squircles, lakefront).
+2. Possible follow-ups the Manager may pick: stubbier Olive Park, stronger
+   park green/sand, better Orange Line title spot.
 
 ## Waiting on the Manager
 
-- Look at map v5 on `exp-1` and decide on the merge.
+- Look at the revised map v5 on `exp-1` (lakefront hybrid, bigger landmarks)
+  and pick the next route; decide on the merge.
 - Q55–Q65 (EXP-1 judgment calls) in questions.md; what is built is listed in each.

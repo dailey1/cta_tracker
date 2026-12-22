@@ -237,6 +237,25 @@ fn navy_pier_has_a_ferris_wheel() {
     assert!(group("lm-navy-pier-ferris-wheel").contains("<circle"), "the wheel is drawn");
 }
 
+/// Owner (2026-12-22): each runway diagram sits on a lighter grey squircle,
+/// drawn first (under the runways) and enclosing every runway with room.
+#[test]
+fn airports_sit_on_a_lighter_squircle() {
+    for slug in ["ohare", "midway"] {
+        let g = group(&format!("lm-{slug}"));
+        let apron_at = g.find(&format!("id=\"lm-{slug}-apron\"")).unwrap_or_else(|| panic!("lm-{slug} has no apron"));
+        let rwy_at = g.find(&format!("id=\"lm-{slug}-rwy-")).expect("runways");
+        assert!(apron_at < rwy_at, "the {slug} apron must be drawn under its runways");
+        let apron = path_points(&format!("lm-{slug}-apron"));
+        assert!(apron.len() >= 40, "the {slug} apron is a smooth squircle, not a box");
+        let (ax0, ay0, ax1, ay1) = bbox(&apron);
+        let rwys: Vec<(f32, f32)> = ids_in(g, &format!("lm-{slug}-rwy-")).iter().flat_map(|id| path_points(id)).collect();
+        let (rx0, ry0, rx1, ry1) = bbox(&rwys);
+        assert!(ax0 < rx0 - 2.0 && ay0 < ry0 - 2.0 && ax1 > rx1 + 2.0 && ay1 > ry1 + 2.0,
+                "the {slug} apron must enclose its runways with padding");
+    }
+}
+
 fn bbox(pts: &[(f32, f32)]) -> (f32, f32, f32, f32) {
     pts.iter().fold((f32::MAX, f32::MAX, f32::MIN, f32::MIN), |(a, b, c, d), p| {
         (a.min(p.0), b.min(p.1), c.max(p.0), d.max(p.1))

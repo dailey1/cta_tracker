@@ -904,3 +904,27 @@ Owner sketch for size, real geography for shape (pier agent + main agent).
 `museum_campus_has_northerly_island_and_burnham_harbor`); none removed.
 **Checked:** 132 tests, clippy, both embedded builds, strict v5 build,
 neighbourhood and landmark checks.
+
+## Map revision: bigger landmarks, fewer of them, airport squircles, Chinatown back
+
+- `LM_SIZE_SCALE` 1.6 (icons ~18-21 units, were 11-13); labels 10 px (were
+  9), weight 400; ink a touch darker (#6E6A62 icons, #67635B labels).
+  Labels switch to on-water ink only when a row is mostly on water.
+- Dropped for room (owner: drop the less common ones, keep every stadium):
+  North Park Univ., Buckingham Fountain, Montrose Beach, Logan Sq. Monument,
+  Garfield Park Conservatory, F.L. Wright Home, Douglass Park, Mexican Art
+  Museum, IIT. Kept 22, including Wrigley, Rate Field, Soldier Field, United
+  Center. Holocaust Museum kept (Yellow's only landmark), moved west of the
+  North Branch. Blue (O'Hare branch) counts as covered by the O'Hare runway
+  diagram (`AIRPORT_COVER`); `--check` now also tests the drawn set.
+- Chinatown back with the new paifang gate, south-west of Cermak-Chinatown
+  under Halsted (Orange); Rate Field below it. Soldier Field south of the
+  causeway by Burnham Harbor; two-row labels for Field Museum, Soldier Field,
+  MSI.
+- Airports: runways unchanged, on a light-grey (#E3E0D9) squircle (quarter
+  superellipses, n = 5) padded around the runways; checked as part of the
+  airport. Midway anchor moved 4 units so its squircle clears Little Village.
+
+**Tests:** map contract +1 (`airports_sit_on_a_lighter_squircle`); none removed.
+**Checked:** 133 tests, clippy, both embedded builds, strict v5 build (v1-v4
+unchanged), landmark and neighbourhood checks.

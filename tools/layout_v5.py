@@ -48,11 +48,11 @@ _LN = {("Blue", "middle"): ("Blue", -845, -388, "middle"),   # east of O'Hare's 
 LINE_NAMES = [_LN.get((ln[0], ln[3]), ln) for ln in LINE_NAMES]
 
 # ---- Landmark style (every landmark shares it) --------------------------------
-LM_INK = "#77736B"           # darker than v4's #9B9890, still well under station names (#454545)
+LM_INK = "#6E6A62"           # a touch darker than v5.0's #77736B, still well under station names (#454545)
 LM_STROKE_W = 1.3            # icon outlines (v4: ~0.8-1.1)
 LM_FILL_OPACITY = 0.35
-LM_LABEL = "#6F6B63"
-LM_LABEL_FS = 9              # station names are 9.5 px, weight 500
+LM_LABEL = "#67635B"
+LM_LABEL_FS = 10             # station names are 9.5 px, weight 500, #454545: these stay lighter (400, grey)
 LM_LABEL_WEIGHT = "400"
 LM_LABEL_SPACING = 0.3
 LM_LABEL_GAP = 2.5
@@ -65,21 +65,26 @@ HOOD_CHECK_LANDMARKS = False
 
 # Placement fixes on top of tools/landmarks_v5.py (slug -> changed keys),
 # and the ones left out where the map is crowded (priority 2/3 first).
-LM_SIZE_SCALE = 1.0
-LM_DROP = {"north-park-univ",
-           "chinatown"}   # no room by Cermak-Chinatown between the Orange and Red Lines and their labels
+LM_SIZE_SCALE = 1.6          # owner (2026-12-22): icons bigger and more prominent
+# Owner: fewer, bigger landmarks; the lesser-known ones go, every stadium stays.
+LM_DROP = {"north-park-univ", "buckingham-fountain", "montrose-beach",
+           "logan-square", "garfield-conservatory", "wright-home", "douglass-park",
+           "mexican-art", "iit"}
 LM_ADJUST = {
     "adler-planetarium": dict(dx=240, dy=11, within=250, label_side="right", label_gap=8,
                               label="Adler\nPlanetarium"),  # on the causeway's round point (Northerly Island)
-    "willis-tower": dict(dx=-44),                       # west of the river: no room between it and the Loop
-    "hancock": dict(dx=92, dy=-8, label_side="below"),  # clear of the Clark/Division label
-    "soldier-field": dict(dx=127, dy=36, within=150, label_side="right"),  # mainland, south of Shedd
-    "wrigley-field": dict(dx=60, dy=1, label="Wrigley\nField"),
+    "willis-tower": dict(dx=-46),                       # west of the river: no room between it and the Loop
+    "hancock": dict(dx=94, dy=-8, label_side="below"),  # clear of the Clark/Division label
+    "soldier-field": dict(dx=129, dy=56, within=150, label_side="below", label="Soldier\nField"),  # mainland, south of the causeway, by Burnham Harbor
+    "wrigley-field": dict(dx=60, dy=3, label="Wrigley\nField"),
     "uptown-theatres": dict(dy=-40, label="Uptown\nTheatres"),
-    "holocaust-museum": dict(dx=16, dy=36, label_side="left", label="Holocaust\nMuseum"),  # east of the North Branch
-    "mexican-art": dict(label="Mexican Art\nMuseum"),
-    "iit": dict(dy=9),
+    "holocaust-museum": dict(dx=-30, dy=30, label_side="left", label="Holocaust\nMuseum"),  # west of the North Branch, as in life
+    "uchicago": dict(label_side="right"),              # its label clear of the museum's
+    "msi": dict(dy=-54, label_side="left", label="Sci. & Industry\nMuseum"),  # label on land, clear of the shore
+    "field-museum": dict(dx=84, dy=18, label="Field\nMuseum"),         # two rows: clear of the Green Line
     "united-center": dict(dx=5),                        # clear of the Pink Line
+    "chinatown": dict(dx=-34, dy=30, within=60, label_side="below"),  # south-west of Cermak-Chinatown, under the Halsted (Orange) label
+    "rate-field": dict(dx=-18, dy=40, label_side="left"),  # west of the Dan Ryan, south of Chinatown
 }
 
 # ---- Lakefront land: Navy Pier and the Museum Campus -----------------------------
@@ -129,6 +134,13 @@ BURNHAM_HARBOR = dict(text=["BURNHAM", "HARBOR"], x=303, y=186, fs=7.5, spacing=
 RWY_SCALE = 5.0
 RWY_W = 1.7
 RWY_INK = "#6B675F"
+# Owner (2026-12-22): a lighter grey squircle behind each runway diagram
+# (mapdeco_v5.squircle: superellipse corners, exponent APRON_N; corner radius
+# APRON_R x half the short side; APRON_PAD clear of the runway ends).
+APRON_FILL = "#E3E0D9"
+APRON_PAD = 5.0
+APRON_N = 5.0
+APRON_R = 1.0
 # Runways as (name, centre x, centre y, heading in degrees true, length),
 # kft from the airfield's centre; x east, y south. Simplified from the FAA
 # airport diagrams: right count, rough relative position and length.
@@ -158,7 +170,7 @@ MIDWAY_RWYS = [
 # airfield is west of the station.
 AIRPORTS = [
     dict(slug="ohare", name="O'Hare", near="O'Hare|Blue", dx=-20, dy=5.4, runways=OHARE_RWYS),
-    dict(slug="midway", name="Midway", near="Midway|Org", dx=-36, dy=-6, runways=MIDWAY_RWYS),
+    dict(slug="midway", name="Midway", near="Midway|Org", dx=-36, dy=-2, runways=MIDWAY_RWYS),  # dy -6 -> -2: apron clear of Little Village
 ]
 
 # ---- Compass (top right, on the lake) ------------------------------------------
