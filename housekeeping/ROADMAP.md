@@ -11,6 +11,7 @@ Every milestone ends in one commit named `Checkpoint N: <title>`, tagged
     cargo test
     cargo clippy --all-targets -- -D warnings
     cargo build -p cta-core --target thumbv7em-none-eabihf
+    cargo build -p cta-core --target riscv32imac-unknown-none-elf
 
 **Soft restart:** `git checkout cp-N` to look around, or
 `git switch -c recover cp-N` to keep working from the last good point.
@@ -158,7 +159,7 @@ Q37, Q38).
   Transfer-station layout (one pair per station or per line) to settle when
   the board is drawn.
 - **Steps, in order:**
-  1. Add the RISC-V target to the required checks (Q37, needs Manager OK).
+  1. RISC-V target added to the required checks (Q37, done 2026-12-21).
   2. Core occupancy API: for each station and segment, per direction, which
      line's train (if any) is there. Pure function of a placed snapshot, so
      the web page and the board show the same thing. Tested on the host.

@@ -630,3 +630,18 @@ left in place for the owner to decide (see chat).
 
 **Next:** the owner settles Q3, Q5/Q23, Q32–Q34, Q37; then the next wave
 (map v3, page, alerts) starts.
+
+## Housekeeping 2: README back at top level, RISC-V check, all questions closed
+
+**Changed**
+- `README.md` moved back to the repo root so GitHub shows it; links point
+  into `housekeeping/`.
+- Q37: `riscv32imac-unknown-none-elf` (ESP32-C5) is now a required check:
+  CLAUDE.md, `rust-toolchain.toml`, pre-commit hook, TESTING.md, README,
+  howto, ROADMAP, code-reviewer agent.
+- questions.md: Q3, Q5, Q23, Q32, Q33, Q34, Q37 closed. None open.
+- `active-work.md` is now live-only (no history).
+
+**Checked:** `cargo test`, clippy, thumbv7em and riscv32imac builds (pre-commit hook).
+
+**Next:** the next wave (map, page, alerts agents) on the owner's go.

@@ -6,7 +6,7 @@ on the lines, flash faster as they approach the next station, and glide from
 place to place. Closures and blockages from CTA service alerts show on the
 map.
 
-**To run it, see [howto.md](howto.md).** In short: put your CTA key in
+**To run it, see [howto.md](housekeeping/howto.md).** In short: put your CTA key in
 `api.key`, run `cargo run --release -p cta-app`, and open
 <http://127.0.0.1:8080/>.
 
@@ -41,16 +41,17 @@ that the key never reaches logs or responses.
 cargo test
 cargo clippy --all-targets -- -D warnings
 cargo build -p cta-core --target thumbv7em-none-eabihf
+cargo build -p cta-core --target riscv32imac-unknown-none-elf
 ```
 
 ## Project documents
 
-- [SPEC.md](../SPEC.md): requirements and acceptance criteria
-- [ROADMAP.md](ROADMAP.md): architecture and milestones
-- [DIFFLOG.md](DIFFLOG.md): what each commit added and tested, and what comes next
-- [TESTING.md](../TESTING.md): acceptance criteria mapped to tests
-- [questions.md](../questions.md): open questions, defaults in use, and decisions
-- [howto.md](howto.md): running and using the page
+- [SPEC.md](SPEC.md): requirements and acceptance criteria
+- [ROADMAP.md](housekeeping/ROADMAP.md): architecture and milestones
+- [DIFFLOG.md](housekeeping/DIFFLOG.md): what each commit added and tested, and what comes next
+- [TESTING.md](TESTING.md): acceptance criteria mapped to tests
+- [questions.md](questions.md): open questions, defaults in use, and decisions
+- [howto.md](housekeeping/howto.md): running and using the page
 
 Station data: City of Chicago Data Portal. Train data: CTA Train Tracker and
 Customer Alerts APIs. This project is not affiliated with the CTA.

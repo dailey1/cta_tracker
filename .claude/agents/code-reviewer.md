@@ -14,7 +14,8 @@ file:line, the failure scenario and a suggested fix. Always check:
 - Key safety: api.key is never opened by tests, printed, logged, hardcoded,
   committed or sent to the browser; full request URLs are never logged.
 - crates/core stays no_std (no std, networking, files or clock) and
-  `cargo build -p cta-core --target thumbv7em-none-eabihf` passes.
+  `cargo build -p cta-core --target thumbv7em-none-eabihf` and
+  `cargo build -p cta-core --target riscv32imac-unknown-none-elf` pass.
 - crates/app holds no parsing or placement logic.
 - Test gaps against SPEC.md acceptance criteria.
 Do not edit code in review mode.

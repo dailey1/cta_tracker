@@ -3,7 +3,8 @@
   files, clock or std. This will run on a microcontroller.
 - crates/app: std. HTTP, key loading, localhost page. Depends on core.
 - Check: cargo test, cargo clippy --all-targets -- -D warnings,
-  cargo build -p cta-core --target thumbv7em-none-eabihf
+  cargo build -p cta-core --target thumbv7em-none-eabihf,
+  cargo build -p cta-core --target riscv32imac-unknown-none-elf (ESP32-C5)
 - The API key is in api.key. Code reads it at runtime. Never open, print,
   log, hardcode or commit it. Never log full request URLs.
 - The browser never receives the key. Tests use fake responses.

@@ -15,6 +15,7 @@ needs the network or reads `api.key`. Any key-like value in a test is
 | core is `#![no_std]` | core/tests/architecture_guards.rs `core_declares_no_std` | in place |
 | core has no std / network / file / clock use | architecture_guards.rs `core_source_uses_no_std_io_network_or_clock` | in place |
 | core builds for thumbv7em-none-eabihf | `cargo build -p cta-core --target thumbv7em-none-eabihf` (run at every checkpoint) | in place (command) |
+| core builds for riscv32imac-unknown-none-elf (ESP32-C5, Q37) | `cargo build -p cta-core --target riscv32imac-unknown-none-elf` (run at every checkpoint) | in place (command) |
 | key never hardcoded/committed | app/tests/no_hardcoded_key.rs (scans repo, never opens api.key) | in place |
 | fixtures are valid / intentionally malformed | core/tests/fixtures_valid.rs | in place |
 | request specs never contain the key | core/tests/request_error.rs | in place |

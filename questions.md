@@ -15,13 +15,7 @@ The default is what's built until you answer. To answer: tell me in chat
 
 | # | Question | Default in use |
 |---|----------|----------------|
-| Q3 | Tuning thresholds (flash rates now settled in Q27): 150 m "at station" (capped at ⅓ of short segments), 5 s "slow CTA" note, 10 s request timeout. Any to change after seeing it live? | As listed. |
-| Q5 | What is your key's daily API limit? **You: 100k/day.** Let's discuss the refresh rate (current 30 s) and what we can raise it to; see chat. | Proposal in chat: 15 s refresh. |
-| Q23 | Station popups wait 250 ms of hovering before asking for arrivals, and the server allows at most 8 quick / 20 per minute arrivals calls overall (a "Busy, try again" note shows beyond that). Protects your daily CTA limit. OK? **You: revisit with the 100k/day limit.** | Proposal in chat. |
-| Q32 | Map v2 lines are at .62 opacity (v1 was .42). Too strong next to the train dots? (map agent) | Keep .62; drop to .55 if dots don't pop. |
-| Q33 | "Merchandise Mart" is shortened to "Merch. Mart" on v2 to fit. OK? (map agent) | Yes. |
-| Q34 | The lake area on the right of v2 is empty. Put a small legend there later (stopped / moving / delayed / closed)? (map agent) | Leave empty for now. |
-| Q37 | (from Q25) The ESP32-C5 is RISC-V, but the required embedded build check (CLAUDE.md) targets ARM Cortex-M (thumbv7em). **You: explain what compiling to RISC-V needs.** Tried it 2026-12-21: core builds for riscv32imac-unknown-none-elf with no code changes (explained in chat). Add it to the checks (edits CLAUDE.md and rust-toolchain.toml)? | Check both until the board is chosen for sure. |
+| — | None open. | — |
 
 ## CLOSED QUESTIONS
 
@@ -60,6 +54,13 @@ Questions are never deleted: once answered they move here with the answer.
 | Q35 | (from Q6) What counts as a "long-term" closure, drawn faded rather than ✕? | yes, 30+ days should be long term → To do: alerts with no end date or lasting 30+ days (plus State/Lake) draw the station faded. | 2026-12-21 |
 | Q36 | (from Q2) How should a station with an unclear service alert look (CTA says something's wrong there, but not what)? | yes, a small faint amber ring, so that the user isnt distracted by it as it is an uclear error, text in popup. → To do: faint amber ring + alert text in popup. | 2026-12-21 |
 | Q38 | (from Q7/Q26) PCB LEDs: two per station and two per segment, one per direction. At transfer stations (e.g. Clark/Lake, 6 lines) is it one LED pair for the whole station or a pair per line? And single-colour or RGB (line colour)? | for now i will plan for RGB, and will need a driver for that as well, but lets put that on the roadmap file, in a section that is titled - 'TRANSFERING TO HARDWARE' → Done: section added to housekeeping/ROADMAP.md. | 2026-12-21 |
+| Q3 | Tuning thresholds (flash rates now settled in Q27): 150 m "at station" (capped at ⅓ of short segments), 5 s "slow CTA" note, 10 s request timeout. Any to change after seeing it live? | fine for now | 2026-12-21 |
+| Q5 | What is your key's daily API limit? **You: 100k/day.** Let's discuss the refresh rate (current 30 s) and what we can raise it to; see chat. | this is fine for now. → To do: positions refresh 30 s → 15 s. | 2026-12-21 |
+| Q23 | Station popups wait 250 ms of hovering before asking for arrivals, and the server allows at most 8 quick / 20 per minute arrivals calls overall (a "Busy, try again" note shows beyond that). Protects your daily CTA limit. OK? **You: revisit with the 100k/day limit.** | this is fine for now. → To do: arrivals limit 20/min burst 8 → 60/min burst 12; keep the 250 ms hover delay. | 2026-12-21 |
+| Q32 | Map v2 lines are at .62 opacity (v1 was .42). Too strong next to the train dots? (map agent) | see my note 2, lets try those changes → To do: wider tracks, bigger train dots clearly bolder than the tracks (map v3). | 2026-12-21 |
+| Q33 | "Merchandise Mart" is shortened to "Merch. Mart" on v2 to fit. OK? (map agent) | i like it | 2026-12-21 |
+| Q34 | The lake area on the right of v2 is empty. Put a small legend there later (stopped / moving / delayed / closed)? (map agent) | lets incorporate it very basically for now → To do: small, basic legend in the lake area (stopped / moving / closed / alert). | 2026-12-21 |
+| Q37 | (from Q25) The ESP32-C5 is RISC-V, but the required embedded build check (CLAUDE.md) targets ARM Cortex-M (thumbv7em). **You: explain what compiling to RISC-V needs.** Tried it 2026-12-21: core builds for riscv32imac-unknown-none-elf with no code changes (explained in chat). Add it to the checks (edits CLAUDE.md and rust-toolchain.toml)? | yes → Done: riscv32imac-unknown-none-elf added to CLAUDE.md checks, rust-toolchain.toml, pre-commit hook, TESTING.md, README, howto, reviewer agent. | 2026-12-21 |
 
 ## Decisions made (and why)
 

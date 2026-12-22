@@ -101,6 +101,7 @@ and when it last got good data.
 cargo test                                            # all tests (fake CTA data, no network, no key)
 cargo clippy --all-targets -- -D warnings
 cargo build -p cta-core --target thumbv7em-none-eabihf   # core still builds for the microcontroller
+cargo build -p cta-core --target riscv32imac-unknown-none-elf  # ...and for the ESP32-C5
 python3 tools/build_map.py --version 2                # after changing the map layout → artifacts/map_v2.svg
 ```
 
