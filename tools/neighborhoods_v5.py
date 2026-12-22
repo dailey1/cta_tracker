@@ -77,7 +77,7 @@ NEIGHBORHOODS = [
     dict(name="Forest\nPark", near="Forest Park|Blue", dx=-90, dy=72, size=16),
     dict(name="Cicero", near="54th/Cermak|Pink", dx=-10, dy=72, size=16),
     dict(name="Little\nVillage", near="Central Park|Pink", dx=10, dy=62, size=16),
-    dict(name="Pilsen", near="18th|Pink", dx=35, dy=27, size=13, spacing=1.6),
+    dict(name="Pilsen", near="18th|Pink", dx=32, dy=27, size=13, spacing=1.6),
     # ---- south: Orange, Red, Green --------------------------------------
     dict(name="Bridgeport", near="Halsted|Org", dx=-25, dy=74, size=16),
     dict(name="Bronzeville", near="47th|G", dx=98, dy=-27, size=12, spacing=1),

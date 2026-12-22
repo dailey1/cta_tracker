@@ -40,8 +40,9 @@ def _lm(slug, label, kind, near, dx, dy, size, label_side, note, priority=1):
 
 LANDMARKS = [
     # ---- Loop and downtown -------------------------------------------------
-    _lm("willis-tower", "Willis Tower", "tower", "Quincy/Wells|Pink", -16, 26, 13, "left",
-        "Wacker & Adams: 1 block west of Quincy/Wells, east of the river. Between the Loop and the river."),
+    _lm("sears-tower", "Sears Tower", "tower", "Quincy/Wells|Pink", -15, -25, 13, "left",
+        "Sears (Willis) Tower, Wacker & Adams: 1 block west of Quincy/Wells, east of the river, "
+        "between the Loop and the river (owner: call it Sears Tower)."),
     _lm("millennium-park", "Millennium Park", "bean", "Washington/Wabash|G", 42, 22, 12, "right",
         "Cloud Gate: 1 block east of Washington/Wabash, Michigan Ave between Randolph and Monroe."),
     _lm("art-institute", "Art Institute", "museum", "Adams/Wabash|G", 40, 18, 12, "right",
@@ -125,11 +126,11 @@ COVERAGE = {
     "Red": ["loyola", "uptown-theatres", "wrigley-field", "montrose-beach", "lincoln-park-zoo", "hancock", "chinatown",
             "rate-field"],
     "Blue (O'Hare)": ["logan-square"],
-    "Blue (Forest Park)": ["uic", "willis-tower"],
-    "Brn": ["north-park-univ", "depaul", "willis-tower"],
+    "Blue (Forest Park)": ["uic", "sears-tower"],
+    "Brn": ["north-park-univ", "depaul", "sears-tower"],
     "G (Lake St)": ["wright-home", "garfield-conservatory", "united-center", "millennium-park"],
     "G (south)": ["buckingham-fountain", "field-museum", "shedd-aquarium", "adler-planetarium", "soldier-field", "iit", "uchicago", "msi"],
-    "Org": ["field-museum", "art-institute", "willis-tower"],
+    "Org": ["field-museum", "art-institute", "sears-tower"],
     "Pink": ["douglass-park", "mexican-art", "united-center"],
     "P (Evanston)": ["bahai-temple", "northwestern"],
     "P": ["depaul", "bahai-temple", "northwestern"],

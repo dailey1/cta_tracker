@@ -86,9 +86,9 @@ def _stub_icon(L, kind, x, y, s):
             f'stroke="{ink}" stroke-width="{f(sw)}"/>')
 
 
-def icon_svg(L, kind, x, y, s):
+def icon_svg(L, kind, x, y, s, ink=None):
     if icons is not None:
-        return icons.icon(kind, x, y, s, L.LM_INK)
+        return icons.icon(kind, x, y, s, ink or L.LM_INK)
     return _stub_icon(L, kind, x, y, s)
 
 
@@ -673,7 +673,7 @@ class Deco5:
         p = self.pier
         o.append('<g id="lm-navy-pier" data-name="Navy Pier">')
         o += shapes("navy-pier", p)
-        o.append(f'<g id="lm-navy-pier-ferris-wheel">{icon_svg(L, "ferris_wheel", p["fx"], p["fy"], p["fs"])}</g>')
+        o.append(f'<g id="lm-navy-pier-ferris-wheel">{icon_svg(L, "ferris_wheel", p["fx"], p["fy"], p["fs"], L.FERRIS.get("ink"))}</g>')
         o.append(self._label(p["lx"], p["ly"], p["la"], 0, ["Navy Pier"], L.LM_LABEL))
         o.append("</g>")
         c, hb = self.campus, L.BURNHAM_HARBOR

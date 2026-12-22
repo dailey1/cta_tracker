@@ -4,9 +4,9 @@
 <rect id="land" x="-5021" y="-4577" width="9567" height="8979" fill="#F6F4EF"/>
 <g id="water">
 <path d="M40 -2940L40 -390Q40 -330 61.86 -274.13L66.92 -261.21Q85 -215 122.5 -182.5L127.44 -178.22Q160 -150 200 -134L200 -134Q240 -118 243.26 -75.04L247.82 -15.07Q252 40 257 95L257 95Q262 150 278.23 202.79L327.37 362.65Q345 420 346.98 479.97L428.02 2940.03Q430 3000 490 3000L5940 3000Q6000 3000 6000 2940L6000 -2940Q6000 -3000 5940 -3000L100 -3000Q40 -3000 40 -2940Z" fill="#81A9C9"/>
-<path d="M262 -109L-138 -109" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-138 -109L-143 -129.5Q-148 -150 -157.35 -168.92L-172.28 -199.14Q-190 -235 -211.36 -268.82L-228.64 -296.18Q-250 -330 -258.16 -369.16L-266.84 -410.84Q-275 -450 -275.24 -490L-290 -3000" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-138 -109L-138 135.6Q-138 170 -156.5 199L-156.5 199Q-175 228 -204.75 245.27L-295.41 297.91Q-330 318 -369.37 325.05L-480.63 344.95Q-520 352 -560 352.45L-3000 380" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 -109L-143 -109" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-143 -109L-146.5 -129.5Q-150 -150 -158.86 -168.82L-172.97 -198.81Q-190 -235 -211.36 -268.82L-228.64 -296.18Q-250 -330 -258.16 -369.16L-266.84 -410.84Q-275 -450 -275.24 -490L-290 -3000" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-143 -109L-143 136.13Q-143 170 -160.5 199L-160.5 199Q-178 228 -207.15 245.26L-295.58 297.62Q-330 318 -369.37 325.05L-480.63 344.95Q-520 352 -560 352.45L-3000 380" fill="none" stroke="#81A9C9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g id="neighborhoods" pointer-events="none" font-size="18" font-family="'Avenir Next', Futura, 'Trebuchet MS', sans-serif" font-weight="800" fill="#3E4C59" fill-opacity="0.11" letter-spacing="2.4" text-anchor="middle">
 <text x="-348.8" y="-527.52">SKOKIE</text>
@@ -30,7 +30,7 @@
 <text x="-828.8" y="189.76" font-size="16"><tspan x="-828.8">FOREST</tspan><tspan x="-828.8" dy="16">PARK</tspan></text>
 <text x="-648.8" y="287.76" font-size="16">CICERO</text>
 <text x="-448.8" y="269.76" font-size="16"><tspan x="-448.8">LITTLE</tspan><tspan x="-448.8" dy="16">VILLAGE</tspan></text>
-<text x="-214.2" y="217.68" font-size="13" letter-spacing="1.6">PILSEN</text>
+<text x="-217.2" y="217.68" font-size="13" letter-spacing="1.6">PILSEN</text>
 <text x="-63.8" y="245.76" font-size="16">BRIDGEPORT</text>
 <text x="220.5" y="213.32" font-size="12" letter-spacing="1">BRONZEVILLE</text>
 <text x="-113.8" y="340.4" font-size="15">ENGLEWOOD</text>
@@ -71,8 +71,8 @@
 <path id="lm-navy-pier-polk-bros-park" d="M219.56 -119.3L217.11 -121.4L214.66 -123.5L211.68 -125.6L208.38 -127.7L204.95 -129.8L200.48 -131.9L196 -134L191.05 -136.1L186.1 -138.2L181.66 -140.3L177.23 -142.4L173.16 -144.5L169.17 -146.6L165.36 -148.7L161.74 -150.8L158.13 -152.9L154.81 -155L242 -155L242 -122.3L241.97 -121.73L241.88 -121.22L241.73 -120.77L241.52 -120.38L241.25 -120.05L240.92 -119.78L240.53 -119.57L240.08 -119.42L239.57 -119.33L239 -119.3Z" fill="#F6F4EF"/>
 <path id="lm-navy-pier-olive-park" d="M163.12 -150L159.68 -152L156.38 -154L153.25 -156L150.12 -158L148.63 -159L148.37 -159.2L148.17 -159.39L148.02 -159.58L147.95 -159.76L147.93 -159.94L147.97 -160.11L148.08 -160.27L148.25 -160.44L148.48 -160.59L148.78 -160.74L221.45 -193.92L222.37 -194.32L223.29 -194.67L224.22 -194.98L225.16 -195.25L226.11 -195.48L227.07 -195.67L228.04 -195.81L229.02 -195.92L230 -195.98L231 -196L295 -196L295.95 -195.95L296.8 -195.8L297.55 -195.55L298.2 -195.2L298.75 -194.75L299.2 -194.2L299.55 -193.55L299.8 -192.8L299.95 -191.95L300 -191L300 -156L299.97 -155.43L299.88 -154.92L299.73 -154.47L299.52 -154.08L299.25 -153.75L298.92 -153.48L298.53 -153.27L298.08 -153.12L297.57 -153.03L297 -153L242 -153L242 -150Z" fill="#F6F4EF"/>
 </g>
-<g id="lm-navy-pier-ferris-wheel"><g transform="translate(226 -134) scale(26)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.072" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><circle cx="0" cy="-0.1" r="0.38" fill="none"/><path d="M-.27 .5L0 -0.1L.27 .5M-.36 .5H.36" fill="none"/><circle cx="0" cy="-0.1" r="0.07" stroke="none"/><path d="M-0.38 -0.1L0.38 -0.1M-0.269 -0.369L0.269 0.169M0 -0.48L0 0.28M0.269 -0.369L-0.269 0.169" stroke-width="0.043" fill="none"/><circle cx="0.351" cy="0.045" r="0.055" stroke="none"/><circle cx="0.145" cy="0.251" r="0.055" stroke="none"/><circle cx="-0.145" cy="0.251" r="0.055" stroke="none"/><circle cx="-0.351" cy="0.045" r="0.055" stroke="none"/><circle cx="-0.351" cy="-0.245" r="0.055" stroke="none"/><circle cx="-0.145" cy="-0.451" r="0.055" stroke="none"/><circle cx="0.145" cy="-0.451" r="0.055" stroke="none"/><circle cx="0.351" cy="-0.245" r="0.055" stroke="none"/></g></g>
-<text x="350" y="-129" text-anchor="middle" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Navy Pier</text>
+<g id="lm-navy-pier-ferris-wheel"><g transform="translate(332 -134) scale(26)" fill="#5A564F" stroke="#5A564F" stroke-width="0.072" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><circle cx="0" cy="-0.1" r="0.38" fill="none"/><path d="M-.27 .5L0 -0.1L.27 .5M-.36 .5H.36" fill="none"/><circle cx="0" cy="-0.1" r="0.07" stroke="none"/><path d="M-0.38 -0.1L0.38 -0.1M-0.269 -0.369L0.269 0.169M0 -0.48L0 0.28M0.269 -0.369L-0.269 0.169" stroke-width="0.043" fill="none"/><circle cx="0.351" cy="0.045" r="0.055" stroke="none"/><circle cx="0.145" cy="0.251" r="0.055" stroke="none"/><circle cx="-0.145" cy="0.251" r="0.055" stroke="none"/><circle cx="-0.351" cy="0.045" r="0.055" stroke="none"/><circle cx="-0.351" cy="-0.245" r="0.055" stroke="none"/><circle cx="-0.145" cy="-0.451" r="0.055" stroke="none"/><circle cx="0.145" cy="-0.451" r="0.055" stroke="none"/><circle cx="0.351" cy="-0.245" r="0.055" stroke="none"/></g></g>
+<text x="377" y="-129" text-anchor="middle" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Navy Pier</text>
 </g>
 <g id="lm-museum-campus" data-name="Museum Campus">
 <g id="lm-museum-campus-land">
@@ -87,9 +87,9 @@
 </g>
 <text id="lm-burnham-harbor" data-name="Burnham Harbor" x="303" y="186" text-anchor="middle" font-size="7.5" fill="#3B6A91" fill-opacity="0.8" letter-spacing="1.6">BURNHAM<tspan x="303" dy="9.38">HARBOR</tspan></text>
 </g>
-<g id="lm-willis-tower" data-name="Willis Tower">
-<g transform="translate(-156 51) scale(20.8)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.077" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.27 .5V-.12H-.13V-.3H.13V0H.27V.5Z" fill-opacity="0.3"/><path d="M-.06 -.3V-.5M.06 -.3V-.5M-.27 .2H.27" fill="none"/></g>
-<text x="-164.91" y="54.5" text-anchor="end" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Willis Tower</text>
+<g id="lm-sears-tower" data-name="Sears Tower">
+<g transform="translate(-125 0) scale(20.8)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.077" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.27 .5V-.12H-.13V-.3H.13V0H.27V.5Z" fill-opacity="0.3"/><path d="M-.06 -.3V-.5M.06 -.3V-.5M-.27 .2H.27" fill="none"/></g>
+<text x="-133.91" y="3.5" text-anchor="end" font-size="10" font-weight="400" fill="#67635B" letter-spacing="0.3">Sears Tower</text>
 </g>
 <g id="lm-millennium-park" data-name="Millennium Park">
 <g transform="translate(164 -3) scale(19.2)" fill="#6E6A62" stroke="#6E6A62" stroke-width="0.078" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"><path d="M-.4 .3C-.56 .1 -.46 -.3 0 -.3C.46 -.3 .56 .1 .4 .3C.3 .3 .26 .04 0 .04C-.26 .04 -.3 .3 -.4 .3Z" fill-opacity="0.3"/></g>

@@ -956,3 +956,19 @@ unchanged), landmark and neighbourhood checks.
 lakefront fills must be land colour); still 133.
 **Checked:** 133 tests, clippy, both embedded builds, strict v5 build,
 landmark and neighbourhood checks.
+
+## Map revision: Ferris wheel out on the pier; Sears Tower on the right bank
+
+- Ferris wheel moved out along the pier next to "Navy Pier" (x 332, label
+  centred at 377); it overhangs the water a little (owner: fine) and is
+  drawn darker (#5A564F, optional per-icon ink in mapdeco_v5.icon_svg).
+- "Willis Tower" renamed "Sears Tower" (owner); slug `sears-tower`.
+  Now on the east bank, between the river and the Loop's Wells St side,
+  between Washington/Wells and Quincy/Wells (Wacker & Adams), label left.
+- River: v5 overrides v3's RIVER with the confluence and South Branch 5 units
+  further west (centre -143, was -138) to make room; still clear of Clinton
+  (Green, Blue) and Grand (Blue). Pilsen nudged 3 units west to keep its gap.
+  Station geometry and core tables unchanged.
+
+**Checked:** 133 tests, clippy, both embedded builds, strict v5 build (v1-v4
+unchanged), landmark and neighbourhood checks.

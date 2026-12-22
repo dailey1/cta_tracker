@@ -41,6 +41,18 @@ SUBTITLE_TEXT = "THE LOOP"
 SUBTITLE_PLAIN = "THE LOOP"
 TAGLINE = (34, 92, 9, "LIVE TRAIN MAP", "LIVE TRAIN MAP")
 
+# ---- River ------------------------------------------------------------------
+# v3's river with the confluence and the South Branch 5 units further west
+# (centre -143, was -138), so the Sears Tower fits on the east bank between
+# the river and the Loop's Wells St side, as in life. Still clear of Clinton
+# (Green, Blue) and Grand (Blue), which stand west of the river.
+_RX = -143
+RIVER = [
+    [(262, RIV_Y), (_RX, RIV_Y)],
+    [(_RX, RIV_Y), (-150, -150), (-190, -235), (-250, -330), (-275, -450), (-290, -3000)],
+    [(_RX, RIV_Y), (_RX, 170), (-178, 228), (-330, 318), (-520, 352), (-3000, 380)],
+]
+
 # ---- Line names (owner: Yellow and Orange off the water, Brown clear of
 # Montrose (Blue)). (line, x, y, anchor); checked against water and labels.
 _LN = {("Blue", "middle"): ("Blue", -845, -388, "middle"),   # east of O'Hare's south runways
@@ -77,7 +89,6 @@ LM_DROP = {"north-park-univ", "buckingham-fountain", "montrose-beach",
 LM_ADJUST = {
     "adler-planetarium": dict(dx=240, dy=11, within=250, label_side="right", label_gap=8,
                               label="Adler\nPlanetarium"),  # on the causeway's round point (Northerly Island)
-    "willis-tower": dict(dx=-46),                       # west of the river: no room between it and the Loop
     "hancock": dict(dx=94, dy=-8, label_side="below"),  # clear of the Clark/Division label
     "soldier-field": dict(dx=129, dy=56, within=150, label_side="below", label="Soldier\nField"),  # mainland, south of the causeway, by Burnham Harbor
     "wrigley-field": dict(dx=60, dy=3, label="Wrigley\nField"),
@@ -118,8 +129,10 @@ PIER_HEAD = (26, 32)         # wider east end: length, width
 PIER_R = 3                   # corner rounding (the head's east end is round)
 PIER_BASE = (242, -155, -119.3)  # pier root + Polk Bros Park: east x (the slip's west end), north y, south y
 OLIVE_PARK = dict(sw_y=-160, nw=(226, -196), ne_x=300, s_y=-153)   # slip: y -153..-143, x 242..300
-FERRIS = dict(x=226, y=-134, size=26)    # on the broad pier root (wheel box centred here); diameter
-PIER_LABEL_X = 350           # "Navy Pier" centred here, on the pier
+# Owner: the wheel stands out on the pier, by its name; it may overhang the
+# water a little (the pier is thinner than the wheel), drawn darker to read on blue.
+FERRIS = dict(x=332, y=-134, size=26, ink="#5A564F")   # wheel box centred here
+PIER_LABEL_X = 377           # "Navy Pier" centred here, on the pier east of the wheel
 
 # Museum Campus: Shedd stays on the mainland; a causeway (Solidarity Dr) runs
 # east to the Adler Planetarium's round point; Northerly Island, one stretch
