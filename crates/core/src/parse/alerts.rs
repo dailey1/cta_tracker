@@ -60,13 +60,33 @@ struct RawAlert {
     major_alert: Loose,
     event_start: Loose,
     event_end: Loose,
-    impacted_service: Impacted,
+    impacted_service: AnyImpacted,
 }
 
 #[derive(Deserialize, Default)]
 #[serde(rename_all = "PascalCase", default)]
 struct Impacted {
     service: OneOrMany<RawService>,
+}
+
+/// `ImpactedService` as an object, or anything else (string, null, array):
+/// an odd shape loses that alert's station list, never the whole response.
+#[derive(Default)]
+struct AnyImpacted(Impacted);
+
+impl<'de> Deserialize<'de> for AnyImpacted {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum Shape {
+            Obj(Impacted),
+            Other(serde::de::IgnoredAny),
+        }
+        Ok(match Shape::deserialize(d)? {
+            Shape::Obj(i) => AnyImpacted(i),
+            Shape::Other(_) => AnyImpacted::default(),
+        })
+    }
 }
 
 #[derive(Deserialize, Default)]
@@ -87,7 +107,7 @@ pub fn parse_alerts(body: &[u8]) -> Result<Alerts, ErrorClass> {
         .map(|a| {
             let mut lines = Vec::new();
             let mut stations = Vec::new();
-            for s in &a.impacted_service.service.0 {
+            for s in &a.impacted_service.0.service.0 {
                 match s.service_type.str() {
                     "R" => {
                         if let Some(l) = LineId::from_route(s.service_id.str())

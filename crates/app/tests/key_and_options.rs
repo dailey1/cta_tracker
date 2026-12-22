@@ -46,3 +46,10 @@ fn options() {
     assert!(Options::parse(["--port"].map(String::from)).is_err());
     assert!(Options::parse(["--wat"].map(String::from)).is_err());
 }
+
+#[test]
+fn allow_host_option_repeats() {
+    let o = cta_app::config::Options::parse(["--allow-host", "trainpi.local", "--allow-host", "trains.lan"].map(String::from)).unwrap();
+    assert_eq!(o.allow_hosts, vec!["trainpi.local".to_string(), "trains.lan".to_string()]);
+    assert!(cta_app::config::Options::parse(["--allow-host".to_string()]).is_err());
+}

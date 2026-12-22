@@ -56,8 +56,11 @@ impl CtaHttp {
             .connect_timeout(Duration::from_secs(5))
             .timeout(Duration::from_millis(u64::from(TIMEOUT_MS)))
             .user_agent("cta-l-tracker/0.1")
+            // Never follow redirects: the key would be re-sent to wherever the
+            // redirect points, and redirect handling logs full URLs.
+            .redirect(reqwest::redirect::Policy::none())
             .build()
-            .unwrap_or_else(|_| reqwest::Client::new());
+            .expect("HTTP client must build (TLS backend available)");
         CtaHttp { client, key, base_override }
     }
 

@@ -22,7 +22,8 @@ can reuse it. `app` only moves bytes and draws the web page.
   visible tab asks, and caches each answer.
 - **Times** are always shown in Central time (America/Chicago), whatever
   timezone the viewer's computer is in.
-- **No arrival history** is recorded or shown.
+- **No arrival history** is recorded or shown (default in use; reopened as
+  questions.md Q22, since an earlier answer asked for "last 3").
 
 # Architecture split
 - **core (no_std + alloc).** Everything reusable by future firmware:
@@ -72,8 +73,11 @@ can reuse it. `app` only moves bytes and draws the web page.
       next station.
 - [ ] An in-transit dot flashes. Its period, computed in core, shrinks
       steadily from 2000 ms at fraction 0 to 500 ms at fraction 1.
-- [ ] Direction/lane is derived from the API's `trDr` field, and covered by
-      tests for each line, including the Loop.
+- [ ] Direction/lane is derived from the train's position and heading
+      relative to the line's geometry (`trDr` proved inconsistent between
+      lines; see ROADMAP [changed] and questions.md Q21), and covered by tests
+      for each line, including the Loop. The map's lane paths run in the
+      direction of travel on the right-hand side (contract test).
 - [ ] A train with `isDly=1` has a ring around its dot.
 - [ ] A line with no trains (e.g. overnight) just shows no dots. That is not
       an error, and no banner appears.

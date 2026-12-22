@@ -122,3 +122,39 @@ fn http_client_logs_stay_pinned_to_warn() {
         assert!(tracing::enabled!(target: "cta_app", tracing::Level::DEBUG));
     });
 }
+
+#[test]
+fn log_pin_survives_sub_target_and_span_directives() {
+    for env in [
+        "reqwest::connect=trace",
+        "hyper_util::client=trace",
+        "info,reqwest::async_impl::client=trace,hyper::proto::h1=trace",
+        "[request]=trace",
+        "reqwest[conn]=trace",
+        "h2::codec=trace,rustls::client=debug",
+    ] {
+        let sub = tracing_subscriber::fmt().with_env_filter(cta_app::logging::filter(Some(env))).finish();
+        tracing::subscriber::with_default(sub, || {
+            use tracing::Level;
+            assert!(!tracing::enabled!(target: "reqwest", Level::DEBUG), "{env}");
+            assert!(!tracing::enabled!(target: "reqwest::connect", Level::DEBUG), "{env}");
+            assert!(!tracing::enabled!(target: "reqwest::async_impl::client", Level::TRACE), "{env}");
+            assert!(!tracing::enabled!(target: "hyper_util::client", Level::DEBUG), "{env}");
+            assert!(!tracing::enabled!(target: "hyper::proto::h1", Level::TRACE), "{env}");
+            assert!(!tracing::enabled!(target: "h2::codec", Level::DEBUG), "{env}");
+            assert!(!tracing::enabled!(target: "rustls::client", Level::DEBUG), "{env}");
+            assert!(tracing::enabled!(target: "reqwest::connect", Level::WARN), "{env}: warnings still shown");
+        });
+    }
+    assert_eq!(cta_app::logging::sanitize("debug,reqwest::connect=trace,cta_app=trace"), "debug,cta_app=trace");
+}
+
+#[tokio::test]
+async fn redirects_are_not_followed() {
+    use cta_app::transport::{Fetched, Transport};
+    let (base, seen) = fake_cta(302, "").await;
+    let t = CtaHttp::with_base(key(), Some(base));
+    let r = t.fetch(&cta_core::request::positions()).await;
+    assert!(matches!(r.0, Fetched::Response { status: 302, .. }), "redirect surfaced, not followed");
+    assert_eq!(seen.lock().unwrap().len(), 1, "only one request made");
+}

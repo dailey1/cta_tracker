@@ -39,3 +39,14 @@ fn past_arrivals_are_dropped() {
     assert_eq!(v.next.len(), 1);
     assert_eq!(v.next[0].line, LineId::Brn);
 }
+
+#[test]
+fn unreliable_predictions_are_not_shown() {
+    let body = String::from_utf8(fixture("arrivals_normal.json")).unwrap();
+    // Flag every prediction as faulty: nothing should be listed.
+    let flagged = body.replace("\"isFlt\": \"0\"", "\"isFlt\": \"1\"");
+    assert_ne!(flagged, body, "fixture must carry isFlt flags");
+    let a = parse_arrivals(flagged.as_bytes()).unwrap();
+    let id = a.list[0].station;
+    assert!(build_arrivals_view(&a, id).next.is_empty());
+}

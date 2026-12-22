@@ -86,8 +86,17 @@ pub const ALERTS_ONE_CLOSURE: &str = r#"{"CTAAlerts":{"TimeStamp":"20261221 14:0
   "MajorAlert":"0","EventStart":"20261221 13:00","EventEnd":null,"ImpactedService":{"Service":[
    {"ServiceType":"R","ServiceId":"Red"},{"ServiceType":"T","ServiceId":"41190"}]}}]}}"#;
 
+/// GET as a browser would send it (with a Host header).
 pub async fn get(app: &Router, uri: &str) -> (StatusCode, String, axum::http::HeaderMap) {
-    let resp = app.clone().oneshot(Request::get(uri).body(Body::empty()).unwrap()).await.unwrap();
+    get_host(app, uri, Some("127.0.0.1:8080")).await
+}
+
+pub async fn get_host(app: &Router, uri: &str, host: Option<&str>) -> (StatusCode, String, axum::http::HeaderMap) {
+    let mut req = Request::get(uri);
+    if let Some(h) = host {
+        req = req.header("host", h);
+    }
+    let resp = app.clone().oneshot(req.body(Body::empty()).unwrap()).await.unwrap();
     let status = resp.status();
     let headers = resp.headers().clone();
     let body = resp.into_body().collect().await.unwrap().to_bytes();

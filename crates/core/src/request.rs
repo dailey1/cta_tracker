@@ -100,7 +100,8 @@ pub fn alerts() -> RequestSpec {
         host: Host::Alerts,
         path: "/api/1.0/alerts.aspx",
         params: vec![
-            ("routeid", all_routes()),
+            // Purple Line Express alerts use their own route id.
+            ("routeid", all_routes() + ",Pexp"),
             ("activeonly", "true".to_string()),
             ("outputType", "JSON".to_string()),
         ],

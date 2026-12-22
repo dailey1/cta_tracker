@@ -148,3 +148,22 @@ fn alerts_error_code() {
     let body = br#"{"CTAAlerts":{"TimeStamp":"20261221 14:05","ErrorCode":"50","ErrorMessage":"Bad request"}}"#;
     assert_eq!(parse_alerts(body), Err(ErrorClass::Cta(50)));
 }
+
+#[test]
+fn alerts_with_odd_impacted_service_keep_the_rest() {
+    let body = br#"{"CTAAlerts":{"TimeStamp":"20261221 14:05","ErrorCode":"0","Alert":[
+      {"AlertId":"1","Headline":"A","Impact":"Delays","ImpactedService":"none"},
+      {"AlertId":"2","Headline":"B","Impact":"Delays","ImpactedService":null},
+      {"AlertId":"3","Headline":"C","Impact":"Delays","ImpactedService":{"Service":{"ServiceType":"R","ServiceId":"Red"}}}]}}"#;
+    let a = cta_core::parse::alerts::parse_alerts(body).expect("one odd alert must not sink the response");
+    assert_eq!(a.list.len(), 3);
+    assert!(a.list[0].lines.is_empty() && a.list[1].lines.is_empty());
+    assert_eq!(a.list[2].lines, vec![cta_core::ids::LineId::Red]);
+}
+
+#[test]
+fn alerts_request_includes_purple_express() {
+    let spec = cta_core::request::alerts();
+    let routes = &spec.params.iter().find(|(k, _)| *k == "routeid").unwrap().1;
+    assert!(routes.split(',').any(|r| r == "Pexp"), "{routes}");
+}

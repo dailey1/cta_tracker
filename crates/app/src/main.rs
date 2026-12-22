@@ -24,7 +24,7 @@ async fn main() {
             std::process::exit(1);
         }
     };
-    let state = AppState::new(Arc::new(CtaHttp::new(key)));
+    let state = AppState::with_hosts(Arc::new(CtaHttp::new(key)), opts.allow_hosts.clone());
     let addr = opts.addr();
     let listener = match tokio::net::TcpListener::bind(addr).await {
         Ok(l) => l,

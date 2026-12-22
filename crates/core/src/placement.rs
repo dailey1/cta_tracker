@@ -8,7 +8,7 @@
 //! the Loop included.
 use serde::Serialize;
 
-use crate::config::AT_STATION_M;
+use crate::config::{AT_STATION_M, AT_STATION_MAX_SHARE};
 use crate::geo::{bearing_deg, bearing_diff, dist_m, point_segment, LatLon};
 use crate::ids::{MapId, SegmentId};
 use crate::network::{segments_at, serves, station, SegmentInfo};
@@ -103,7 +103,8 @@ pub fn place(t: &Train) -> Result<TrainPlacement, PlaceError> {
     };
 
     let d_next = dist_m(p, next_pos);
-    let near_next = d_next <= AT_STATION_M;
+    // Generous first check (any adjoining segment); refined per segment below.
+    let near_next = d_next <= AT_STATION_M && !is_bypassed(next);
     // Near the station every adjoining segment is "close", so let the heading
     // decide which way the train is arriving from; otherwise use geometry.
     let best = segments_at(t.line, next).filter_map(candidate).min_by(|x, y| {
@@ -118,14 +119,26 @@ pub fn place(t: &Train) -> Result<TrainPlacement, PlaceError> {
     };
     let lane = Lane::travelling(c.seg, c.prev);
 
-    if near_next {
+    let len = dist_m(c.prev_pos, next_pos).max(1.0);
+    // On short segments (the Loop is ~250-400 m) a fixed radius would leave
+    // no in-transit stretch at all: cap it at a third of the segment.
+    let radius = AT_STATION_M.min(len * AT_STATION_MAX_SHARE);
+    if d_next <= radius && !is_bypassed(next) {
         return Ok(TrainPlacement::AtStation { station: next, segment: c.seg, lane });
     }
-    if dist_m(p, c.prev_pos) <= AT_STATION_M {
+    if dist_m(p, c.prev_pos) <= radius && !is_bypassed(c.prev) {
         // CTA switches nextSta as a train departs, so it's still at `prev`.
         return Ok(TrainPlacement::AtStation { station: c.prev, segment: c.seg, lane });
     }
-    let len = dist_m(c.prev_pos, next_pos).max(1.0);
-    let fraction = (1.0 - d_next / len).clamp(0.0, 1.0);
+    // Progress along the segment: projection onto prev→next (robust to
+    // off-track GPS near either end), falling back to straight-line distance.
+    let (_, t_proj) = point_segment(p, c.prev_pos, next_pos);
+    let fraction = if t_proj.is_finite() { t_proj } else { 1.0 - d_next / len }.clamp(0.0, 1.0);
     Ok(TrainPlacement::InTransit { segment: c.seg, fraction, lane })
+}
+
+/// Stations trains pass without stopping (long-term closures): a train is
+/// never drawn as stopped there.
+fn is_bypassed(m: MapId) -> bool {
+    crate::status::LONG_TERM_CLOSED.iter().any(|(c, _)| *c == m)
 }

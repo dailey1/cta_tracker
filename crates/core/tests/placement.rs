@@ -224,3 +224,61 @@ fn snapshot_of_empty_positions_is_fine() {
 fn serde_json_value<T: serde::Serialize>(v: &T) -> serde_json::Value {
     serde_json::to_value(v).expect("serialize")
 }
+
+const WASH_WABASH: MapId = MapId(41700);
+const ADAMS_WABASH: MapId = MapId(40680);
+const WASH_WELLS: MapId = MapId(40730);
+const QUINCY: MapId = MapId(40040);
+
+#[test]
+fn every_loop_line_gets_segment_and_lane_on_each_side() {
+    // (line, from, to): one hop on each side of the Loop, both directions where the line runs both.
+    let hops = [
+        (LineId::Brn, CLARK_LAKE, WASH_WELLS),   // west side, Brown runs counter-clockwise (south on Wells)
+        (LineId::Brn, WASH_WABASH, ADAMS_WABASH),
+        (LineId::Org, ADAMS_WABASH, WASH_WABASH), // east side north
+        (LineId::Org, WASH_WELLS, QUINCY),
+        (LineId::P, QUINCY, WASH_WELLS),
+        (LineId::P, ADAMS_WABASH, WASH_WABASH),
+        (LineId::G, ADAMS_WABASH, WASH_WABASH),
+        (LineId::G, WASH_WABASH, ADAMS_WABASH),
+        (LineId::Pink, WASH_WELLS, CLARK_LAKE),
+    ];
+    for (line, from, to) in hops {
+        let t = train(line, to, Some(between(from, to, 0.5)), heading(from, to));
+        let pl = place(&t).unwrap_or_else(|e| panic!("{line:?} {from:?}->{to:?}: {e:?}"));
+        assert_eq!(pl.segment(), SegmentId::new(line, from, to), "{line:?} {from:?}->{to:?}");
+        let expect = if from.0 < to.0 { Lane::Forward } else { Lane::Reverse };
+        assert_eq!(pl.lane(), expect, "{line:?} {from:?}->{to:?}");
+        assert!(matches!(pl, TrainPlacement::InTransit { .. }), "mid-segment is in transit: {line:?} {pl:?}");
+    }
+}
+
+#[test]
+fn short_loop_segments_still_have_an_in_transit_stretch() {
+    // Clark/Lake → Washington/Wells is ~414 m; 253 m Clark/Lake–State/Lake is shorter still.
+    // With a fixed 150 m radius, the middle ~40% would be the only in-transit part;
+    // the radius is capped at a third of the segment, and fraction keeps moving.
+    let mut last = -1.0;
+    for u in [0.36, 0.45, 0.55, 0.64] {
+        let t = train(LineId::Brn, WASH_WELLS, Some(between(CLARK_LAKE, WASH_WELLS, u)), heading(CLARK_LAKE, WASH_WELLS));
+        match place(&t).unwrap() {
+            TrainPlacement::InTransit { fraction, .. } => {
+                assert!(fraction > last, "fraction must grow: {fraction} after {last}");
+                last = fraction;
+            }
+            other => panic!("u={u}: expected in transit, got {other:?}"),
+        }
+    }
+}
+
+#[test]
+fn trains_are_never_drawn_stopped_at_closed_state_lake() {
+    // Right beside State/Lake, heading on to Washington/Wabash (eastbound on Lake).
+    let t = train(LineId::Brn, WASH_WABASH, Some(between(STATE_LAKE, WASH_WABASH, 0.05)), heading(STATE_LAKE, WASH_WABASH));
+    let pl = place(&t).unwrap();
+    assert!(matches!(pl, TrainPlacement::InTransit { .. }), "passes through, doesn't stop: {pl:?}");
+    // Approaching State/Lake as nextSta.
+    let t = train(LineId::G, STATE_LAKE, Some(between(CLARK_LAKE, STATE_LAKE, 0.97)), heading(CLARK_LAKE, STATE_LAKE));
+    assert!(matches!(place(&t).unwrap(), TrainPlacement::InTransit { .. }));
+}

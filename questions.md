@@ -27,6 +27,16 @@ Enter. Don't press Esc. Your message waits until my current step finishes.
 | Q14 | The map is tall (portrait), like the real CTA diagram, so in a wide browser tab it sits in the middle with space on both sides. Keep it, or make a wider landscape version (Lake St / O'Hare stretched out)? | Keep portrait for v1. Zoom/pan helps. A landscape variant is possible later. |
 | Q15 | Line-name labels ("Red Line" etc.) use the line's colour, faded. Strictly read, the spec says only lines and dots have colour. OK? | Coloured, faded (matches the faded lines). |
 | Q16 | Test fixtures use fake station ids (99xxx) for parsing tests. Placement tests will use real ids from the network. OK? (reviewer) | Yes. |
+| Q17 | Alerts that name no stations (line-wide) only reach the banner if their severity is ≥ 40, CTA marks them major, or they say no service. Otherwise the map would show routine notices all day. OK? | Threshold 40. |
+| Q18 | Closed stations: instead of a separate ring drawn around the station (clumsy around tall transfer capsules like State/Lake), the station marker itself becomes a hollow dashed outline with a small ✕. Same idea, cleaner look. OK? | Dashed outline + ✕. |
+| Q19 | A rejected key (CTA error 101) shows the same full-screen "Connection to the CTA is down" screen, plus a small hint line "check api.key". Want a different screen for setup problems? | Same screen + hint. |
+| Q21 | SPEC said lanes come from CTA's `trDr` field. The code uses the train's position + heading against the map geometry instead (`trDr` means different things on different lines, and the Loop breaks it). I reworded the SPEC criterion to match. OK? (architect + reviewer) | Geometry + heading; SPEC reworded. |
+| Q22 | **Please confirm:** in the interview you first asked for "last 3 / next 3" arrivals in the station popup, then answered "do step 3", which I read as "drop history". The reviewer flagged this as a possible conflict. Want the last 3 departures back? It would need the server to remember recent arrivals (in memory only, lost on restart). | Next 3 only (no history). |
+| Q23 | Station popups wait 250 ms of hovering before asking for arrivals, and the server allows at most 8 quick / 20 per minute arrivals calls overall (a "Busy, try again" note shows beyond that). Protects your daily CTA limit. OK? | 250 ms; 20/min, burst 8. |
+| Q24 | The server now refuses requests whose Host header is an unknown name (protects against DNS-rebinding pages on the LAN). IP addresses and `localhost` always work; a name like `trainpi.local` needs `--allow-host trainpi.local`. OK for the Pi later? | Yes. |
+| Q25 | Which microcontroller (and how much RAM) is the PCB planned around? Core builds for Cortex-M4F today but parses the full JSON in memory (~60 KB body + strings). (architect) | Assume ≥ 512 KB RAM (ESP32-S3 class); defer a streaming parser. |
+| Q26 | For the PCB: LEDs per station, per segment-lane, or both? This decides the occupancy API core should grow. (architect) | Both. |
+| Q20 | The minutes shown in the station popup ("3 min · 14:09") are rounded down from CTA's prediction, so "Due · 17:59" and "1 min · 17:59" can appear together. Round instead? | Round down (matches CTA's own signs). |
 
 ## Decisions made (and why)
 
@@ -54,6 +64,21 @@ Enter. Don't press Esc. Your message waits until my current step finishes.
 - Chicago River drawn in the water colour, as a geographic cue (not in the
   spec, decorative). Easy to remove.
 - Checkpoint tags (`cp-N`) on every milestone commit, for quick rollback.
+- Trains **glide** to their new position at each 30 s update, and fade in and out
+  when they enter or leave service (decorative; respects "reduced motion").
+- A soft **halo** behind at-station dots, so stopped trains read at a glance.
+- **Reset view** button, shown only when zoomed or panned.
+- Hint line on the CTA-down screen for "API key rejected" and "daily limit
+  reached".
+- Station popups list that station's notices (e.g. elevator out of service),
+  because those are most of the CTA's live alerts.
+- `/health` also reports the last successful data time and the last error class
+  (positions and alerts separately).
+- Review hardening (cp-8): CTA failures are shared for 10 s (alerts 60 s) instead
+  of every tab retrying; positions and alerts are fetched in parallel; arrivals
+  rate limit; Host-header check with `--allow-host`; HTTP redirects never
+  followed; log pin can't be bypassed via `RUST_LOG` sub-targets; trains never
+  shown stopped at closed State/Lake; unreliable (`isFlt`) predictions hidden.
 
 ## Manager review queue (look at these when you're back)
 
@@ -63,3 +88,6 @@ Enter. Don't press Esc. Your message waits until my current step finishes.
       `map_v2.svg`, …
 - [ ] ROADMAP.md (by the architect)
 - [ ] DIFFLOG.md (what each commit added and tested, and the next step)
+- [ ] howto.md: run it (`cargo run --release -p cta-app`, then open http://127.0.0.1:8080/)
+- [ ] Manual checks I couldn't automate: hide the tab for 30 s+ (polling should stop),
+      and stop the server while the page is open (banner should appear, dots dim)

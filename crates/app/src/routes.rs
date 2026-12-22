@@ -7,7 +7,9 @@ use axum::http::{header, HeaderValue, StatusCode};
 use axum::response::{Html, IntoResponse, Response};
 use axum::routing::get;
 use axum::{Json, Router};
-use cta_core::config::{ALERTS_TTL_S, ARRIVALS_TTL_S, POSITIONS_TTL_S};
+use cta_core::config::{
+    ALERTS_FAIL_TTL_S, ALERTS_TTL_S, ARRIVALS_BURST, ARRIVALS_PER_MINUTE, ARRIVALS_TTL_S, FAIL_TTL_S, POSITIONS_TTL_S,
+};
 use cta_core::error::{classify, ErrorClass};
 use cta_core::ids::MapId;
 use cta_core::network::station;
@@ -20,7 +22,7 @@ use cta_core::status::network_status;
 use serde::Serialize;
 use tracing::warn;
 
-use crate::cache::{Entry, Keyed, Slot};
+use crate::cache::{Bucket, Entry, Keyed, Slot};
 use crate::transport::{Fetched, Transport};
 
 const INDEX_HTML: &str = include_str!("../web/index.html");
@@ -35,8 +37,10 @@ pub struct Health {
     pub up: bool,
     /// CTA timestamp of the last successful positions response.
     pub last_ok: Option<String>,
-    /// Class of the most recent failure (cleared on success).
+    /// Class of the most recent positions failure (cleared on success).
     pub last_error: Option<&'static str>,
+    /// Class of the most recent alerts failure (cleared on success).
+    pub alerts_error: Option<&'static str>,
 }
 
 pub struct AppState {
@@ -44,20 +48,42 @@ pub struct AppState {
     positions: Slot,
     alerts: Slot,
     arrivals: Keyed<MapId>,
+    arrivals_budget: Bucket,
     health: Mutex<Health>,
     index: String,
+    /// Extra hostnames accepted in the Host header (IPs and localhost always are).
+    allowed_hosts: Vec<String>,
 }
 
 impl AppState {
     pub fn new(transport: Arc<dyn Transport>) -> Arc<AppState> {
+        AppState::with_hosts(transport, Vec::new())
+    }
+
+    pub fn with_hosts(transport: Arc<dyn Transport>, allowed_hosts: Vec<String>) -> Arc<AppState> {
         Arc::new(AppState {
             transport,
-            positions: Slot::new(POSITIONS_TTL_S),
-            alerts: Slot::new(ALERTS_TTL_S),
-            arrivals: Keyed::new(ARRIVALS_TTL_S),
+            positions: Slot::new(POSITIONS_TTL_S, FAIL_TTL_S),
+            alerts: Slot::new(ALERTS_TTL_S, ALERTS_FAIL_TTL_S),
+            arrivals: Keyed::new(ARRIVALS_TTL_S, FAIL_TTL_S),
+            arrivals_budget: Bucket::new(ARRIVALS_PER_MINUTE, ARRIVALS_BURST),
             health: Mutex::new(Health { up: true, ..Health::default() }),
             index: INDEX_HTML.replace("<!--MAP-->", MAP_SVG),
+            allowed_hosts: allowed_hosts.into_iter().map(|h| h.to_ascii_lowercase()).collect(),
         })
+    }
+
+    /// Host header check (defends against DNS rebinding): IP literals and
+    /// `localhost` are fine; other names only if passed with `--allow-host`.
+    fn host_ok(&self, host: Option<&str>) -> bool {
+        let Some(host) = host else { return false };
+        let host = host.trim().to_ascii_lowercase();
+        let name = if let Some(rest) = host.strip_prefix('[') {
+            rest.split(']').next().unwrap_or("")
+        } else {
+            host.rsplit_once(':').map_or(host.as_str(), |(h, p)| if p.chars().all(|c| c.is_ascii_digit()) { h } else { host.as_str() })
+        };
+        name == "localhost" || name.parse::<std::net::IpAddr>().is_ok() || self.allowed_hosts.iter().any(|a| a == name)
     }
 
     /// Fetch through `slot`; only responses that `parses` accepts are cached.
@@ -66,20 +92,24 @@ impl AppState {
         slot.get_or_fetch(|| async move { t.fetch(&spec).await }, parses).await
     }
 
+    /// Update health and log failures (endpoint name and error class only:
+    /// never URLs or bodies). Only positions affect `last_ok`/`last_error`.
     fn record(&self, endpoint: Endpoint, r: Result<Option<String>, ErrorClass>) {
+        if let Err(class) = r {
+            warn!(endpoint = endpoint.as_str(), error = class.as_str(), "CTA request failed");
+        }
         let mut h = self.health.lock().unwrap_or_else(|p| p.into_inner());
-        match r {
-            Ok(ts) => {
-                if let Some(ts) = ts {
-                    h.last_ok = Some(ts);
+        match (endpoint, r) {
+            (Endpoint::Positions, Ok(ts)) => {
+                if ts.is_some() {
+                    h.last_ok = ts;
                 }
                 h.last_error = None;
             }
-            Err(class) => {
-                // Endpoint name and error class only: never URLs or bodies.
-                warn!(endpoint = endpoint.as_str(), error = class.as_str(), "CTA request failed");
-                h.last_error = Some(class.as_str());
-            }
+            (Endpoint::Positions, Err(class)) => h.last_error = Some(class.as_str()),
+            (Endpoint::Alerts, Ok(_)) => h.alerts_error = None,
+            (Endpoint::Alerts, Err(class)) => h.alerts_error = Some(class.as_str()),
+            (Endpoint::Arrivals, _) => {}
         }
     }
 
@@ -96,7 +126,21 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/snapshot", get(snapshot))
         .route("/api/arrivals/{mapid}", get(arrivals))
         .route("/health", get(health))
+        .layer(axum::middleware::from_fn_with_state(state.clone(), check_host))
         .with_state(state)
+}
+
+async fn check_host(
+    State(s): State<Arc<AppState>>,
+    req: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> Response {
+    let host = req.headers().get(header::HOST).and_then(|h| h.to_str().ok());
+    if s.host_ok(host) {
+        next.run(req).await
+    } else {
+        (StatusCode::MISDIRECTED_REQUEST, "unknown host (start with --allow-host NAME to permit it)").into_response()
+    }
 }
 
 fn asset(body: &'static str, ctype: &'static str) -> Response {
@@ -127,16 +171,22 @@ fn unavailable(s: &AppState, error: ErrorClass) -> Response {
 }
 
 async fn snapshot(State(s): State<Arc<AppState>>) -> Response {
-    let e = s.fetch(&s.positions, request::positions(), |f| classify(f.outcome()).and_then(parse_positions).is_ok()).await;
-    let result = classify(e.fetched.outcome()).and_then(parse_positions);
-    match result {
+    // Positions and alerts are fetched together, so a slow or dead Alerts API
+    // never delays the trains by more than the positions call itself.
+    let (e, a) = tokio::join!(
+        s.fetch(&s.positions, request::positions(), |f| classify(f.outcome()).and_then(parse_positions).is_ok()),
+        s.fetch(&s.alerts, request::alerts(), |f| classify(f.outcome()).and_then(parse_alerts).is_ok()),
+    );
+    match classify(e.fetched.outcome()).and_then(parse_positions) {
         Ok(p) => {
             // Alerts are optional decoration: a failure there never hides trains.
-            let a = s.fetch(&s.alerts, request::alerts(), |f| classify(f.outcome()).and_then(parse_alerts).is_ok()).await;
             let alerts = match classify(a.fetched.outcome()).and_then(parse_alerts) {
-                Ok(list) => Some(list),
+                Ok(list) => {
+                    s.record(Endpoint::Alerts, Ok(None));
+                    Some(list)
+                }
                 Err(class) => {
-                    warn!(endpoint = Endpoint::Alerts.as_str(), error = class.as_str(), "CTA request failed");
+                    s.record(Endpoint::Alerts, Err(class));
                     None
                 }
             };
@@ -158,7 +208,13 @@ async fn arrivals(State(s): State<Arc<AppState>>, Path(id): Path<u32>) -> Respon
         return api_json(StatusCode::NOT_FOUND, &serde_json::json!({ "error": "unknown_station" }));
     }
     let slot = s.arrivals.slot(id).await;
-    let e = s.fetch(&slot, request::arrivals(id), |f| classify(f.outcome()).and_then(parse_arrivals).is_ok()).await;
+    let e = match slot.peek_fresh().await {
+        Some(e) => e,
+        None if !s.arrivals_budget.try_take() => {
+            return api_json(StatusCode::TOO_MANY_REQUESTS, &serde_json::json!({ "error": "busy" }));
+        }
+        None => s.fetch(&slot, request::arrivals(id), |f| classify(f.outcome()).and_then(parse_arrivals).is_ok()).await,
+    };
     match classify(e.fetched.outcome()).and_then(parse_arrivals) {
         Ok(a) => {
             s.record(Endpoint::Arrivals, Ok(None));

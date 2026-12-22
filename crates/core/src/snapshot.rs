@@ -108,6 +108,8 @@ pub fn build_arrivals_view(a: &Arrivals, id: MapId) -> ArrivalsView {
         .list
         .iter()
         .filter(|x| x.station == id && x.timestamp_ok(&a.timestamp))
+        // CTA flags predictions it can't trust (isFlt); don't show them.
+        .filter(|x| !x.fault)
         .take(ARRIVALS_SHOWN)
         .map(|x| ArrivalView {
             line: x.line,

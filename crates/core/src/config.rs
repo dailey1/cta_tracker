@@ -2,6 +2,8 @@
 
 /// A train within this distance of a station is drawn *at* the station.
 pub const AT_STATION_M: f32 = 150.0;
+/// The at-station radius never exceeds this share of the segment length.
+pub const AT_STATION_MAX_SHARE: f32 = 0.33;
 /// A successful CTA response slower than this shows "CTA responding slowly".
 pub const SLOW_MS: u32 = 5_000;
 /// Total CTA request timeout (enforced by the transport).
@@ -16,6 +18,12 @@ pub const STALE_TRAIN_S: i64 = 300;
 pub const POSITIONS_TTL_S: u32 = 30;
 pub const ARRIVALS_TTL_S: u32 = 30;
 pub const ALERTS_TTL_S: u32 = 300;
+/// How long a failed CTA call is remembered (so waiting requests share it).
+pub const FAIL_TTL_S: u32 = 10;
+pub const ALERTS_FAIL_TTL_S: u32 = 60;
+/// Global cap on arrivals calls (station popups), however many are hovered.
+pub const ARRIVALS_PER_MINUTE: u32 = 20;
+pub const ARRIVALS_BURST: u32 = 8;
 /// Browser poll interval while visible.
 pub const POLL_S: u32 = 30;
 /// Arrivals shown in a station popup.

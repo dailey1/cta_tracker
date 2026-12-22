@@ -433,3 +433,89 @@ was added.
 **Next (Checkpoint 8)**: README and howto.md, a full architect and
 code-reviewer pass with fixes, and final polish. Then stop and wait for the
 Manager.
+
+---
+
+## Checkpoint 8 (tag `cp-8`, also `v0.1`): review fixes, docs, first pass complete
+(Checkpoint 7 is commit `1cb79fa`.)
+
+**Reviews.** The architect and the code reviewer each did a full pass. Neither
+found a critical issue or a CLAUDE.md violation. Everything they ranked
+important is fixed below. Their open questions are Q21–Q26 in questions.md.
+
+**Fixed: key safety**
+- The HTTP client never follows redirects. A redirect would have re-sent
+  the key elsewhere, and redirect handling logs full URLs.
+- The log pin can no longer be bypassed. `RUST_LOG` directives that target
+  hyper, reqwest, h2 or rustls sub-modules (e.g. `reqwest::connect=trace`),
+  or that select by span, are dropped before the pins are added.
+- The HTTP client fails loudly if it can't be built, instead of silently
+  falling back to a client with no timeouts.
+
+**Fixed: robustness**
+- **Failed CTA calls are shared:** remembered for 10 s, or 60 s for alerts,
+  so N tabs never mean N × 10 s timeouts in a row.
+- **Positions and alerts are fetched in parallel**, so a dead Alerts API
+  can't delay the trains.
+- **Arrivals:** a global rate limit (burst 8, 20 a minute; the page says
+  "Busy, try again" past that). Station popups wait 250 ms of hovering before
+  asking.
+- **Host-header check** against DNS rebinding once on the LAN. IPs and
+  `localhost` are always fine; other names need `--allow-host NAME`.
+- **`/health`** tracks alerts errors separately. An arrivals success no
+  longer clears a positions error.
+
+**Fixed: correctness**
+- **Loop placement:** the at-station radius is capped at ⅓ of the segment, so
+  250–400 m Loop hops still show moving, flashing trains.
+- **Progress** is measured by projection onto the segment.
+- **State/Lake** (closed): trains pass through it and are never shown
+  stopped there.
+- **Page:** the poll loop can't double up after a hide/show while a request
+  is in flight. A popup closes if its train disappears. A pinned train
+  popup refreshes with each update.
+- **Alerts:** an odd `ImpactedService` shape no longer drops every alert.
+  Purple Express alerts are requested.
+- **Arrivals:** predictions the CTA flags as unreliable (`isFlt`) aren't
+  shown.
+
+**Docs**
+- `howto.md`: run, use, troubleshoot.
+- `README.md`.
+- SPEC lane criterion reworded to geometry and heading (Q21).
+- "No history" reopened as Q22 for you to confirm.
+- TESTING.md updated.
+
+**Tests added (+14, total 96)**
+- 3 lane-contract and Loop-placement tests: every Loop line on each side, a
+  short-segment transit stretch, and the State/Lake bypass.
+- Alerts parse shapes and Pexp.
+- `isFlt` hidden.
+- Shared failures, dead alerts not delaying trains, Host check, arrivals rate
+  limit, `--allow-host`.
+- Log pin against sub-target and span directives; redirects not followed.
+
+Two existing cache tests were changed on purpose, not weakened. They still
+check that errors aren't cached for the 30 s success TTL, and now also check
+that a failure is shared for 10 s and retried after.
+
+**Checked**
+- `cargo test`: 96 passed.
+- clippy `-D warnings` clean; thumbv7em build OK; `node --check` OK.
+- **Live, release build**, with a hostile
+  `RUST_LOG=debug,reqwest::connect=trace,hyper_util::client=trace`:
+  - 97 trains placed, 0 hidden;
+  - unknown Host → 421;
+  - the arrivals burst gave 8 × 200 then 429;
+  - the log had 1 line, with no URL or key.
+- **Headless Chrome:** 97 dots; 4 hide/show cycles during a poll gave no
+  extra loops; the station popup appears after the hover delay with arrivals
+  and a notice; no JS errors.
+
+**Next.** First pass complete. I'm stopping here to wait for the Manager:
+- review `artifacts/map_v1.svg`;
+- answer the questions, especially Q22 (arrival history) and Q14 (map
+  orientation).
+
+Later candidates: the core occupancy API for the PCB (Q25/Q26), the Pi setup
+(systemd unit with `--key-file`), and map v2 if wanted.

@@ -99,7 +99,7 @@ async fn no_cta_calls_without_browser_requests() {
     assert_eq!(fake.calls(), 0);
 }
 
-#[tokio::test]
+#[tokio::test(start_paused = true)]
 async fn failures_are_503_with_class_and_not_cached() {
     let fake = Fake::new(|_| Fetched::Response { status: 500, body: b"oops".to_vec() });
     let app = app(&fake);
@@ -110,15 +110,22 @@ async fn failures_are_503_with_class_and_not_cached() {
     assert_eq!(v["error"]["code"], 500);
     assert!(v["last_ok"].is_null());
     get(&app, "/api/snapshot").await;
-    assert_eq!(positions_calls(&fake), 2, "errors are retried, not cached");
+    assert_eq!(positions_calls(&fake), 1, "a failure is shared for 10 s, not re-fetched by every request");
+    tokio::time::advance(Duration::from_secs(11)).await;
+    get(&app, "/api/snapshot").await;
+    assert_eq!(positions_calls(&fake), 2, "errors are retried after 10 s, not cached for the 30 s TTL");
 
+    tokio::time::advance(Duration::from_secs(11)).await;
     fake.set_reply(|_| Fetched::TimedOut);
     assert_eq!(json(&get(&app, "/api/snapshot").await.1)["error"]["kind"], "timeout");
+    tokio::time::advance(Duration::from_secs(11)).await;
     fake.set_reply(|_| Fetched::ConnectFailed);
     assert_eq!(json(&get(&app, "/api/snapshot").await.1)["error"]["kind"], "network");
+    tokio::time::advance(Duration::from_secs(11)).await;
     fake.set_reply(|_| ok(core_fixture("error_invalid_key.json")));
     let v = json(&get(&app, "/api/snapshot").await.1);
     assert_eq!((v["error"]["kind"].as_str(), v["error"]["code"].as_u64()), (Some("cta"), Some(101)));
+    tokio::time::advance(Duration::from_secs(11)).await;
     fake.set_reply(|_| ok(core_fixture("malformed_truncated.json")));
     assert_eq!(json(&get(&app, "/api/snapshot").await.1)["error"]["kind"], "malformed");
 }
@@ -206,7 +213,70 @@ async fn cta_error_bodies_are_not_cached_even_though_http_200() {
     let app = app(&fake);
     get(&app, "/api/snapshot").await;
     fake.set_reply(positions_and_alerts);
+    tokio::time::advance(Duration::from_secs(11)).await;
     let (st, _, _) = get(&app, "/api/snapshot").await;
-    assert_eq!(st, StatusCode::OK, "recovers on the next request");
+    assert_eq!(st, StatusCode::OK, "recovers once the short failure window passes (not after the 30 s TTL)");
     assert_eq!(positions_calls(&fake), 2);
+}
+
+#[tokio::test(start_paused = true)]
+async fn waiters_share_a_failed_fetch() {
+    let fake = Fake::slow(|_| Fetched::TimedOut, Duration::from_secs(10));
+    let app = app(&fake);
+    let reqs: Vec<_> = (0..5).map(|_| { let a = app.clone(); tokio::spawn(async move { get(&a, "/api/snapshot").await.0 }) }).collect();
+    let start = tokio::time::Instant::now();
+    for r in reqs {
+        assert_eq!(r.await.unwrap(), StatusCode::SERVICE_UNAVAILABLE);
+    }
+    assert!(start.elapsed() < Duration::from_secs(15), "five tabs wait one timeout, not five: {:?}", start.elapsed());
+    assert_eq!(positions_calls(&fake), 1);
+}
+
+#[tokio::test(start_paused = true)]
+async fn dead_alerts_api_does_not_delay_trains() {
+    // Positions and alerts both slow (10 s each): fetched together, so total ≈ the slower one, never the sum.
+    let fake2 = Fake::slow(|spec| match spec.endpoint { Endpoint::Alerts => Fetched::TimedOut, _ => ok(POSITIONS_ONE_TRAIN) }, Duration::from_secs(10));
+    let app = app(&fake2);
+    let start = tokio::time::Instant::now();
+    assert_eq!(get(&app, "/api/snapshot").await.0, StatusCode::OK);
+    assert!(start.elapsed() < Duration::from_secs(15));
+    tokio::time::advance(Duration::from_secs(31)).await;
+    let start = tokio::time::Instant::now();
+    get(&app, "/api/snapshot").await;
+    let alerts = fake2.seen.lock().unwrap().iter().filter(|e| **e == Endpoint::Alerts).count();
+    assert_eq!(alerts, 1, "a failed alerts call is remembered for 60 s, not retried every poll");
+    assert!(start.elapsed() < Duration::from_secs(15));
+}
+
+#[tokio::test]
+async fn host_header_is_checked() {
+    let fake = Fake::new(positions_and_alerts);
+    let app = app(&fake);
+    for ok_host in ["127.0.0.1:8080", "localhost:8080", "192.168.1.20:8080", "[::1]:8080", "localhost"] {
+        assert_eq!(common::get_host(&app, "/", Some(ok_host)).await.0, StatusCode::OK, "{ok_host}");
+    }
+    for bad in [Some("evil.example:8080"), Some("evil.example"), None] {
+        assert_eq!(common::get_host(&app, "/api/snapshot", bad).await.0, StatusCode::MISDIRECTED_REQUEST, "{bad:?}");
+    }
+    assert_eq!(fake.calls(), 0, "rejected hosts never reach the CTA");
+    let named = cta_app::routes::router(cta_app::routes::AppState::with_hosts(fake.clone(), vec!["Trainpi.local".into()]));
+    assert_eq!(common::get_host(&named, "/", Some("trainpi.local:8080")).await.0, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn arrivals_are_rate_limited_globally() {
+    let fake = Fake::new(|_| ok(core_fixture("arrivals_normal.json")));
+    let app = app(&fake);
+    let mut statuses = Vec::new();
+    for m in cta_core::network::stations().iter().take(30) {
+        statuses.push(get(&app, &format!("/api/arrivals/{}", m.id.0)).await.0);
+    }
+    let ok = statuses.iter().filter(|s| **s == StatusCode::OK).count();
+    let busy = statuses.iter().filter(|s| **s == StatusCode::TOO_MANY_REQUESTS).count();
+    assert_eq!(ok + busy, 30);
+    assert!(ok <= cta_core::config::ARRIVALS_BURST as usize + 1, "burst cap: {ok}");
+    assert!(busy > 0);
+    // A station already cached is still served while the budget is empty.
+    let first = cta_core::network::stations()[0].id.0;
+    assert_eq!(get(&app, &format!("/api/arrivals/{first}")).await.0, StatusCode::OK);
 }

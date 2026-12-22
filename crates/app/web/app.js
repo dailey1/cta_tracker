@@ -100,19 +100,30 @@
       let rec = trains.get(key);
       const first = !rec;
       if (!rec) { rec = makeTrain(key, t); trains.set(key, rec); }
-      if (!placeTrain(rec, t, first)) { rec.g.remove(); trains.delete(key); }
+      if (!placeTrain(rec, t, first)) { dropTrain(key, rec, false); continue; }
+      // A popup open on this train shows the new data.
+      if (popupAnchor === rec.g && pinned) refreshPopup(() => trainPopup(rec.data), rec.g);
     }
     for (const [key, rec] of trains) {
-      if (!seen.has(key)) {
-        trains.delete(key);
-        rec.g.classList.add("leaving");
-        setTimeout(() => rec.g.remove(), 900);
-      }
+      if (!seen.has(key)) dropTrain(key, rec, true);
+    }
+  }
+
+  function dropTrain(key, rec, fade) {
+    trains.delete(key);
+    // pointerleave never fires for a removed element, so close its popup here.
+    if (popupAnchor === rec.g) hidePopup();
+    if (fade) {
+      rec.g.classList.add("leaving");
+      setTimeout(() => rec.g.remove(), 900);
+    } else {
+      rec.g.remove();
     }
   }
 
   // ------------------------------------------------------------ popups
   let pinned = null; // { anchor }
+  let popupAnchor = null; // element the visible popup belongs to
   let hoverTimer = null;
   let popupToken = 0;
 
@@ -129,6 +140,7 @@
   }
 
   function showPopup(build, anchor) {
+    popupAnchor = anchor;
     const token = ++popupToken;
     popup.replaceChildren(...build((nodes) => {
       if (token !== popupToken) return; // a newer popup replaced this one
@@ -140,18 +152,33 @@
     requestAnimationFrame(() => popup.classList.add("shown"));
   }
 
+  /** Replace the contents of the visible popup in place (no fade). */
+  function refreshPopup(build, anchor) {
+    const token = ++popupToken;
+    popup.replaceChildren(...build((nodes) => {
+      if (token !== popupToken) return;
+      popup.replaceChildren(...nodes);
+      positionPopup(anchor);
+    }));
+    positionPopup(anchor);
+  }
+
   function hidePopup() {
     popupToken++;
     popup.classList.remove("shown", "pinned");
     popup.hidden = true;
     document.querySelectorAll(".station.active, .lbl.active").forEach((e) => e.classList.remove("active"));
     pinned = null;
+    popupAnchor = null;
   }
 
-  function hoverShow(build, anchor) {
+  // Station popups wait a little longer: each one asks the CTA for arrivals,
+  // so sweeping the pointer across the Loop shouldn't fire a dozen requests.
+  const HOVER_MS = 60, STATION_HOVER_MS = 250;
+  function hoverShow(build, anchor, delay = HOVER_MS) {
     if (pinned) return;
     clearTimeout(hoverTimer);
-    hoverTimer = setTimeout(() => showPopup(build, anchor), 60);
+    hoverTimer = setTimeout(() => showPopup(build, anchor), delay);
   }
   function hoverHide() {
     clearTimeout(hoverTimer);
@@ -202,8 +229,9 @@
       ];
       const notes = stationNotes(id);
       fetch(`/api/arrivals/${id}`, { cache: "no-store" })
-        .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
-        .then(({ ok, j }) => {
+        .then((r) => r.json().then((j) => ({ ok: r.ok, busy: r.status === 429, j })))
+        .then(({ ok, busy, j }) => {
+          if (busy) throw new Error("busy");
           if (!ok) throw new Error("unavailable");
           const items = j.next.length
             ? j.next.map((a) => el("li", {}, [
@@ -215,7 +243,7 @@
           const flags = j.next.some((a) => a.delayed) ? [el("span", { class: "flag", text: "Delays reported" })] : [];
           update([...head, el("ul", {}, items), ...flags, ...notes, zoneNote(j.zone)]);
         })
-        .catch(() => update([...head, el("div", { class: "muted", text: "Arrival times unavailable" }), ...notes]));
+        .catch((e) => update([...head, el("div", { class: "muted", text: e && e.message === "busy" ? "Busy, try again in a moment" : "Arrival times unavailable" }), ...notes]));
       return [...head, el("div", { class: "muted", text: "Loading arrivals…" }), ...notes];
     };
   }
@@ -238,7 +266,7 @@
       const activate = (on) => { g.classList.toggle("active", on); if (label) label.classList.toggle("active", on); };
       for (const target of [g, label]) {
         if (!target) continue;
-        target.addEventListener("pointerenter", () => { if (!pinned) activate(true); hoverShow(stationPopup(id), anchor); });
+        target.addEventListener("pointerenter", () => { if (!pinned) activate(true); hoverShow(stationPopup(id), anchor, STATION_HOVER_MS); });
         target.addEventListener("pointerleave", () => { if (!pinned) activate(false); hoverHide(); });
         target.addEventListener("click", (ev) => { ev.stopPropagation(); pin(stationPopup(id), anchor); activate(true); });
       }
@@ -317,9 +345,13 @@
 
   // ------------------------------------------------------------ polling
   let timer = null;
+  let inFlight = false;
 
   async function poll() {
     clearTimeout(timer);
+    timer = null;
+    if (inFlight) return; // the running poll reschedules itself when done
+    inFlight = true;
     let next = POLL_MS;
     try {
       const r = await fetch("/api/snapshot", { cache: "no-store" });
@@ -355,7 +387,9 @@
       setState("server-down");
       next = RETRY_MS;
     }
-    if (document.visibilityState === "visible") timer = setTimeout(poll, next);
+    inFlight = false;
+    clearTimeout(timer);
+    timer = document.visibilityState === "visible" ? setTimeout(poll, next) : null;
   }
 
   document.addEventListener("visibilitychange", () => {

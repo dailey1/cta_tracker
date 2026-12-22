@@ -22,7 +22,7 @@ needs the network or reads `api.key`. Any key-like value in a test is
 | no endpoint response contains the key | app/tests/key_leak.rs | in place |
 | `ApiKey` Debug/Display redacted | app/tests/key_and_options.rs | in place |
 | missing/empty api.key → clear error, no contents echoed | app/tests/key_and_options.rs (temp files) | in place |
-| app holds no parsing logic | review checklist + app depends on core parse API only | planned (review) |
+| app holds no parsing logic | review checklist + app depends on core parse API only | in place (architect + reviewer pass, cp-8) |
 
 ## Parsing & errors (core)
 | Criterion | Fixture(s) | Status |
@@ -67,12 +67,26 @@ needs the network or reads `api.key`. Any key-like value in a test is
 | no CTA call without a browser request | in place (routes.rs / key_and_options.rs) |
 | CTA failure → 503 with error class | in place (routes.rs / key_and_options.rs) |
 | every SVG lane path exists for every core segment (map contract) | in place (app/tests/map_contract.rs) |
+| lane paths run with travel (`-f` a→b, `-r` b→a) on the right-hand side | in place (map_contract.rs) |
+| a failed CTA call is shared by waiting requests (10 s; alerts 60 s); dead alerts never delay trains | in place (routes.rs) |
+| arrivals globally rate-limited (burst 8, 20/min); cached stations still served | in place (routes.rs) |
+| unknown Host header → 421; IPs/localhost/`--allow-host` names accepted | in place (routes.rs, key_and_options.rs) |
+| redirects never followed; log pin survives `RUST_LOG` sub-target/span directives | in place (key_leak.rs) |
+
+## Core additions (cp-8)
+| Criterion | Status |
+|---|---|
+| every Loop line (Brn/Org/P/G/Pink) gets the right segment + lane | in place (placement.rs) |
+| short Loop segments keep an in-transit stretch (radius ≤ ⅓ segment) | in place (placement.rs) |
+| trains never shown stopped at closed State/Lake | in place (placement.rs) |
+| odd `ImpactedService` shapes keep the other alerts; Purple Express alerts requested | in place (parse.rs) |
+| `isFlt` predictions not shown | in place (arrivals_view.rs) |
 
 ## Browser (checked in headless Chrome via a CDP script against live data, cp-6)
 - [x] palette: off-white land, gray water, faded lines, bright dots
 - [x] at-station solid dot; in-transit smaller/dimmer, flashing faster near the next station
 - [x] hover popup; click pins; click-outside/Esc closes; "All times CST/CDT"
-- [ ] tab hidden → polling stops; shown → immediate refresh
+- [~] tab hidden → polling stops; shown → immediate refresh (cp-8: simulated hide/show ×4 while a poll was in flight → no extra poll loops; a real hidden tab not checked)
 - [x] CTA down → whole map faint + full-screen warning; server down → banner
 - [x] "Last updated" small translucent text bottom-right
 - [x] zoom/pan from 1280×800 to 4K
