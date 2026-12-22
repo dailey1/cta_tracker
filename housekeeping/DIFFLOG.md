@@ -704,3 +704,10 @@ a drop, State/Lake is LongTerm, no-end-date closure fades only after 30 days.
 
 **Carried forward (ROADMAP):** pexp flag into generated data; one snapshot
 builder; DST skew in the Purple Express hold (negligible).
+
+## EXP-1 start: branch exp-1
+
+- Experiment EXP-1 (streets and landmarks, darker water) runs on branch
+  `exp-1` off cp-10; main is untouched. Every EXP-1 commit message starts
+  with `EXP-1`. To drop the experiment: don't merge the branch.
+- questions.md: Q51–Q54 (EXP-1 setup) recorded; Manager review queue ticked.

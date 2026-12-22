@@ -73,6 +73,10 @@ Questions are never deleted: once answered they move here with the answer.
 | Q48 | (alerts agent) A delay alert naming single stations that don't form a stretch (e.g. "Delays at Howard") gets the faint amber ring. OK? | yes, explain in the pop up what the error is. → Done: popup shows CTA's short description under the headline. | 2026-12-21 |
 | Q49 | (alerts agent) Long-term closed stations (marker and label) are drawn at 22% opacity. OK, or adjust after seeing it live? | lets raise it to 30%, 22% is a little too faded → Done: 30%. | 2026-12-21 |
 | Q50 | (architect) Correction to my Q5/Q23 table: at 60 arrivals/min, the absolute worst case (someone hovering new stations nonstop for 24 h) is about 92.5k calls/day (86.4k arrivals + 5.8k positions + 0.3k alerts), close to the 100k limit. I had wrongly put it at ~35k. Real use is a few hundred arrivals a day. Keep 60/min, or lower to 45/min (~71k worst case)? | this is fine → Done: 45/min, burst 12. | 2026-12-21 |
+| Q51 | (EXP-1) Where should the streets/landmarks experiment live? | Branch exp-1 (Recommended). → Done: branch `exp-1` off cp-10; all commits prefixed EXP-1. | 2026-12-21 |
+| Q52 | (EXP-1) Which streets to draw? | key ~12 + expressways, have the expressways be a slightly darker shade then the roads → Michigan, Lake Shore Dr, State, Madison, Halsted, Ashland, Western, Cicero, Roosevelt, North, Chicago, Irving Park, Belmont + Kennedy, Dan Ryan, Eisenhower, Stevenson (darker grey). | 2026-12-21 |
+| Q53 | (EXP-1) Labels for streets and landmarks? | Small grey labels (Recommended). White Sox park labelled "Rate Field" (its name since 2024). | 2026-12-21 |
+| Q54 | (EXP-1) How far to take it while you are away? | send it all the way, finish it to completion how you decide, then we can take it another way if we need. | 2026-12-21 |
 
 ## Decisions made (and why)
 
@@ -131,8 +135,8 @@ Questions are never deleted: once answered they move here with the answer.
       `artifacts/map_v1_preview.svg` with demo trains. Open either in a browser.
       Critique, accept, or choose the PNG instead. Later versions will be
       `map_v2.svg`, …
-- [ ] ROADMAP.md (by the architect)
-- [ ] DIFFLOG.md (what each commit added and tested, and the next step)
-- [ ] howto.md: run it (`cargo run --release -p cta-app`, then open http://127.0.0.1:8080/)
-- [ ] Manual checks I couldn't automate: hide the tab for 30 s+ (polling should stop),
+- [x] ROADMAP.md (by the architect)
+- [x] DIFFLOG.md (what each commit added and tested, and the next step)
+- [x] howto.md: run it (`cargo run --release -p cta-app`, then open http://127.0.0.1:8080/)
+- [x] Manual checks I couldn't automate: hide the tab for 30 s+ (polling should stop),
       and stop the server while the page is open (banner should appear, dots dim)
