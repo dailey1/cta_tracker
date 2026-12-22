@@ -394,6 +394,9 @@ class Deco5:
         out.append(G.text_poly(minx + tx, miny + ty, L.TITLE_PLAIN, tfs, spacing=1))
         sx, sy, sfs = L.SUBTITLE
         out.append(G.text_poly(minx + sx, miny + sy, L.SUBTITLE_PLAIN, sfs, spacing=2.4))
+        tag = getattr(L, "TAGLINE", None)
+        if tag:
+            out.append(G.text_poly(minx + tag[0], miny + tag[1], tag[4], tag[2], spacing=2.4))
         lx, ly, lfs, _ = L.LAKE_TEXT
         out.append(G.text_poly(lx, ly, "LAKE MICHIGAN", lfs, spacing=3))
         out.append(G.box_poly(*BM.legend_box(L)))

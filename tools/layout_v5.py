@@ -34,8 +34,12 @@ FRAME_MARGIN = 8
 # ---- Title ------------------------------------------------------------------
 TITLE_TEXT = "Chicago &#8216;L&#8217;"
 TITLE_PLAIN = "Chicago 'L'"            # for measuring
-SUBTITLE_TEXT = "THE LOOP &amp; BEYOND &#183; LIVE TRAIN MAP"
-SUBTITLE_PLAIN = "THE LOOP & BEYOND . LIVE TRAIN MAP"
+# Owner: three tiers. Title, then "The Loop" at subtitle size, then
+# "Live Train Map" smaller (TAGLINE: x, y, size, text, plain).
+SUBTITLE = (33, 75, 15)
+SUBTITLE_TEXT = "THE LOOP"
+SUBTITLE_PLAIN = "THE LOOP"
+TAGLINE = (34, 92, 9, "LIVE TRAIN MAP", "LIVE TRAIN MAP")
 
 # ---- Line names (owner: Yellow and Orange off the water, Brown clear of
 # Montrose (Blue)). (line, x, y, anchor); checked against water and labels.

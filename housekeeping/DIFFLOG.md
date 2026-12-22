@@ -928,3 +928,12 @@ neighbourhood and landmark checks.
 **Tests:** map contract +1 (`airports_sit_on_a_lighter_squircle`); none removed.
 **Checked:** 133 tests, clippy, both embedded builds, strict v5 build (v1-v4
 unchanged), landmark and neighbourhood checks.
+
+## Map revision: three-tier title
+
+- Owner: title "Chicago 'L'" (unchanged, 34), then "THE LOOP" at subtitle
+  size (15), then "LIVE TRAIN MAP" smaller (9). "& Beyond" removed.
+  New optional `TAGLINE` in the layout, drawn by build_map and included in
+  mapdeco_v5's fixed-text overlap check. v1-v4 unchanged.
+
+**Checked:** strict v5 build, 133 tests.

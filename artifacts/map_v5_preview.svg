@@ -179,7 +179,8 @@
 </g>
 </g>
 <text x="-991" y="-527" fill="#7A8590" font-size="34" font-weight="300" letter-spacing="1">Chicago &#8216;L&#8217;</text>
-<text x="-988" y="-507" fill="#7A8590" font-size="11" letter-spacing="2.4">THE LOOP &amp; BEYOND &#183; LIVE TRAIN MAP</text>
+<text x="-988" y="-502" fill="#7A8590" font-size="15" letter-spacing="2.4">THE LOOP</text>
+<text x="-987" y="-485" fill="#7A8590" font-size="9" letter-spacing="2.4">LIVE TRAIN MAP</text>
 <text x="290" y="-260" fill="#3B6A91" font-size="18" font-weight="300" letter-spacing="3">LAKE MICHIGAN</text>
 <g id="compass" pointer-events="none" transform="translate(486 -508)" fill="#5B6873" stroke="#5B6873" stroke-width=".9" stroke-linejoin="round">
 <path d="M0 -17L5.44 0H-5.44Z"/>

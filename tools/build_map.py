@@ -466,6 +466,10 @@ def svg(L, version, used, line_pts, labels, art, segments, seg_cls=None, demo=Fa
     sub = getattr(L, "SUBTITLE", (tx + 2, ty + 20, 10))
     o.append(f'<text x="{f(minx + sub[0])}" y="{f(miny + sub[1])}" fill="{L.LABEL_SOFT}" '
              f'font-size="{f(sub[2])}" letter-spacing="2.4">{getattr(L, "SUBTITLE_TEXT", "LIVE TRAIN MAP")}</text>')
+    tag = getattr(L, "TAGLINE", None)               # optional third tier (map v5)
+    if tag:
+        o.append(f'<text x="{f(minx + tag[0])}" y="{f(miny + tag[1])}" fill="{L.LABEL_SOFT}" '
+                 f'font-size="{f(tag[2])}" letter-spacing="2.4">{tag[3]}</text>')
     lx, ly, lfs, lcol = L.LAKE_TEXT
     o.append(f'<text x="{f(lx)}" y="{f(ly)}" fill="{lcol}" font-size="{f(lfs)}" '
              f'font-weight="300" letter-spacing="3">LAKE MICHIGAN</text>')
