@@ -8,10 +8,13 @@ pub const AT_STATION_MAX_SHARE: f32 = 0.33;
 pub const SLOW_MS: u32 = 5_000;
 /// Total CTA request timeout (enforced by the transport).
 pub const TIMEOUT_MS: u32 = 10_000;
-/// Flash period of an in-transit dot just after leaving a station.
-pub const FLASH_SLOW_MS: u16 = 2_000;
-/// Flash period of an in-transit dot about to arrive.
-pub const FLASH_FAST_MS: u16 = 500;
+/// Pulse period of a train stopped at a station (slow, calm: ~0.33 Hz).
+pub const FLASH_AT_STATION_MS: u16 = 3_000;
+/// Pulse period of a train between stations (quicker: 1 Hz).
+pub const FLASH_MOVING_MS: u16 = 1_000;
+/// Where an in-transit train is drawn along its lane path (0..=1): halfway
+/// between its two stations, whatever its estimated `fraction`.
+pub const IN_TRANSIT_DRAW_T: f32 = 0.5;
 /// Trains whose prediction is older than this are hidden (ghost trains).
 pub const STALE_TRAIN_S: i64 = 300;
 /// Server cache lifetimes.

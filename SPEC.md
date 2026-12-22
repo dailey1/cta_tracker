@@ -64,15 +64,25 @@ can reuse it. `app` only moves bytes and draws the web page.
 
 ## Train dots
 - [ ] **At station:** a train whose position is within 150 m of a station on
-      its route is drawn as a solid, full-size, non-flashing dot at that
-      station, in its direction's lane.
-- [ ] **In transit:** any other train is drawn as a smaller (≈70% radius),
-      dimmer (≈70% opacity) dot on the segment between its previous and next
-      station, at `fraction` along it. `fraction` is computed in core,
-      clamped to [0, 1], and does not decrease as the train gets closer to its
-      next station.
-- [ ] An in-transit dot flashes. Its period, computed in core, shrinks
-      steadily from 2000 ms at fraction 0 to 500 ms at fraction 1.
+      its route is drawn as a full-size dot at that station, in its
+      direction's lane.
+- [ ] **In transit:** any other train is drawn as a smaller (≈70% radius)
+      dot on the segment between its previous and next station, at the
+      **midpoint** of the segment (drawing position `t` = 0.5, core
+      `IN_TRANSIT_DRAW_T`). Core still computes `fraction` (progress along
+      the segment), clamped to [0, 1] and not decreasing as the train gets
+      closer to its next station; it is data, not the drawing position.
+- [ ] Every dot pulses softly (a fade, not a hard blink) so an open tab is
+      obviously live. Two fixed periods from core: stopped at a station
+      3000 ms (`FLASH_AT_STATION_MS`), moving 1000 ms (`FLASH_MOVING_MS`).
+      Phases are staggered per run so dots don't pulse in sync. With
+      `prefers-reduced-motion` the pulse is off.
+- [ ] **Direction:** a moving dot has a short comet tail in its line colour,
+      drawn along its own lane path back toward where it came from (it
+      follows curves, is capped to the track behind the dot, and is drawn
+      under every dot). A stopped dot has a small nose on the side it will
+      leave from. After a poll the tail fades out while the dot glides, then
+      is redrawn at the new position and fades in.
 - [ ] Direction/lane is derived from the train's position and heading
       relative to the line's geometry (`trDr` proved inconsistent between
       lines; see ROADMAP [changed] and questions.md Q21), and covered by tests
@@ -185,7 +195,7 @@ See also `questions.md`, the running log of questions and decisions.
    *Default: use the structured fields only, and fall back to a line-level
    banner.*
 3. **Thresholds to tune:** 150 m "at station" radius, 5 s "slow", 10 s
-   timeout, 2000→500 ms flash range. These may need adjusting after seeing
+   timeout, 3000/1000 ms (stopped/moving) pulse periods. These may need adjusting after seeing
    live data.
 4. **Raspberry Pi on the LAN.** Once it's reachable by other devices, is
    that OK with no login, or should it be restricted (e.g. allowed-IP list)?

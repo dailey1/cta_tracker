@@ -27,7 +27,7 @@ pub struct TrainView {
     /// `seg-<segment>-<lane>`.
     pub segment: String,
     pub lane: crate::placement::Lane,
-    /// Position along the lane path, 0..=1.
+    /// Drawing position along the lane path, 0..=1 (0.5 while in transit).
     pub t: f32,
     /// Set when the train is at a station.
     pub at_station: Option<MapId>,

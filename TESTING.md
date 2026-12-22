@@ -42,8 +42,9 @@ needs the network or reads `api.key`. Any key-like value in a test is
 |---|---|
 | within 150 m of station → AtStation (next and previous) | in place (placement.rs) |
 | in transit → segment + fraction ∈ [0,1], non-decreasing as train nears next | in place (placement.rs) |
+| in transit drawn at midpoint (`t` = 0.5) whatever the fraction; at-station `t` unchanged (0/1) | in place (placement.rs) |
 | lane = right of travel, incl. Loop and junctions (Green branches, Loop tails) | in place (placement.rs) |
-| flash period 2000 → 500 ms, monotonic | in place (placement.rs) |
+| pulse period: stopped 3000 ms, moving 1000 ms (stopped slower), in style + snapshot JSON | in place (placement.rs) |
 | delayed → ring; data older than 300 s hidden | in place (placement.rs) |
 | line with no trains → no dots, no error | in place (placement.rs) |
 | CST/CDT label by US DST rule (boundary dates) | in place (network.rs / time.rs) |
@@ -84,7 +85,7 @@ needs the network or reads `api.key`. Any key-like value in a test is
 
 ## Browser (checked in headless Chrome via a CDP script against live data, cp-6)
 - [x] palette: off-white land, gray water, faded lines, bright dots
-- [x] at-station solid dot; in-transit smaller/dimmer, flashing faster near the next station
+- [x] at-station full dot pulsing 3 s with a nose toward its exit; in-transit smaller dot at the segment midpoint pulsing 1 s with a comet tail back along its lane; phases staggered; tails follow trains after a poll (rev 2, CDP check: 57 trains, 0 mismatches, no JS errors)
 - [x] hover popup; click pins; click-outside/Esc closes; "All times CST/CDT"
 - [~] tab hidden → polling stops; shown → immediate refresh (cp-8: simulated hide/show ×4 while a poll was in flight → no extra poll loops; a real hidden tab not checked)
 - [x] CTA down → whole map faint + full-screen warning; server down → banner

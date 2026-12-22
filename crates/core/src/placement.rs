@@ -8,7 +8,7 @@
 //! the Loop included.
 use serde::Serialize;
 
-use crate::config::{AT_STATION_M, AT_STATION_MAX_SHARE};
+use crate::config::{AT_STATION_M, AT_STATION_MAX_SHARE, IN_TRANSIT_DRAW_T};
 use crate::geo::{bearing_deg, bearing_diff, dist_m, point_segment, LatLon};
 use crate::ids::{MapId, SegmentId};
 use crate::network::{segments_at, serves, station, SegmentInfo};
@@ -53,11 +53,13 @@ impl TrainPlacement {
         }
     }
 
-    /// Position along the lane path in its drawing direction, 0..=1 (the lane
-    /// path is drawn in the direction of travel).
+    /// Where to draw the dot along the lane path in its drawing direction,
+    /// 0..=1 (the lane path is drawn in the direction of travel). A moving
+    /// train is drawn at the midpoint (`IN_TRANSIT_DRAW_T`), not at its
+    /// estimated `fraction`, which stays available as data.
     pub fn path_t(&self) -> f32 {
         match *self {
-            TrainPlacement::InTransit { fraction, .. } => fraction,
+            TrainPlacement::InTransit { .. } => IN_TRANSIT_DRAW_T,
             TrainPlacement::AtStation { station, segment, lane } => {
                 let arriving_end = match lane {
                     Lane::Forward => segment.b,
