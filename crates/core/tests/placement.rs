@@ -1,5 +1,5 @@
 //! Train placement on the schematic, using real station coordinates.
-use cta_core::config::{FLASH_FAST_MS, FLASH_SLOW_MS};
+use cta_core::config::{FLASH_AT_STATION_MS, FLASH_MOVING_MS, IN_TRANSIT_DRAW_T};
 use cta_core::geo::{bearing_deg, LatLon};
 use cta_core::ids::{LineId, MapId, SegmentId};
 use cta_core::network::station;
@@ -76,20 +76,22 @@ fn in_transit_between_stations() {
 }
 
 #[test]
-fn fraction_grows_and_flash_speeds_up_as_train_nears_next_station() {
+fn fraction_grows_but_moving_train_is_drawn_at_midpoint_with_fixed_flash() {
+    // Requirement changed (owner, rev 2): a moving train is drawn halfway
+    // between its stations and pulses at one fixed rate. `fraction` is still
+    // computed and must still grow as the train nears the next station.
     let mut last_f = -1.0;
-    let mut last_flash = u16::MAX;
     for u in [0.15, 0.3, 0.45, 0.6, 0.75, 0.88] {
         let t = train(LineId::Red, RED_47TH, Some(between(SOX_35TH, RED_47TH, u)), None);
         let pl = place(&t).unwrap();
         let TrainPlacement::InTransit { fraction, .. } = pl else { panic!("u={u}: {pl:?}") };
         assert!((0.0..=1.0).contains(&fraction));
         assert!(fraction > last_f, "fraction must increase: {fraction} after {last_f}");
-        let flash = dot_style(&pl, false).flash_ms.expect("in transit flashes");
-        assert!(flash < last_flash, "flash must speed up: {flash} after {last_flash}");
+        assert_eq!(pl.path_t(), IN_TRANSIT_DRAW_T, "u={u}: drawn at the midpoint");
+        assert_eq!(dot_style(&pl, false).flash_ms, FLASH_MOVING_MS, "u={u}: fixed moving rate");
         last_f = fraction;
-        last_flash = flash;
     }
+    assert_eq!(IN_TRANSIT_DRAW_T, 0.5);
 }
 
 #[test]
@@ -174,13 +176,13 @@ fn unplaceable_trains() {
 }
 
 #[test]
-fn flash_period_range() {
-    assert_eq!(flash_period_ms(0.0), FLASH_SLOW_MS);
-    assert_eq!(flash_period_ms(1.0), FLASH_FAST_MS);
-    assert_eq!(flash_period_ms(0.5), 1250);
-    assert_eq!(flash_period_ms(-3.0), FLASH_SLOW_MS);
-    assert_eq!(flash_period_ms(7.0), FLASH_FAST_MS);
-    assert_eq!(flash_period_ms(f32::NAN), FLASH_SLOW_MS);
+fn flash_periods_stopped_slower_than_moving() {
+    // Requirement changed (owner, rev 2): two fixed rates replace the
+    // 2000 -> 500 ms ramp. Stopped pulses slower than moving.
+    assert_eq!(flash_period_ms(false), FLASH_AT_STATION_MS);
+    assert_eq!(flash_period_ms(true), FLASH_MOVING_MS);
+    const { assert!(FLASH_AT_STATION_MS > FLASH_MOVING_MS) };
+    assert_eq!((FLASH_AT_STATION_MS, FLASH_MOVING_MS), (3_000, 1_000));
 }
 
 #[test]
@@ -188,10 +190,12 @@ fn dot_styles() {
     let seg = SegmentId::new(LineId::Red, SOX_35TH, RED_47TH);
     let at = TrainPlacement::AtStation { station: RED_47TH, segment: seg, lane: Lane::Forward };
     let s = dot_style(&at, false);
-    assert_eq!((s.scale, s.opacity, s.flash_ms, s.ring), (1.0, 1.0, None, false));
+    assert_eq!((s.scale, s.opacity, s.flash_ms, s.ring), (1.0, 1.0, FLASH_AT_STATION_MS, false));
     let mv = TrainPlacement::InTransit { segment: seg, fraction: 0.2, lane: Lane::Forward };
     let m = dot_style(&mv, true);
-    assert!(m.scale < 1.0 && m.opacity < 1.0 && m.flash_ms.is_some() && m.ring);
+    assert!(m.scale < 1.0 && m.opacity < 1.0 && m.ring);
+    assert_eq!(m.flash_ms, FLASH_MOVING_MS);
+    assert!(s.flash_ms > m.flash_ms, "stopped pulses slower than moving");
 }
 
 #[test]
@@ -209,6 +213,10 @@ fn snapshot_hides_stale_and_unplaceable_trains() {
     assert_eq!(s.trains.len(), 1);
     assert_eq!(s.trains[0].run, "1");
     assert_eq!(s.trains[0].segment, "Red-40190-41230");
+    // In transit at 50% geographically; drawn at the midpoint either way.
+    assert_eq!(s.trains[0].t, 0.5);
+    assert_eq!(s.trains[0].style.flash_ms, FLASH_MOVING_MS);
+    assert_eq!(serde_json_value(&s)["trains"][0]["style"]["flash_ms"], 1000);
     assert_eq!(s.hidden, 4, "2 skipped by the parser + stale + no position");
     assert_eq!(serde_json_value(&s)["latency"], "slow");
     assert_eq!(serde_json_value(&s)["zone"], "CST");
@@ -281,4 +289,22 @@ fn trains_are_never_drawn_stopped_at_closed_state_lake() {
     // Approaching State/Lake as nextSta.
     let t = train(LineId::G, STATE_LAKE, Some(between(CLARK_LAKE, STATE_LAKE, 0.97)), heading(CLARK_LAKE, STATE_LAKE));
     assert!(matches!(place(&t).unwrap(), TrainPlacement::InTransit { .. }));
+}
+
+#[test]
+fn snapshot_draws_moving_trains_at_midpoint_and_stopped_trains_at_their_station() {
+    // Early in the segment (20%), not at the midpoint geographically.
+    let mut early = train(LineId::Red, RED_47TH, Some(between(SOX_35TH, RED_47TH, 0.2)), heading(SOX_35TH, RED_47TH));
+    early.run = "1".into();
+    let mut late = train(LineId::Red, RED_47TH, Some(between(SOX_35TH, RED_47TH, 0.8)), heading(SOX_35TH, RED_47TH));
+    late.run = "2".into();
+    let mut stopped = train(LineId::Red, RED_47TH, Some(between(SOX_35TH, RED_47TH, 0.99)), heading(SOX_35TH, RED_47TH));
+    stopped.run = "3".into();
+    let p = Positions { timestamp: now(), trains: vec![early, late, stopped], skipped: 0 };
+    let s = build_snapshot(&p, 100, Default::default());
+    assert_eq!(s.trains.len(), 3);
+    assert_eq!((s.trains[0].t, s.trains[0].at_station), (0.5, None));
+    assert_eq!((s.trains[1].t, s.trains[1].at_station), (0.5, None));
+    assert_eq!((s.trains[2].t, s.trains[2].at_station), (1.0, Some(RED_47TH)), "at-station placement unchanged");
+    assert_eq!(s.trains[2].style.flash_ms, FLASH_AT_STATION_MS);
 }

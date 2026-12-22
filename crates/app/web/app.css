@@ -53,24 +53,38 @@ html, body {
 .train.leaving { opacity: 0; pointer-events: none; }
 .train .hit { fill: transparent; }
 .train .dot { transition: r 0.6s ease; }
-.train.moving .dot { animation: flash var(--flash, 2000ms) ease-in-out infinite; }
+/* Every train pulses (a soft fade, never a hard blink) so the open tab is
+   obviously live: slowly while stopped, quicker while moving. Period comes
+   from core (--flash); --phase staggers trains so they don't pulse in sync. */
+.train .body { animation: pulse-stopped var(--flash, 3000ms) ease-in-out var(--phase, 0ms) infinite; }
+.train.moving .body { animation-name: pulse-moving; }
+/* Nose only on stopped trains (moving ones have a comet tail). */
+.train.moving .nose { display: none; }
 .train .ring { fill: none; stroke-width: 1.1; opacity: 0.85; }
 .train .halo { opacity: 0.16; }
 .train.moving .halo { display: none; }
+/* Comet tail: under every dot, faint, fades in once the dot has glided in. */
+.tail { opacity: 1; transition: opacity 0.6s ease; pointer-events: none; }
+.tail.hidden { opacity: 0; transition: opacity 0.3s ease; }
 
-@keyframes flash {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 0.14; }
+@keyframes pulse-stopped {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes pulse-moving {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 0.35; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .train { transition: opacity 0.3s ease; }
-  .train.moving .dot { animation: none; opacity: 0.6; }
+  .train .body { animation: none; opacity: 1; }
+  .train.moving .body { animation: none; opacity: 0.75; }
 }
 
 /* ---- states ---- */
 body.server-down #trains, body.stale #trains { opacity: 0.35; filter: grayscale(0.4); }
-body.server-down .train.moving .dot, body.stale .train.moving .dot { animation-play-state: paused; }
+body.server-down .train .body, body.stale .train .body { animation-play-state: paused; }
 body.cta-down #stage { opacity: 0.12; filter: blur(1.5px) grayscale(0.6); }
 
 /* ---- small corner text ---- */

@@ -7,6 +7,12 @@
   const POLL_MS = 30_000;
   const RETRY_MS = 30_000;
   const R_STATION = 3.7; // full-size dot radius (map units)
+  const GLIDE_MS = 1600; // matches `.train` transform transition in app.css
+  // Comet tail behind a moving dot: length along its lane path (map units,
+  // so it scales with zoom like the track), capped to the track behind it.
+  const TAIL_LEN = R_STATION * 4.2;
+  const TAIL_SAMPLES = 10;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const SVGNS = "http://www.w3.org/2000/svg";
 
   const svg = document.getElementById("cta-map");
@@ -47,8 +53,46 @@
   const hm = (ts) => (ts || "").slice(11, 16);
 
   // ------------------------------------------------------------ trains
-  const trains = new Map(); // key -> { g, dot, ring, halo }
+  const trains = new Map(); // key -> { g, body, dot, nose, ring, halo, tail, grad }
   const pathCache = new Map();
+  // Tails sit in their own layer under every dot, so a tail never hides a dot.
+  const tailsLayer = sv("g", { id: "tails", "aria-hidden": "true" });
+  const tailDefs = sv("defs");
+  tailsLayer.append(tailDefs);
+  trainsLayer.prepend(tailsLayer);
+
+  /** Stable 0..1 pulse phase from the run number, so trains don't pulse in lockstep. */
+  function phaseOf(run) {
+    let h = 2166136261;
+    for (const c of String(run)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    return ((h >>> 0) % 1000) / 1000;
+  }
+
+  /** Point and unit direction of travel at distance `s` along a lane path. */
+  function pointDir(lp, s) {
+    const p = lp.p.getPointAtLength(s);
+    const a = lp.p.getPointAtLength(Math.max(0, s - 0.6));
+    const b = lp.p.getPointAtLength(Math.min(lp.len, s + 0.6));
+    const dx = b.x - a.x, dy = b.y - a.y, n = Math.hypot(dx, dy) || 1;
+    return { x: p.x, y: p.y, ux: dx / n, uy: dy / n };
+  }
+
+  /** Tapered comet tail from distance `s` back along the lane path (toward
+   * where the train came from). Returns null when there's too little track. */
+  function tailGeometry(lp, s, r) {
+    const L = Math.min(TAIL_LEN, s);
+    if (L < r * 1.2) return null;
+    const left = [], right = [];
+    for (let i = 0; i <= TAIL_SAMPLES; i++) {
+      const u = i / TAIL_SAMPLES; // 0 = tip of the tail, 1 = under the dot
+      const q = pointDir(lp, s - L + u * L);
+      const w = 0.15 + r * 0.8 * Math.pow(u, 0.9);
+      left.push(`${(q.x - q.uy * w).toFixed(2)} ${(q.y + q.ux * w).toFixed(2)}`);
+      right.push(`${(q.x + q.uy * w).toFixed(2)} ${(q.y - q.ux * w).toFixed(2)}`);
+    }
+    const tip = lp.p.getPointAtLength(s - L), head = lp.p.getPointAtLength(s);
+    return { d: `M${left.join("L")}L${right.reverse().join("L")}Z`, tip, head };
+  }
 
   function lanePath(segment, lane) {
     const id = `seg-${segment}-${lane}`;
@@ -65,10 +109,23 @@
     const halo = sv("circle", { class: "halo", r: R_STATION * 2.1, fill: color });
     const hit = sv("circle", { class: "hit", r: 7 });
     const ring = sv("circle", { class: "ring", r: R_STATION + 2.2, stroke: color });
+    // The body (dot + nose) is what pulses.
+    const body = sv("g", { class: "body" });
+    const nose = sv("path", { class: "nose", fill: color });
     const dot = sv("circle", { class: "dot", r: R_STATION, fill: color });
-    g.append(halo, hit, ring, dot);
+    body.append(nose, dot);
+    g.append(halo, hit, ring, body);
     trainsLayer.append(g);
-    const rec = { g, dot, ring, halo, data: t };
+    const gid = `tg-${key.replace(/[^A-Za-z0-9_-]/g, "_")}`;
+    const grad = sv("linearGradient", { id: gid, gradientUnits: "userSpaceOnUse" });
+    grad.append(
+      sv("stop", { offset: "0", "stop-color": color, "stop-opacity": "0" }),
+      sv("stop", { offset: "1", "stop-color": color, "stop-opacity": "0.6" }),
+    );
+    tailDefs.append(grad);
+    const tail = sv("path", { class: "tail hidden", fill: `url(#${gid})` });
+    tailsLayer.append(tail);
+    const rec = { g, body, dot, nose, ring, halo, tail, grad, tailKey: undefined, tailTimer: 0, data: t };
     g.addEventListener("pointerenter", () => hoverShow(() => trainPopup(rec.data), g));
     g.addEventListener("pointerleave", hoverHide);
     g.addEventListener("click", (ev) => { ev.stopPropagation(); pin(() => trainPopup(rec.data), g); });
@@ -80,16 +137,46 @@
     rec.data = t;
     const lp = lanePath(t.segment, t.lane);
     if (!lp) return false;
-    const pt = lp.p.getPointAtLength(Math.max(0, Math.min(1, t.t)) * lp.len);
+    const s = Math.max(0, Math.min(1, t.t)) * lp.len;
+    const pt = pointDir(lp, s);
     if (first) rec.g.style.transition = "none";
     rec.g.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
     if (first) { void rec.g.getBoundingClientRect(); rec.g.style.transition = ""; }
     const moving = !t.at_station;
     rec.g.classList.toggle("moving", moving);
-    rec.dot.setAttribute("r", (R_STATION * t.style.scale).toFixed(2));
-    rec.g.style.setProperty("--flash", `${t.style.flash_ms || 2000}ms`);
+    const r = R_STATION * t.style.scale;
+    rec.dot.setAttribute("r", r.toFixed(2));
+    // Stopped: a small nose on the side it will leave from (direction of travel).
+    const deg = (Math.atan2(pt.uy, pt.ux) * 180) / Math.PI;
+    rec.nose.setAttribute("d", `M${(r * 0.4).toFixed(2)} ${(-r * 0.78).toFixed(2)}L${(r + 2.8).toFixed(2)} 0L${(r * 0.4).toFixed(2)} ${(r * 0.78).toFixed(2)}Z`);
+    rec.nose.setAttribute("transform", `rotate(${deg.toFixed(1)})`);
+    // Pulse: fixed period from core; phase staggered per run.
+    const period = t.style.flash_ms || 3000;
+    rec.body.style.setProperty("--flash", `${period}ms`);
+    rec.body.style.setProperty("--phase", `${-Math.round(phaseOf(t.run) * period)}ms`);
     rec.ring.style.display = t.style.ring ? "" : "none";
+    updateTail(rec, lp, s, r, moving, first);
     return true;
+  }
+
+  /** Redraw the comet tail when the train's drawn position changes. The dot
+   * glides there over GLIDE_MS, so the old tail fades out, and the new one is
+   * drawn at the destination and fades in once the dot has arrived. */
+  function updateTail(rec, lp, s, r, moving, first) {
+    const key = moving ? `${lp.p.id}@${s.toFixed(1)}` : null;
+    if (key === rec.tailKey) return;
+    rec.tailKey = key;
+    clearTimeout(rec.tailTimer);
+    const draw = () => {
+      const geo = moving ? tailGeometry(lp, s, r) : null;
+      if (!geo) { rec.tail.classList.add("hidden"); return; }
+      rec.tail.setAttribute("d", geo.d);
+      for (const [k, v] of [["x1", geo.tip.x], ["y1", geo.tip.y], ["x2", geo.head.x], ["y2", geo.head.y]]) rec.grad.setAttribute(k, v.toFixed(2));
+      requestAnimationFrame(() => requestAnimationFrame(() => rec.tail.classList.remove("hidden")));
+    };
+    if (first || reducedMotion.matches) { draw(); return; }
+    rec.tail.classList.add("hidden");
+    rec.tailTimer = setTimeout(draw, GLIDE_MS);
   }
 
   function renderTrains(list) {
@@ -111,13 +198,16 @@
 
   function dropTrain(key, rec, fade) {
     trains.delete(key);
+    clearTimeout(rec.tailTimer);
     // pointerleave never fires for a removed element, so close its popup here.
     if (popupAnchor === rec.g) hidePopup();
+    const remove = () => { rec.g.remove(); rec.tail.remove(); rec.grad.remove(); };
     if (fade) {
       rec.g.classList.add("leaving");
-      setTimeout(() => rec.g.remove(), 900);
+      rec.tail.classList.add("hidden");
+      setTimeout(remove, 900);
     } else {
-      rec.g.remove();
+      remove();
     }
   }
 
