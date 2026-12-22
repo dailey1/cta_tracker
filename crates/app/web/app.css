@@ -44,6 +44,13 @@ html, body {
 .station:hover .st, .station.active .st { stroke: #707070; }
 .station.closed .st { fill: #F6F4EF; stroke: #9b9b9b; stroke-dasharray: 2.2 1.6; }
 .station .xmark { stroke: #8a8a8a; stroke-width: 1.2; stroke-linecap: round; fill: none; }
+/* Long-term closures (Q6/Q35): faded into the background, no ✕. */
+.station.long-term, .lbl.long-term { opacity: 0.3; } /* Q49 */
+/* Unclear service alert (Q36): small, faint amber ring; details in the popup. */
+.st-unclear { fill: none; stroke: #E0A030; stroke-width: 1; opacity: 0.5; pointer-events: none; }
+/* Purple Express band (Q10/Q39): faded while no express train is running. */
+#line-P .pexp { transition: opacity 1.5s ease; }
+#line-P.pexp-off .pexp { opacity: 0.12; }
 .lbl { cursor: pointer; transition: fill 0.2s ease; }
 .lbl.active { fill: #555; }
 
@@ -52,7 +59,10 @@ html, body {
 .train.entering { opacity: 0; }
 .train.leaving { opacity: 0; pointer-events: none; }
 .train .hit { fill: transparent; }
-.train .dot { transition: r 0.6s ease; }
+.train .dot { transition: r 0.6s ease, fill 0.6s ease, stroke 0.6s ease; }
+/* Crisp dark edge (colour set in app.js) so a dot reads above its 3.8-wide track. */
+.train .dot, .train .nose { stroke-width: 1.4; stroke-linejoin: round; paint-order: stroke; }
+.train .nose { transition: fill 0.6s ease, stroke 0.6s ease; }
 /* Every train pulses (a soft fade, never a hard blink) so the open tab is
    obviously live: slowly while stopped, quicker while moving. Period comes
    from core (--flash); --phase staggers trains so they don't pulse in sync. */
@@ -60,7 +70,7 @@ html, body {
 .train.moving .body { animation-name: pulse-moving; }
 /* Nose only on stopped trains (moving ones have a comet tail). */
 .train.moving .nose { display: none; }
-.train .ring { fill: none; stroke-width: 1.1; opacity: 0.85; }
+.train .ring { fill: none; stroke-width: 1.4; opacity: 0.85; }
 .train .halo { opacity: 0.16; }
 .train.moving .halo { display: none; }
 /* Comet tail: under every dot, faint, fades in once the dot has glided in. */
@@ -178,6 +188,7 @@ body.cta-down #stage { opacity: 0.12; filter: blur(1.5px) grayscale(0.6); }
 .popup .muted { color: var(--ink-soft); }
 .popup .foot { margin-top: 8px; font-size: 10.5px; color: var(--ink-soft); letter-spacing: 0.2px; }
 .popup .alert { margin-top: 8px; padding-top: 7px; border-top: 1px solid #ecebe6; font-size: 11.5px; color: #6a5a45; }
+.popup .alert .detail { margin-top: 3px; color: #7d7466; font-size: 11px; line-height: 1.35; }
 
 /* ---- CTA down overlay ---- */
 .overlay {

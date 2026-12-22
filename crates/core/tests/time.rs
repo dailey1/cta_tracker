@@ -53,3 +53,14 @@ fn dst_boundaries_other_years() {
     assert_eq!(t("2028-11-05T02:00:00").zone(), Zone::Cst);
     assert_eq!(Zone::Cdt.as_str(), "CDT");
 }
+
+#[test]
+fn twelve_hour_clock_with_a_p() {
+    assert_eq!(t("2026-12-21T15:09:59").clock12(), "3:09p", "pm, no leading zero, seconds rounded down");
+    assert_eq!(t("2026-12-21T00:00:00").clock12(), "12:00a", "midnight");
+    assert_eq!(t("2026-12-21T00:42:00").clock12(), "12:42a");
+    assert_eq!(t("2026-12-21T12:15:00").clock12(), "12:15p", "noon");
+    assert_eq!(t("2026-12-21T09:05:00").clock12(), "9:05a");
+    assert_eq!(t("2026-12-21T11:59:59").clock12(), "11:59a");
+    assert_eq!(t("2026-12-21T23:59:00").clock12(), "11:59p");
+}

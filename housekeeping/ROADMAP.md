@@ -6,7 +6,7 @@ reason. Ground truth: CLAUDE.md, SPEC.md, questions.md. The per-commit
 history is in DIFFLOG.md.
 
 Every milestone ends in one commit named `Checkpoint N: <title>`, tagged
-`cp-N`. A checkpoint is only made when all three checks pass:
+`cp-N`. A checkpoint is only made when all four checks pass:
 
     cargo test
     cargo clippy --all-targets -- -D warnings
@@ -51,6 +51,10 @@ every station resolved from open data, only 0/45/90° runs) and fails loudly.
   to the right of b→a). Here `a < b` by map id.
 - Hidden centerline per segment, `segc-<line>-<a>-<b>`, used to draw the
   dashed/hatched blockage overlay.
+- **[cp-10]** Purple paths on the express stretch (Howard–Loop, visible and
+  hidden) carry `class="pexp"`; the page fades them via `#line-P.pexp-off`.
+  A static `#legend` group sits in the lake. The viewBox is fitted around
+  all content with a 44-unit margin (map v3, `tools/layout_v3.py`).
 - Station marker group: `st-<mapid>`, with `data-name` and `data-lines`.
   Station label: `lbl-<mapid>`.
 - An in-transit dot goes at `getPointAtLength(fraction * length)` on the
@@ -101,10 +105,22 @@ per-line direction data:
    300 s → hidden.
 
 ### Alert mapping
-Only structured `ImpactedService` entries are used. Elevator alerts appear
-in the popup only. One station → closed. A run of consecutive stations →
-partial (dashed) or no service (hatched + banner). Anything unclear goes in
-the line-note banner.
+Only structured `ImpactedService` entries are used. **[cp-10]** Elevator,
+escalator and facility alerts are dropped everywhere (Q9). Station states:
+`closed` (dashed ✕), `long_term` (faded at 30%: an end date 30+ days from start, or no end date
+and active 30+ days, plus
+static State/Lake; Q6/Q35), `unclear` (faint amber ring + headline in the
+popup with CTA's short description; Q2/Q36/Q48), `notice` (popup only, for stations on a drawn stretch). A
+run of consecutive stations → partial (dashed) or no service (hatched +
+banner). Line-wide alerts go in the banner by the Q17 rule.
+
+### Purple Express band **[cp-10]**
+Lit while a Purple train is placed south of Howard (not standing at Howard),
+held 10 min after the last one by CTA timestamps (Q10/Q39). The hold state
+(`PexpBand`) is kept by the caller, so core has no clock. Follow-ups: put a
+per-segment `pexp` flag into the generated data (the LED map will need it;
+today the map class and core's latitude rule are kept equal by a contract
+test), and merge `build_snapshot` / `build_snapshot_with` into one builder.
 
 ## 3. crates/app (std)
 axum + tokio, reqwest (rustls, connect 5 s / total 10 s), tracing.
@@ -132,6 +148,8 @@ axum + tokio, reqwest (rustls, connect 5 s / total 10 s), tracing.
 | 6 | Live page | map contract test; dots on lanes; popups (hover / pin / Esc), next 3 arrivals, CST/CDT note; visibility pause; CTA-down fade + overlay; slow note; server-down banner; zoom/pan | `cp-6` |
 | 7 | Alerts → blockages | core status tests; ring + ✕, dashed, hatched + banner | `cp-7` |
 | 8 | Polish + docs | README, howto.md, architect + reviewer pass clean | `cp-8`, `v0.1` |
+| 9 | Map v2 + train dots rev 2 | landscape NYC-style map; comet tails, two flash rates, midpoint drawing | `cp-9` |
+| 10 | Map v3 + page polish + alert states | 4 checks pass; map contract incl. pexp tag + legend; status tests (elevator dropped, long_term/closed/unclear/notice, Purple Express hold); 12-hour clock tests; routes assert 15 s refresh and 45/min burst 12 | `cp-10` |
 
 Milestones 2–4 depend only on fixtures. Milestone 6 needs a map that follows
 the id contract, not an approved one.

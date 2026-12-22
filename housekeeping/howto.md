@@ -49,28 +49,35 @@ For example: `cargo run --release -p cta-app -- --port 9000`
 | Do | Result |
 |---|---|
 | Hover a train dot | line, run number, destination, next station, delayed flag |
-| Hover a station | its lines, the next 3 arrivals, any notices (e.g. elevator out) |
+| Hover a station | its lines, the next 3 arrivals, any train-service alert there |
 | Click a dot or station | the popup stays until you click elsewhere or press **Esc** |
 | Scroll | zoom around the cursor |
 | Drag | pan |
 | Double-click / **Reset view** | back to the whole map |
 
 **What you're seeing**
-- **Solid dot with a soft halo**: a train at a station.
-- **Small, dimmer, flashing dot**: a train between stations. It flashes faster
-  as it nears the next station, and glides to its new spot every 30 s.
+- **Darker dot with a soft halo and a small pointer**: a train stopped at a
+  station (slow pulse; the pointer shows its direction).
+- **Brighter dot with a fading comet tail**: a train between stations, drawn
+  halfway along (quicker pulse; the tail trails behind it). Dots glide to
+  their new spot every 15 s.
 - **Ring around a dot**: CTA reports that train as delayed.
 - **Dashed stretch of line**: delays or reroutes there.
 - **Hatched gray stretch, plus a banner at the top**: no service there.
-- **Hollow dashed station with ✕**: station closed (State/Lake is closed
-  until 2029).
+- **Hollow dashed station with ✕**: station closed for now.
+- **Faded station**: closed long-term (30+ days; State/Lake until 2029).
+  A closure posted with no end date keeps the ✕ for its first 30 days.
+- **Faint amber ring around a station**: a service alert mentions it; hover
+  for the text.
+- **Faded purple stretch Howard–Loop**: no Purple Express running.
+- A small legend sits in the lake, lower right.
 - **Lower-right corner**: when the data was last updated, in Central time
   (CST/CDT), whatever your computer's time zone.
 
 **When something's wrong**
 - **The whole map fades out with "Connection to the CTA is down"**: the CTA
-  isn't answering, or it rejected the request. If the small line underneath
-  mentions the API key, check `api.key`.
+  isn't answering, or it rejected the request. If it persists, see
+  Troubleshooting below.
 - **A banner says "Can't reach the local server"**: the server stopped. The
   last dots stay, dimmed. Start the server again and the page recovers by
   itself.
@@ -87,7 +94,7 @@ CTA requests.
 | `API key file not found: api.key` | Create `api.key` (step 1.3), or run from the repo root |
 | `API key file is empty` / `must contain only the key` | Put just the key on one line |
 | `cannot listen on 127.0.0.1:8080` | Something else uses the port: add `-- --port 9000` |
-| `WARN CTA request failed endpoint="positions" error="cta"` | The CTA refused the request (bad key or daily limit). The page explains which. |
+| `WARN CTA request failed endpoint="positions" error="cta"` | The CTA refused the request: check that `api.key` holds a valid key and that today's calls are under the 100k/day limit. (The page only says the connection is down.) |
 | `... error="timeout"` / `"network"` | No internet, or the CTA is down. The page retries every 30 s. |
 | Browser shows `unknown host (start with --allow-host NAME ...)` | You opened it by a hostname: add `--allow-host thatname`, or use the IP address |
 | Station popup says "Busy, try again in a moment" | Arrivals are rate-limited to protect your daily CTA quota; wait a few seconds |

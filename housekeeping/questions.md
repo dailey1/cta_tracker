@@ -64,6 +64,15 @@ Questions are never deleted: once answered they move here with the answer.
 | Q39 | (from Q10) When is the Purple Express "active"? CTA reports express runs as ordinary Purple trains. | your suggestions are fine → default adopted: Band shows when any Purple train is placed south of Howard (on the Red/Purple trunk or the Loop); fades 10 min after the last one leaves. | 2026-12-21 |
 | Q40 | (from Q34) What goes in the basic legend? | your suggestions are fine → default adopted: Five rows: moving train, stopped train, closed station, unclear alert (amber ring), no service (hatched). Small, grey text, lower right in the lake. | 2026-12-21 |
 | Q41 | Before I commit the wave as checkpoint cp-10: run the architect and code-reviewer agents over it (they report only, never commit)? | your suggestions are fine → default adopted: Yes, then you check it live before the tag. | 2026-12-21 |
+| Q42 | (page agent) The CTA-down screen now shows only "Connection to the CTA is down" as the heading, but still has one plain sentence under it ("Live train data isn't available right now…") and a small "Last good data: 3:09p" line. Keep those two, or heading only? | keep both, i like the last known state time | 2026-12-21 |
+| Q43 | (page agent) Normal refresh is now 15 s; after a failed refresh the page waits 30 s before retrying. Keep 30 s while the CTA is down? | this is fine | 2026-12-21 |
+| Q44 | (page agent) "Last updated" now reads "3:09p" with no seconds, matching the 12-hour style. OK? | yes, this is good | 2026-12-21 |
+| Q45 | (map agent) Legend dots are slightly smaller than the live train dots (4.2 vs 4.8) to keep the legend calm. Match them? | this is fine, they don't need to perfectly match, we can adjust in the future if needed. | 2026-12-21 |
+| Q46 | (map agent) The wider river now just touches the Grand and Merch. Mart station markers (true to life: the Mart sits on the river). Add a little clearance? | this is fine that its touching | 2026-12-21 |
+| Q47 | (alerts agent, refines Q35) CTA emergency closures (e.g. "Jarvis Temporarily Closed" for police activity) usually have **no end date**. Under "no end date = long-term" they would draw faded, quieter than a short closure. Count a no-end-date closure as long-term only once it has been active 30+ days, and show the ✕ until then?  The code reviewer flagged the same for incidents ("No trains at X due to police activity"), which also come with no end date. | yea, if there is no end date then just 30 days, but if it says an end date that is 30+ days out then gray it out → Done: no end date fades only after 30 days active; an end date 30+ days from start (or from now) fades at once. | 2026-12-21 |
+| Q48 | (alerts agent) A delay alert naming single stations that don't form a stretch (e.g. "Delays at Howard") gets the faint amber ring. OK? | yes, explain in the pop up what the error is. → Done: popup shows CTA's short description under the headline. | 2026-12-21 |
+| Q49 | (alerts agent) Long-term closed stations (marker and label) are drawn at 22% opacity. OK, or adjust after seeing it live? | lets raise it to 30%, 22% is a little too faded → Done: 30%. | 2026-12-21 |
+| Q50 | (architect) Correction to my Q5/Q23 table: at 60 arrivals/min, the absolute worst case (someone hovering new stations nonstop for 24 h) is about 92.5k calls/day (86.4k arrivals + 5.8k positions + 0.3k alerts), close to the 100k limit. I had wrongly put it at ~35k. Real use is a few hundred arrivals a day. Keep 60/min, or lower to 45/min (~71k worst case)? | this is fine → Done: 45/min, burst 12. | 2026-12-21 |
 
 ## Decisions made (and why)
 
@@ -104,9 +113,10 @@ Questions are never deleted: once answered they move here with the answer.
 - A soft **halo** behind at-station dots, so stopped trains read at a glance.
 - **Reset view** button, shown only when zoomed or panned.
 - Hint line on the CTA-down screen for "API key rejected" and "daily limit
-  reached".
+  reached". **Superseded by Q19 (removed in cp-10).**
 - Station popups list that station's notices (e.g. elevator out of service),
-  because those are most of the CTA's live alerts.
+  because those are most of the CTA's live alerts. **Superseded by Q9: elevator
+  and facility notices are dropped (cp-10); popups show train-service alerts only.**
 - `/health` also reports the last successful data time and the last error class
   (positions and alerts separately).
 - Review hardening (cp-8): CTA failures are shared for 10 s (alerts 60 s) instead

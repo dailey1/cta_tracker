@@ -23,8 +23,8 @@ map.
 
 ## How it works
 
-    browser ──every 30 s (visible tab only)──> /api/snapshot
-      app: cache (30 s positions, 5 min alerts; one CTA call shared by
+    browser ──every 15 s (visible tab only)──> /api/snapshot
+      app: cache (15 s positions, 5 min alerts; one CTA call shared by
            simultaneous requests) ──> CTA Train Tracker / Customer Alerts
       core: classify errors → parse → place each train on a segment
             (at station, or fraction + lane) → map alerts → Snapshot JSON

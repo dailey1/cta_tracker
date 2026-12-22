@@ -3,7 +3,7 @@
 
 Inputs:  data/cta_l_stops.json  (City of Chicago open data: ids, names, lat/lon)
          tools/layout_v<N>.py    (map x/y, bends, label hints, palette);
-                                 v2 (default) is served, v1 is the first draft
+                                 v3 (default) is served, v1/v2 are earlier drafts
 Outputs: data/network.json                (human-readable dump)
          crates/core/src/network_gen.rs   (static tables for core)
          crates/app/web/map.svg           (served by the app)
@@ -11,7 +11,7 @@ Outputs: data/network.json                (human-readable dump)
          artifacts/map_v<N>_preview.svg   (review copy with demo trains)
 
 Standard library only. Run from the repo root:
-    python3 tools/build_map.py --version 2
+    python3 tools/build_map.py --version 3 --layout 3
 """
 import argparse
 import importlib
@@ -214,9 +214,10 @@ def build(L):
     labels = {}      # map_id -> (hint, size)
     art = {}         # line -> [(pts, closed)]
     segments = {}    # (line, a, b) -> pts (a<b)
+    seg_cls = {}     # (line, a, b) -> extra class from the layout path(s), e.g. "pexp"
 
     for lid, *_ in LINES:
-        edges = []   # (key_u, key_v, pts)
+        edges = []   # (key_u, key_v, pts, cls)
         art[lid] = []
         for pth in L.LAYOUT[lid]:
             pts, keys = [], []
@@ -239,43 +240,48 @@ def build(L):
                 pts.append(pt)
             if L.CHECK_ANGLES:
                 check_angles(dedupe(pts), pth["closed"], f"{lid} path")
-            art[lid].append((dedupe(pts), pth["closed"]))
+            cls = pth.get("cls")
+            art[lid].append((dedupe(pts), pth["closed"], cls))
             for (i, u), (j, v) in zip(keys, keys[1:]):
-                edges.append((u, v, pts[i:j + 1]))
+                edges.append((u, v, pts[i:j + 1], cls))
             if pth["closed"]:
                 (i, u), (j, v) = keys[-1], keys[0]
-                edges.append((u, v, pts[i:] + pts[:j + 1]))
+                edges.append((u, v, pts[i:] + pts[:j + 1], cls))
         # station-to-station segments, walking through junctions
         adj = {}
-        for u, v, p in edges:
-            adj.setdefault(u, []).append((v, p))
-            adj.setdefault(v, []).append((u, list(reversed(p))))
+        for u, v, p, c in edges:
+            adj.setdefault(u, []).append((v, p, c))
+            adj.setdefault(v, []).append((u, list(reversed(p)), c))
 
-        def walk(node, geom, seen):
-            for nxt, p in adj.get(node, []):
+        def walk(node, geom, seen, classes):
+            for nxt, p, c in adj.get(node, []):
                 if nxt in seen:
                     continue
                 g = geom + p[1:] if geom else list(p)
+                cs = classes + [c]
                 if nxt[0] == "s":
-                    yield nxt[1], g
+                    yield nxt[1], g, cs
                 else:
-                    yield from walk(nxt, g, seen | {nxt})
+                    yield from walk(nxt, g, seen | {nxt}, cs)
 
         for node in list(adj):
             if node[0] != "s":
                 continue
-            for other, g in walk(node, [], {node}):
+            for other, g, cs in walk(node, [], {node}, []):
                 a, b = node[1], other
                 if a == b:
                     continue
                 key = (lid, min(a, b), max(a, b))
                 if key not in segments:
                     segments[key] = dedupe(g if a < b else list(reversed(g)))
+                    # a segment takes a class only if every piece of it has it
+                    if cs and cs[0] and all(c == cs[0] for c in cs):
+                        seg_cls[key] = cs[0]
 
     for m in used:
         if m not in labels:
             labels[m] = ("r", None)
-    return stations, used, line_pts, labels, art, segments
+    return stations, used, line_pts, labels, art, segments, seg_cls
 
 
 # --------------------------------------------------------------------------
@@ -286,9 +292,64 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
 
 
-def viewbox(L, line_pts):
+def text_box(x, y, text, fs, anchor="start", rot=0):
+    """Rough bounding box (x0, y0, x1, y1) of a text run; good enough for fitting."""
+    w, h = len(text) * fs * 0.56, fs
+    if rot:   # -45 degrees, about (x, y)
+        k = math.sqrt(0.5)
+        if anchor == "end":
+            ex, ey = x - w * k, y + w * k
+        else:
+            ex, ey = x + w * k, y - w * k
+        return min(x, ex) - h, min(y, ey) - h, max(x, ex) + h, max(y, ey) + h
+    x0 = {"start": x, "middle": x - w / 2, "end": x - w}[anchor]
+    return x0, y - h, x0 + w, y + h * 0.3
+
+
+def label_box(L, hint, box, text, fs):
+    attrs = label_attrs(L, hint, box)
+    vals = dict(kv.split("=", 1) for kv in attrs.replace('"', "").split(" ") if "=" in kv)
+    x, y = float(vals["x"]), float(vals["y"])
+    return text_box(x, y, text, fs, vals.get("text-anchor", "start"), rot="transform" in attrs)
+
+
+def content_box(L, used, line_pts, labels):
+    """Bounding box of every station, station label and line name."""
+    boxes = [station_box(L, line_pts[m]) for m in used]
+    short = dict(SHORT, **getattr(L, "SHORT", {}))
+    for m in used:
+        hint, size = labels[m]
+        boxes.append(label_box(L, hint, station_box(L, line_pts[m]),
+                               short.get(used[m]["name"], used[m]["name"]), size or L.LABEL_FS))
+    for lid, x, y, anchor in L.LINE_NAMES:
+        boxes.append(text_box(x, y, LINE_BY_ID[lid][1] + " Line", L.LNAME_FS, anchor))
+    lx, ly, lfs, _ = L.LAKE_TEXT
+    x0, y0, x1, y1 = text_box(lx, ly, "LAKE MICHIGAN", lfs)
+    boxes.append((x0, y0, x1 + 13 * 3, y1))        # letter-spacing 3
+    if getattr(L, "LEGEND", None):
+        boxes.append(legend_box(L))
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def viewbox(L, line_pts, labels=None, used=None):
     if getattr(L, "VIEWBOX", None):
         return L.VIEWBOX
+    if getattr(L, "VIEW_MARGIN", None) is not None:
+        # Fit around stations, labels and line names, then a margin on all
+        # four sides, then widen (or heighten) to the target aspect ratio.
+        x0, y0, x1, y1 = content_box(L, used, line_pts, labels)
+        m = L.VIEW_MARGIN
+        x0, y0, x1, y1 = x0 - m, y0 - m, x1 + m, y1 + m
+        w, h = x1 - x0, y1 - y0
+        aspect = getattr(L, "VIEW_ASPECT", w / h)
+        if w / h < aspect:
+            grow = h * aspect - w
+            x0, w = x0 - grow / 2, w + grow
+        else:
+            grow = w / aspect - h
+            y0, h = y0 - grow / 2, h + grow
+        return round(x0), round(y0), round(w), round(h)
     xs = [p[0] for d in line_pts.values() for p in d.values()]
     ys = [p[1] for d in line_pts.values() for p in d.values()]
     pl, pr, pt, pb = L.VIEW_PAD
@@ -321,8 +382,9 @@ def label_attrs(L, hint, box, nudge=(0, 0)):
     sys.exit(f"build_map: bad label hint {hint!r}")
 
 
-def svg(L, version, used, line_pts, labels, art, segments, demo=False):
-    minx, miny, w, h = viewbox(L, line_pts)
+def svg(L, version, used, line_pts, labels, art, segments, seg_cls=None, demo=False):
+    seg_cls = seg_cls or {}
+    minx, miny, w, h = viewbox(L, line_pts, labels, used)
     lane, corner, st_r = L.LANE, L.CORNER, L.ST_R
     o = []
     o.append(f'<svg xmlns="http://www.w3.org/2000/svg" id="cta-map" '
@@ -364,9 +426,10 @@ def svg(L, version, used, line_pts, labels, art, segments, demo=False):
     o.append('<g id="lines">')
     for lid, _, color, _, _ in LINES:
         o.append(f'<g id="line-{lid}" class="line" stroke="{color}" opacity="{L.LINE_OPACITY}">')
-        for pts, closed in art[lid]:
+        for pts, closed, cls in art[lid]:
+            c = f"lane {cls}" if cls else "lane"
             for side in (-lane, lane):
-                o.append(f'<path class="lane" d="{rounded(offset(pts, side, closed), corner, closed)}"/>')
+                o.append(f'<path class="{c}" d="{rounded(offset(pts, side, closed), corner, closed)}"/>')
         o.append("</g>")
     o.append("</g>")
 
@@ -376,10 +439,12 @@ def svg(L, version, used, line_pts, labels, art, segments, demo=False):
     # Hidden per-segment geometry for dot placement and status overlays.
     o.append('<g id="segments" fill="none" stroke="none" visibility="hidden">')
     for (lid, a, b), pts in sorted(segments.items()):
-        o.append(f'<path id="segc-{lid}-{a}-{b}" d="{rounded(pts, corner)}"/>')
-        o.append(f'<path id="seg-{lid}-{a}-{b}-f" d="{rounded(offset(pts, lane), corner)}"/>')
+        # class goes before id: tests and tools match `id="..." d="`
+        c = f'class="{seg_cls[(lid, a, b)]}" ' if (lid, a, b) in seg_cls else ""
+        o.append(f'<path {c}id="segc-{lid}-{a}-{b}" d="{rounded(pts, corner)}"/>')
+        o.append(f'<path {c}id="seg-{lid}-{a}-{b}-f" d="{rounded(offset(pts, lane), corner)}"/>')
         rev = list(reversed(pts))
-        o.append(f'<path id="seg-{lid}-{a}-{b}-r" d="{rounded(offset(rev, lane), corner)}"/>')
+        o.append(f'<path {c}id="seg-{lid}-{a}-{b}-r" d="{rounded(offset(rev, lane), corner)}"/>')
     o.append("</g>")
 
     # Stations: capsule spanning every line point of the station.
@@ -422,11 +487,64 @@ def svg(L, version, used, line_pts, labels, art, segments, demo=False):
                  f'fill="{name_colors.get(lid, color)}" opacity="{L.LNAME_OPACITY}">{name} Line</text>')
     o.append("</g>")
 
+    if getattr(L, "LEGEND", None):
+        o.append(legend(L))
+
     o.append('<g id="trains"></g>')
     if demo:
         o.append(demo_trains(L, segments, line_pts))
     o.append("</svg>")
     return "\n".join(o) + "\n"
+
+
+LEGEND_ROW = 17
+LEGEND_ROWS = ["moving train", "stopped train", "closed station", "unclear alert", "no service"]
+
+
+def legend_box(L):
+    gx, gy = L.LEGEND
+    w = 38 + max(len(t) for t in LEGEND_ROWS) * 9 * 0.56
+    return gx, gy - 8, gx + w, gy + (len(LEGEND_ROWS) - 1) * LEGEND_ROW + 8
+
+
+def legend(L):
+    """Small static key, lower right in the lake. Decorative: no pointer events."""
+    gx, gy = L.LEGEND
+    ink, amber = L.LEGEND_TEXT, getattr(L, "AMBER", "#E0A030")
+    red = LINE_BY_ID["Red"][2]
+    r, st_r, row = 4.2, L.ST_R, LEGEND_ROW
+    o = [f'<g id="legend" pointer-events="none" transform="translate({f(gx)} {f(gy)})" '
+         f'font-size="9" fill="{ink}" letter-spacing=".3">',
+         f'<defs><linearGradient id="legend-tail" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="22" y2="0">'
+         f'<stop offset="0" stop-color="{red}" stop-opacity="0"/>'
+         f'<stop offset="1" stop-color="{red}" stop-opacity=".55"/></linearGradient></defs>']
+    cx, tx = 22, 38
+    for i, text in enumerate(LEGEND_ROWS):
+        y = i * row
+        if i == 0:
+            o.append(f'<path d="M{f(cx - 20)} {f(y)}H{f(cx)}" stroke="url(#legend-tail)" '
+                     f'stroke-width="{f(r * 1.4)}" stroke-linecap="round" fill="none"/>')
+            o.append(f'<circle cx="{f(cx)}" cy="{f(y)}" r="{f(r)}" fill="{red}" opacity=".9"/>')
+        elif i == 1:
+            o.append(f'<circle cx="{f(cx)}" cy="{f(y)}" r="{f(r)}" fill="#8E0A22" '
+                     f'stroke="#2A2A2A" stroke-width="1.1"/>')
+        elif i == 2:
+            k = st_r * 0.55
+            o.append(f'<circle cx="{f(cx)}" cy="{f(y)}" r="{f(st_r)}" fill="{L.LAND}" stroke="#9B9B9B" '
+                     f'stroke-width="{f(L.ST_STROKE_W)}" stroke-dasharray="2.2 1.6"/>')
+            o.append(f'<path d="M{f(cx - k)} {f(y - k)}L{f(cx + k)} {f(y + k)}M{f(cx + k)} {f(y - k)}'
+                     f'L{f(cx - k)} {f(y + k)}" stroke="#8A8A8A" stroke-width="1.2" '
+                     f'stroke-linecap="round" fill="none"/>')
+        elif i == 3:
+            o.append(f'<circle cx="{f(cx)}" cy="{f(y)}" r="{f(st_r + 2.6)}" fill="none" stroke="{amber}" '
+                     f'stroke-width="1.4" stroke-opacity=".5"/>')
+            o.append(f'<circle class="st" cx="{f(cx)}" cy="{f(y)}" r="{f(st_r)}"/>')
+        else:
+            o.append(f'<path d="M{f(cx - 12)} {f(y)}H{f(cx + 8)}" stroke="url(#hatch)" stroke-width="8" '
+                     f'stroke-linecap="round" fill="none"/>')
+        o.append(f'<text x="{f(tx)}" y="{f(y + 3.2)}">{text}</text>')
+    o.append("</g>")
+    return "\n".join(o)
 
 
 def station_box(L, pts_by_line):
@@ -490,19 +608,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", type=int, required=True, help="map version N for artifacts/map_vN.svg")
     ap.add_argument("--no-rust", action="store_true", help="skip network_gen.rs")
-    ap.add_argument("--layout", type=int, help="layout to use (default: 1 for --version 1, else 2)")
+    ap.add_argument("--layout", type=int, help="layout to use (default: same as --version; 3 for 3+)")
     ap.add_argument("--out", help="write into this directory instead of the repo (for review)")
     args = ap.parse_args()
     out = os.path.abspath(args.out) if args.out else ROOT
-    L = importlib.import_module(f"layout_v{args.layout or (1 if args.version == 1 else 2)}")
-    _, used, line_pts, labels, art, segments = build(L)
+    default = {1: 1, 2: 2}.get(args.version, 3)
+    L = importlib.import_module(f"layout_v{args.layout or default}")
+    _, used, line_pts, labels, art, segments, seg_cls = build(L)
     write(os.path.join(out, "data", "network.json"),
           json.dumps(network_json(used, line_pts, segments), indent=1) + "\n")
-    base = svg(L, args.version, used, line_pts, labels, art, segments)
+    base = svg(L, args.version, used, line_pts, labels, art, segments, seg_cls)
     write(os.path.join(out, "crates", "app", "web", "map.svg"), base)
     write(os.path.join(out, "artifacts", f"map_v{args.version}.svg"), base)
     write(os.path.join(out, "artifacts", f"map_v{args.version}_preview.svg"),
-          svg(L, args.version, used, line_pts, labels, art, segments, demo=True))
+          svg(L, args.version, used, line_pts, labels, art, segments, seg_cls, demo=True))
     if not args.no_rust:
         import rustgen  # noqa: E402  (sibling module)
         write(os.path.join(out, "crates", "core", "src", "network_gen.rs"),

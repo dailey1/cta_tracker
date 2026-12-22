@@ -89,3 +89,46 @@ fn lane_paths_run_with_travel_and_sit_on_the_right() {
         }
     }
 }
+
+/// Purple Express contract: the page fades the Howard-to-Loop stretch when no
+/// express trains run, so every Purple path there (visible lanes in
+/// `#line-P`, hidden lane paths and centrelines) carries `class="pexp"`, and
+/// nothing on the Linden–Howard local stretch does.
+#[test]
+fn purple_express_stretch_is_tagged_pexp_and_only_south_of_howard() {
+    use cta_core::ids::{LineId, MapId};
+
+    // Visible line art: some #line-P lanes are pexp, some (Linden–Howard) are not.
+    let start = MAP.find("id=\"line-P\"").expect("#line-P group");
+    let group = &MAP[start..start + MAP[start..].find("</g>").expect("end of #line-P")];
+    assert!(group.contains("class=\"lane pexp\""), "#line-P has no pexp lanes");
+    assert!(group.contains("class=\"lane\""), "#line-P local (Linden–Howard) lanes must not be pexp");
+    for other in ["line-Red", "line-Brn", "line-Y"] {
+        let s = MAP.find(&format!("id=\"{other}\"")).unwrap();
+        let g = &MAP[s..s + MAP[s..].find("</g>").unwrap()];
+        assert!(!g.contains("pexp"), "#{other} must not carry pexp");
+    }
+
+    // Hidden segment paths: tagged exactly when both ends are at or south of Howard.
+    let howard = network::station(MapId(40900)).expect("Howard");
+    assert_eq!(howard.name, "Howard");
+    let south = |id: MapId| network::station(id).expect("station").lat_e6 <= howard.lat_e6;
+    let (mut tagged, mut local) = (0, 0);
+    for s in network::line_segments(LineId::P) {
+        let stem = s.id().to_string();
+        let express = south(s.a) && south(s.b);
+        for id in [format!("segc-{stem}"), format!("seg-{stem}-f"), format!("seg-{stem}-r")] {
+            let has = MAP.contains(&format!("class=\"pexp\" id=\"{id}\""));
+            assert!(MAP.contains(&format!("id=\"{id}\"")), "missing {id}");
+            assert_eq!(has, express, "{id}: pexp must be {express} (north of Howard is never pexp)");
+        }
+        if express { tagged += 1 } else { local += 1 }
+    }
+    assert!(tagged > 0 && local > 0, "expected both express ({tagged}) and local ({local}) Purple segments");
+    assert!(!MAP.contains("class=\"pexp\" id=\"seg-Red") && !MAP.contains("class=\"pexp\" id=\"seg-Brn"));
+}
+
+#[test]
+fn map_has_legend() {
+    assert!(MAP.contains("<g id=\"legend\" pointer-events=\"none\""), "map is missing the static #legend");
+}

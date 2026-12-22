@@ -656,3 +656,51 @@ left in place for the owner to decide (see chat).
   removed (its work was merged at cp-9; this also removed its `api.key` link).
 
 **Checked:** pre-commit hook (tests, clippy, thumbv7em, riscv32imac).
+
+## Checkpoint 10: map v3, page polish, alert states
+
+Three parallel agents (map, page, alerts); merged, reviewed by the architect
+and code-reviewer (report only), fixed and committed by the main agent.
+
+**Map v3** (`tools/layout_v3.py`, served)
+- Water `#93BCDA` (darker, kept greyer than the Blue Line); river 17 wide
+  (was 11), main stem moved so it shows between Lake St and Grand.
+- Tracks: lane offset 2.9, stroke 3.8 (were 2.4 / 3.1); band pitch 12.
+- viewBox fitted around all content with a 44-unit margin on every side.
+- Basic legend in the lake (Q34/Q40); `class="pexp"` on Purple paths
+  Howard–Loop, with a contract test.
+
+**Page**
+- Train dots r 4.8 with a dark edge (Q32); stopped dots a darker shade of
+  the line colour (OKLab, Q28).
+- 12-hour times with a/p everywhere, `CtaTime::clock12` in core (Q20).
+- CTA-down screen: no key/limit hints (Q19); keeps the last-good time (Q42).
+- Refresh 15 s (Q5); arrivals 45/min burst 12 (Q23/Q50).
+
+**Alerts**
+- Elevator, escalator and facility notices dropped everywhere (Q9).
+- Station states `closed` (✕), `long_term` (faded 30%, Q6/Q35/Q47/Q49),
+  `unclear` (faint amber ring, Q2/Q36), `notice`; popups show CTA's short
+  description (Q48).
+- Purple Express band fades 10 min after the last express (Q10/Q39);
+  `PexpBand` hold kept by the app, CTA timestamps only.
+
+**Review fixes**
+- A Purple train standing at Howard no longer lights the band (architect M1;
+  test fails without the fix).
+- Late, older Purple sightings can't shorten the hold; unreadable EventEnd
+  keeps the ✕; an elevator word inside a train headline no longer drops the
+  alert; rate-limit test runs on a paused clock.
+- Docs: README, SPEC, howto, ROADMAP (cp-9/cp-10 rows, alert mapping, Purple
+  Express rule, four checks); two superseded feature notes marked in
+  questions.md.
+
+**Tests changed (owner decisions):** cache 30→15 s, rate limit (45, 12),
+times "14:09"→"2:09p", Jarvis fixtures got end dates, elevator test expects
+a drop, State/Lake is LongTerm, no-end-date closure fades only after 30 days.
+
+**Checked:** 121 tests, clippy clean, thumbv7em and riscv32imac builds,
+`node --check`.
+
+**Carried forward (ROADMAP):** pexp flag into generated data; one snapshot
+builder; DST skew in the Purple Express hold (negligible).

@@ -26,7 +26,7 @@ fn positions_calls(fake: &Fake) -> usize {
 }
 
 #[tokio::test(start_paused = true)]
-async fn snapshot_ok_and_cached_for_30s() {
+async fn snapshot_ok_and_cached_for_15s() {
     let fake = Fake::new(positions_and_alerts);
     let app = app(&fake);
     let (st, body, h) = get(&app, "/api/snapshot").await;
@@ -40,10 +40,13 @@ async fn snapshot_ok_and_cached_for_30s() {
     assert_eq!(v["latency"], "ok");
 
     get(&app, "/api/snapshot").await;
-    assert_eq!(positions_calls(&fake), 1, "second request within 30 s is served from cache");
-    tokio::time::advance(Duration::from_secs(31)).await;
+    assert_eq!(cta_core::config::POSITIONS_TTL_S, 15, "positions refresh every 15 s (Q5/Q23)");
+    tokio::time::advance(Duration::from_secs(14)).await;
     get(&app, "/api/snapshot").await;
-    assert_eq!(positions_calls(&fake), 2, "after 30 s the CTA is asked again");
+    assert_eq!(positions_calls(&fake), 1, "a request within 15 s is served from cache");
+    tokio::time::advance(Duration::from_secs(2)).await;
+    get(&app, "/api/snapshot").await;
+    assert_eq!(positions_calls(&fake), 2, "after 15 s the CTA is asked again");
 }
 
 #[tokio::test(start_paused = true)]
@@ -113,7 +116,7 @@ async fn failures_are_503_with_class_and_not_cached() {
     assert_eq!(positions_calls(&fake), 1, "a failure is shared for 10 s, not re-fetched by every request");
     tokio::time::advance(Duration::from_secs(11)).await;
     get(&app, "/api/snapshot").await;
-    assert_eq!(positions_calls(&fake), 2, "errors are retried after 10 s, not cached for the 30 s TTL");
+    assert_eq!(positions_calls(&fake), 2, "errors are retried after 10 s, not cached for the 15 s TTL");
 
     tokio::time::advance(Duration::from_secs(11)).await;
     fake.set_reply(|_| Fetched::TimedOut);
@@ -215,7 +218,7 @@ async fn cta_error_bodies_are_not_cached_even_though_http_200() {
     fake.set_reply(positions_and_alerts);
     tokio::time::advance(Duration::from_secs(11)).await;
     let (st, _, _) = get(&app, "/api/snapshot").await;
-    assert_eq!(st, StatusCode::OK, "recovers once the short failure window passes (not after the 30 s TTL)");
+    assert_eq!(st, StatusCode::OK, "recovers once the short failure window passes (not after the 15 s TTL)");
     assert_eq!(positions_calls(&fake), 2);
 }
 
@@ -263,7 +266,9 @@ async fn host_header_is_checked() {
     assert_eq!(common::get_host(&named, "/", Some("trainpi.local:8080")).await.0, StatusCode::OK);
 }
 
-#[tokio::test]
+// Paused clock: the bucket refills 1 token/s at 60/min, so real time could
+// let extra requests through on a slow machine.
+#[tokio::test(start_paused = true)]
 async fn arrivals_are_rate_limited_globally() {
     let fake = Fake::new(|_| ok(core_fixture("arrivals_normal.json")));
     let app = app(&fake);
@@ -274,9 +279,23 @@ async fn arrivals_are_rate_limited_globally() {
     let ok = statuses.iter().filter(|s| **s == StatusCode::OK).count();
     let busy = statuses.iter().filter(|s| **s == StatusCode::TOO_MANY_REQUESTS).count();
     assert_eq!(ok + busy, 30);
+    assert_eq!((cta_core::config::ARRIVALS_PER_MINUTE, cta_core::config::ARRIVALS_BURST), (45, 12), "Q23/Q50 limits");
+    assert!(ok >= cta_core::config::ARRIVALS_BURST as usize, "a full burst is allowed: {ok}");
     assert!(ok <= cta_core::config::ARRIVALS_BURST as usize + 1, "burst cap: {ok}");
     assert!(busy > 0);
     // A station already cached is still served while the budget is empty.
     let first = cta_core::network::stations()[0].id.0;
     assert_eq!(get(&app, &format!("/api/arrivals/{first}")).await.0, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn snapshot_carries_status_states_and_pexp_flag() {
+    let fake = Fake::new(positions_and_alerts);
+    let v = json(&get(&app(&fake), "/api/snapshot").await.1);
+    assert_eq!(v["pexp_active"], false, "no Purple train south of Howard in the fake response: {v}");
+    let state_of = |id: u64| {
+        v["status"]["stations"].as_array().unwrap().iter().find(|s| s["station"] == id).map(|s| s["state"].clone())
+    };
+    assert_eq!(state_of(41190), Some("closed".into()), "short Jarvis closure keeps the ✕");
+    assert_eq!(state_of(40260), Some("long_term".into()), "State/Lake is drawn faded");
 }

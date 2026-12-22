@@ -4,9 +4,10 @@
 "use strict";
 
 (() => {
-  const POLL_MS = 30_000;
+  const POLL_MS = 15_000; // core config::POLL_S
   const RETRY_MS = 30_000;
-  const R_STATION = 3.7; // full-size dot radius (map units)
+  const R_STATION = 4.8; // full-size dot radius (map units); tracks are 3.8 wide
+  const K = R_STATION / 3.7; // scale of the trimmings relative to the original 3.7 dot
   const GLIDE_MS = 1600; // matches `.train` transform transition in app.css
   // Comet tail behind a moving dot: length along its lane path (map units,
   // so it scales with zoom like the track), capped to the track behind it.
@@ -32,6 +33,39 @@
     return (g && g.getAttribute("stroke")) || "#888";
   };
 
+  /** Darken a #rrggbb colour in OKLab (perceptual): scale lightness by `k`
+   * and chroma a little less, so Yellow becomes a deep mustard, not mud. */
+  const shadeCache = new Map();
+  function shade(hex, k) {
+    const key = `${hex}|${k}`;
+    if (shadeCache.has(key)) return shadeCache.get(key);
+    const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+    if (!m) return hex;
+    const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const enc = (c) => { c = Math.min(1, Math.max(0, c)); return Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)); };
+    const [r, g, b] = [m[1], m[2], m[3]].map((x) => lin(parseInt(x, 16)));
+    const l_ = Math.cbrt(0.4122214708 * r + 0.5363433001 * g + 0.0514151290 * b);
+    const m_ = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s_ = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    let L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+    let A = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+    let B = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+    L *= k; A *= (1 + k) / 2; B *= (1 + k) / 2;
+    const l3 = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3;
+    const m3 = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3;
+    const s3 = (L - 0.0894841775 * A - 1.2914855480 * B) ** 3;
+    const out = [
+      4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3,
+      -1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3,
+      -0.0041960863 * l3 - 0.7034186168 * m3 + 1.7076147010 * s3,
+    ].map(enc);
+    const res = `#${out.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+    shadeCache.set(key, res);
+    return res;
+  }
+  const STOPPED_SHADE = 0.72; // stopped trains: their line colour, darker (Q28)
+  const EDGE_SHADE = 0.6; // crisp edge, darker than the fill, so a dot reads above its own track
+
   // ------------------------------------------------------------ helpers
   function el(tag, attrs = {}, kids = []) {
     const e = document.createElement(tag);
@@ -48,9 +82,15 @@
     for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
     return e;
   }
-  /** "2026-12-21T14:05:09" -> "14:05:09" (already Central time; no conversion). */
-  const hms = (ts) => (ts || "").slice(11, 19);
-  const hm = (ts) => (ts || "").slice(11, 16);
+  /** "2026-12-21T15:09:59" -> "3:09p" (already Central time; no conversion;
+   * minutes rounded down; "12:00a" midnight, "12:15p" noon). Matches core's
+   * CtaTime::clock12. */
+  const clock12 = (ts) => {
+    const m = /T(\d{2}):(\d{2})/.exec(ts || "");
+    if (!m) return "";
+    const h = Number(m[1]);
+    return `${h % 12 || 12}:${m[2]}${h < 12 ? "a" : "p"}`;
+  };
 
   // ------------------------------------------------------------ trains
   const trains = new Map(); // key -> { g, body, dot, nose, ring, halo, tail, grad }
@@ -107,12 +147,13 @@
     const color = lineColor(t.line);
     const g = sv("g", { class: "train entering", "data-key": key, tabindex: "-1" });
     const halo = sv("circle", { class: "halo", r: R_STATION * 2.1, fill: color });
-    const hit = sv("circle", { class: "hit", r: 7 });
-    const ring = sv("circle", { class: "ring", r: R_STATION + 2.2, stroke: color });
-    // The body (dot + nose) is what pulses.
+    const hit = sv("circle", { class: "hit", r: 7 * K });
+    const ring = sv("circle", { class: "ring", r: R_STATION + 2.2 * K, stroke: color });
+    // The body (dot + nose) is what pulses. Fill/edge colours are set in
+    // placeTrain (stopped trains are drawn darker).
     const body = sv("g", { class: "body" });
-    const nose = sv("path", { class: "nose", fill: color });
-    const dot = sv("circle", { class: "dot", r: R_STATION, fill: color });
+    const nose = sv("path", { class: "nose", fill: color, stroke: shade(color, EDGE_SHADE) });
+    const dot = sv("circle", { class: "dot", r: R_STATION, fill: color, stroke: shade(color, EDGE_SHADE) });
     body.append(nose, dot);
     g.append(halo, hit, ring, body);
     trainsLayer.append(g);
@@ -146,9 +187,16 @@
     rec.g.classList.toggle("moving", moving);
     const r = R_STATION * t.style.scale;
     rec.dot.setAttribute("r", r.toFixed(2));
+    // Moving: the line colour. Stopped: the same colour, darker (Q28).
+    const base = lineColor(t.line);
+    const fill = moving ? base : shade(base, STOPPED_SHADE);
+    const edge = shade(fill, EDGE_SHADE);
+    for (const e of [rec.dot, rec.nose]) { e.setAttribute("fill", fill); e.setAttribute("stroke", edge); }
+    rec.ring.setAttribute("stroke", fill);
+    rec.halo.setAttribute("fill", fill);
     // Stopped: a small nose on the side it will leave from (direction of travel).
     const deg = (Math.atan2(pt.uy, pt.ux) * 180) / Math.PI;
-    rec.nose.setAttribute("d", `M${(r * 0.4).toFixed(2)} ${(-r * 0.78).toFixed(2)}L${(r + 2.8).toFixed(2)} 0L${(r * 0.4).toFixed(2)} ${(r * 0.78).toFixed(2)}Z`);
+    rec.nose.setAttribute("d", `M${(r * 0.4).toFixed(2)} ${(-r * 0.78).toFixed(2)}L${(r + 2.8 * K).toFixed(2)} 0L${(r * 0.4).toFixed(2)} ${(r * 0.78).toFixed(2)}Z`);
     rec.nose.setAttribute("transform", `rotate(${deg.toFixed(1)})`);
     // Pulse: fixed period from core; phase staggered per run.
     const period = t.style.flash_ms || 3000;
@@ -339,12 +387,21 @@
   }
 
   // Station notices from the latest snapshot (filled by renderStatus).
-  let stationAlerts = new Map(); // mapid -> [{ headline, closed }]
+  let stationAlerts = new Map(); // mapid -> [{ headline, detail, state }]
+  const STATE_FLAG = {
+    closed: el("span", { class: "flag bad", text: "Closed" }),
+    long_term: el("span", { class: "flag bad", text: "Closed long-term" }),
+    unclear: el("span", { class: "flag", text: "Service alert" }),
+  };
   function stationNotes(id) {
     const list = stationAlerts.get(Number(id)) || [];
     return list.map((a) => el("div", { class: "alert" }, [
-      a.closed ? el("span", { class: "flag bad", text: "Closed" }) : null,
+      STATE_FLAG[a.state] ? STATE_FLAG[a.state].cloneNode(true) : null,
       el("div", { text: a.headline }),
+      // Q48: say what is wrong, from CTA's short description.
+      a.detail && a.detail !== a.headline
+        ? el("div", { class: "detail", text: a.detail.length > 240 ? a.detail.slice(0, 239) + "…" : a.detail })
+        : null,
     ]));
   }
 
@@ -366,12 +423,50 @@
   }
 
   // ------------------------------------------------------------ status (alerts)
-  function renderStatus(status) {
-    statusLayer.replaceChildren();
-    document.querySelectorAll("#stations .station.closed").forEach((g) => {
-      g.classList.remove("closed");
-      g.querySelectorAll(".xmark").forEach((x) => x.remove());
+  // Drawing precedence when several alerts name one station.
+  const STATE_RANK = { notice: 0, unclear: 1, closed: 2, long_term: 3 };
+
+  function clearStationMarks() {
+    document.querySelectorAll("#stations .station.closed, #stations .station.long-term, .lbl.long-term").forEach((n) => {
+      n.classList.remove("closed", "long-term");
+      n.querySelectorAll(".xmark").forEach((x) => x.remove());
     });
+  }
+
+  function markStation(id, state) {
+    const g = document.getElementById(`st-${id}`);
+    if (!g) return;
+    const b = g.getBBox();
+    if (state === "long_term") {
+      // Faded into the background (marker and label), no ✕.
+      g.classList.add("long-term");
+      const label = document.getElementById(`lbl-${id}`);
+      if (label) label.classList.add("long-term");
+    } else if (state === "closed") {
+      // Hollow, dashed marker with a small ✕ (works for circles and capsules).
+      g.classList.add("closed");
+      const cx = b.x + b.width / 2, cy = b.y + b.height / 2, k = 2.1;
+      g.append(sv("path", { class: "xmark", d: `M${cx - k} ${cy - k}L${cx + k} ${cy + k}M${cx + k} ${cy - k}L${cx - k} ${cy + k}` }));
+    } else if (state === "unclear") {
+      // Small, faint amber ring: something's wrong here, CTA doesn't say what.
+      const p = 2.2;
+      statusLayer.append(sv("rect", {
+        class: "st-unclear", x: b.x - p, y: b.y - p, width: b.width + 2 * p, height: b.height + 2 * p,
+        rx: Math.min(b.width, b.height) / 2 + p,
+      }));
+    }
+  }
+
+  // Purple Express (Howard–Loop) band: faded while no express is running.
+  function renderPexp(active) {
+    const g = document.getElementById("line-P");
+    if (g && typeof active === "boolean") g.classList.toggle("pexp-off", !active);
+  }
+
+  function renderStatus(status, pexpActive) {
+    statusLayer.replaceChildren();
+    clearStationMarks();
+    renderPexp(pexpActive);
     stationAlerts = new Map();
     const lines = [];
     if (!status) { setBanner(null); return; }
@@ -385,19 +480,15 @@
         statusLayer.append(sv("path", { d, class: "seg-partial", fill: "none", stroke: "#F6F4EF", "stroke-width": 8, "stroke-dasharray": "5 4" }));
       }
     }
+    const strongest = new Map(); // mapid -> state drawn
     for (const st of status.stations || []) {
       const list = stationAlerts.get(st.station) || [];
-      list.push({ headline: st.headline, closed: st.state === "closed" });
+      list.push({ headline: st.headline, detail: st.detail || "", state: st.state });
       stationAlerts.set(st.station, list);
-      if (st.state !== "closed") continue;
-      const g = document.getElementById(`st-${st.station}`);
-      if (!g || g.classList.contains("closed")) continue;
-      // Hollow, dashed marker with a small ✕ (works for circles and capsules).
-      g.classList.add("closed");
-      const b = g.getBBox();
-      const cx = b.x + b.width / 2, cy = b.y + b.height / 2, k = 2.1;
-      g.append(sv("path", { class: "xmark", d: `M${cx - k} ${cy - k}L${cx + k} ${cy + k}M${cx + k} ${cy - k}L${cx - k} ${cy + k}` }));
+      const cur = strongest.get(st.station);
+      if (cur === undefined || (STATE_RANK[st.state] || 0) > (STATE_RANK[cur] || 0)) strongest.set(st.station, st.state);
     }
+    for (const [id, state] of strongest) markStation(id, state);
     for (const n of status.banners || []) lines.push(n);
     setBanner(lines.length ? lines : null);
   }
@@ -415,7 +506,7 @@
   function drawBanner() {
     const rows = [];
     if (document.body.classList.contains("server-down")) {
-      const since = lastTimestamp ? ` — showing data from ${hm(lastTimestamp)} ${lastZone}` : "";
+      const since = lastTimestamp ? ` — showing data from ${clock12(lastTimestamp)} ${lastZone}` : "";
       rows.push(el("p", { text: `Can't reach the local server${since}. Retrying…` }));
     }
     for (const b of statusBanner || []) {
@@ -449,10 +540,10 @@
       try { j = await r.json(); } catch (_) { /* non-JSON */ }
       if (r.ok && j) {
         renderTrains(j.trains);
-        renderStatus(j.status);
+        renderStatus(j.status, j.pexp_active);
         lastTimestamp = j.timestamp;
         lastZone = j.zone;
-        updated.textContent = `Last updated ${hms(j.timestamp)} ${j.zone}`;
+        updated.textContent = `Last updated ${clock12(j.timestamp)} ${j.zone}`;
         note.hidden = j.latency !== "slow";
         note.textContent = "CTA responding slowly";
         document.body.classList.remove("stale");
@@ -460,12 +551,8 @@
         setState("ok");
       } else {
         // The local server answered, but the CTA didn't (503) or something else broke.
-        const hint = j && j.error && j.error.kind === "cta"
-          ? (j.error.code === 101 ? "The CTA didn't accept the API key. Check api.key (see howto.md)."
-            : j.error.code === 102 ? "Today's CTA request limit has been reached." : "")
-          : "";
-        const last = j && j.last_ok ? `Last good data: ${hm(j.last_ok)} ${lastZone || ""}`.trim() : "";
-        overlaySub.textContent = [hint, last].filter(Boolean).join(" · ");
+        const last = j && j.last_ok ? `Last good data: ${clock12(j.last_ok)} ${lastZone || ""}`.trim() : "";
+        overlaySub.textContent = last;
         note.hidden = true;
         setState("cta-down");
         next = RETRY_MS;
