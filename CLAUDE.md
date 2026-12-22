@@ -8,5 +8,6 @@
   log, hardcode or commit it. Never log full request URLs.
 - The browser never receives the key. Tests use fake responses.
 - Never weaken or delete tests to make them pass.
-- The 'Manager' shall be referred to as the human/owner, if there is a conflicting answer or decision then the manager should be consulted, any major questions shall go through them.- questions.md has two sections, OPEN QUESTIONS and CLOSED QUESTIONS. Never
+- The 'Manager' shall be referred to as the human/owner, if there is a conflicting answer or decision then the manager should be consulted, any major questions shall go through them.
+- questions.md has two sections, OPEN QUESTIONS and CLOSED QUESTIONS. Never
   delete a question: when answered, add the answer and move it to CLOSED.
