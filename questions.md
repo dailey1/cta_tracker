@@ -24,21 +24,31 @@ Enter. Don't press Esc. Your message waits until my current step finishes.
 | Q11 | Hide trains whose position data is more than 5 minutes old? (architect) | Yes, to avoid "ghost" trains. |
 | Q12 | Is Python (standard library only) OK as a dev-only tool for generating the map? The app needs no Python to build or run. (architect) | Yes. The generated output is committed. |
 | Q13 | Raspberry Pi later: build on the Pi or cross-compile? (architect) | Build on the Pi. Nothing needed now. |
-| Q14 | The map is tall (portrait), like the real CTA diagram, so in a wide browser tab it sits in the middle with space on both sides. Keep it, or make a wider landscape version (Lake St / O'Hare stretched out)? | Keep portrait for v1. Zoom/pan helps. A landscape variant is possible later. |
+| Q14 | ~~Portrait or landscape?~~ **Answered 2026-12-21: landscape** (map v2). | — |
 | Q15 | Line-name labels ("Red Line" etc.) use the line's colour, faded. Strictly read, the spec says only lines and dots have colour. OK? | Coloured, faded (matches the faded lines). |
 | Q16 | Test fixtures use fake station ids (99xxx) for parsing tests. Placement tests will use real ids from the network. OK? (reviewer) | Yes. |
 | Q17 | Alerts that name no stations (line-wide) only reach the banner if their severity is ≥ 40, CTA marks them major, or they say no service. Otherwise the map would show routine notices all day. OK? | Threshold 40. |
 | Q18 | Closed stations: instead of a separate ring drawn around the station (clumsy around tall transfer capsules like State/Lake), the station marker itself becomes a hollow dashed outline with a small ✕. Same idea, cleaner look. OK? | Dashed outline + ✕. |
 | Q19 | A rejected key (CTA error 101) shows the same full-screen "Connection to the CTA is down" screen, plus a small hint line "check api.key". Want a different screen for setup problems? | Same screen + hint. |
 | Q21 | SPEC said lanes come from CTA's `trDr` field. The code uses the train's position + heading against the map geometry instead (`trDr` means different things on different lines, and the Loop breaks it). I reworded the SPEC criterion to match. OK? (architect + reviewer) | Geometry + heading; SPEC reworded. |
-| Q22 | **Please confirm:** in the interview you first asked for "last 3 / next 3" arrivals in the station popup, then answered "do step 3", which I read as "drop history". The reviewer flagged this as a possible conflict. Want the last 3 departures back? It would need the server to remember recent arrivals (in memory only, lost on restart). | Next 3 only (no history). |
+| Q22 | **Answered 2026-12-21: next 3 only.** ~~Please confirm:~~ in the interview you first asked for "last 3 / next 3" arrivals in the station popup, then answered "do step 3", which I read as "drop history". The reviewer flagged this as a possible conflict. Want the last 3 departures back? It would need the server to remember recent arrivals (in memory only, lost on restart). | Next 3 only (no history). |
 | Q23 | Station popups wait 250 ms of hovering before asking for arrivals, and the server allows at most 8 quick / 20 per minute arrivals calls overall (a "Busy, try again" note shows beyond that). Protects your daily CTA limit. OK? | 250 ms; 20/min, burst 8. |
 | Q24 | The server now refuses requests whose Host header is an unknown name (protects against DNS-rebinding pages on the LAN). IP addresses and `localhost` always work; a name like `trainpi.local` needs `--allow-host trainpi.local`. OK for the Pi later? | Yes. |
 | Q25 | Which microcontroller (and how much RAM) is the PCB planned around? Core builds for Cortex-M4F today but parses the full JSON in memory (~60 KB body + strings). (architect) | Assume ≥ 512 KB RAM (ESP32-S3 class); defer a streaming parser. |
 | Q26 | For the PCB: LEDs per station, per segment-lane, or both? This decides the occupancy API core should grow. (architect) | Both. |
+| Q27 | Flash rates: you asked for a slower flash at stations and a quicker one while moving (0.1 Hz was too slow). Exact rates? | 3 s cycle (~0.33 Hz) at a station, 1 s (1 Hz) moving; soft pulse, not hard blink. One-line change. |
+| Q28 | "Darker for each of the dots in the station": I read this as the station markers (white circles) getting a darker outline. Did you mean train dots stopped at a station instead? | Darker station-marker outline. |
 | Q20 | The minutes shown in the station popup ("3 min · 14:09") are rounded down from CTA's prediction, so "Due · 17:59" and "1 min · 17:59" can appear together. Round instead? | Round down (matches CTA's own signs). |
 
 ## Decisions made (and why)
+
+- 2026-12-21 (Manager review of v1): map v2 = compact, **landscape**, looser
+  NYC-subway-like layout (curves allowed, not strict 45°), darker station names,
+  bigger/darker line names, stronger water/land contrast, wider Chicago River,
+  more line contrast, darker station markers. Train dots: two fixed flash rates
+  (slower stopped, quicker moving); moving trains drawn at the **midpoint**
+  between stations; direction shown by a **comet tail** (stopped trains: a small
+  nose toward their next stop). Popups: next 3 arrivals only (Q22).
 
 - 2026-12-21: The SVG review is non-blocking (Manager instruction). The first-pass
   map is built from a single network data file, so the drawn lines and the train dots
