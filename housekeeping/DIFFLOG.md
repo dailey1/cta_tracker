@@ -852,3 +852,15 @@ icons may sit on faint neighbourhood names in ~20 places (busy around
 Uptown/Edgewater/Lincoln Park); Chinatown gate redraw (Chinese style) and
 put back; icons could be larger; Orange Line title spot is acceptable, not
 ideal.
+
+## Map revision (owner notes, 2026-12-22): Chinatown gate redrawn
+
+- `tools/icons.py` `gate`: redrawn as a Chinese paifang (Chicago's Chinatown
+  Gate on Wentworth): small upper roof with upswept tips on a short neck,
+  wide main roof with flaring eaves, lintel with a central name plaque,
+  two pillars on plinths. Same box (-0.5, -0.42, 0.5, 0.44), same stroke and
+  tint as the other icons. Not on the map yet (Chinatown is still in
+  LM_DROP); the landmarks agent puts it back.
+
+**Checked:** contact sheet and 16/24/48 renders; strict v5 build (map
+unchanged, gate not drawn yet); clippy; tests (pre-commit).

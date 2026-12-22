@@ -141,11 +141,19 @@ SHAPES = {
         ("path", dict(d="M-.17 -.42L-.2 -.1M.17 -.42L.2 -.1"), "S"),
         ("path", dict(d="M-.4 -.1V.44M.4 -.1V.44"), "S"),
         ("rect", dict(x=-.5, y=.12, width=1, height=.14), "F")]),
-    # Gate (Chinatown): upturned double roof on two posts.
+    # Gate (Chinatown paifang): small upper roof on a short neck, wide main
+    # roof with upswept eave tips, lintel beam with a name plaque standing
+    # proud of it, two pillars on plinths.
     "gate": ((-0.5, -0.42, 0.5, 0.44), [
-        ("path", dict(d="M-.5 -.42C-.3 -.3 .3 -.3 .5 -.42L.38 -.22H-.38Z"), "F"),
-        ("rect", dict(x=-.34, y=-.1, width=.68, height=.1), "F"),
-        ("path", dict(d="M-.25 -.22V.44M.25 -.22V.44"), "S")]),
+        ("path", dict(d="M-.32 -.42C-.28 -.32 -.18 -.33 -.09 -.41H.09C.18 -.33 .28 -.32 .32 -.42"
+                        "Q.31 -.3 .22 -.28H-.22Q-.31 -.3 -.32 -.42Z"), "F"),
+        ("rect", dict(x=-.07, y=-.3, width=.14, height=.07), "F"),
+        ("path", dict(d="M-.5 -.27C-.44 -.15 -.3 -.15 -.15 -.25H.15C.3 -.15 .44 -.15 .5 -.27"
+                        "Q.48 -.12 .38 -.09H-.38Q-.48 -.12 -.5 -.27Z"), "F"),
+        ("rect", dict(x=-.38, y=0, width=.76, height=.12), "T"),
+        ("rect", dict(x=-.1, y=-.05, width=.2, height=.22), "F"),
+        ("path", dict(d="M-.3 -.09V.38M.3 -.09V.38"), "S"),
+        ("path", dict(d="M-.37 .35H-.23V.44H-.37ZM.23 .35H.37V.44H.23Z"), "F")]),
     # House (Prairie style): wide low roof over a long body.
     "house": ((-0.5, -0.3, 0.5, 0.36), [
         ("path", dict(d="M-.5 -.04L-.24 -.3H.24L.5 -.04Z"), "F"),
