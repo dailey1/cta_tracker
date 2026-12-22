@@ -205,7 +205,7 @@ fn snapshot_hides_stale_and_unplaceable_trains() {
     lost.run = "3".into();
     lost.pos = None;
     let p = Positions { timestamp: now(), trains: vec![fresh, stale, lost], skipped: 2 };
-    let s = build_snapshot(&p, 6_500);
+    let s = build_snapshot(&p, 6_500, Default::default());
     assert_eq!(s.trains.len(), 1);
     assert_eq!(s.trains[0].run, "1");
     assert_eq!(s.trains[0].segment, "Red-40190-41230");
@@ -216,7 +216,7 @@ fn snapshot_hides_stale_and_unplaceable_trains() {
 
 #[test]
 fn snapshot_of_empty_positions_is_fine() {
-    let s = build_snapshot(&Positions { timestamp: now(), trains: vec![], skipped: 0 }, 100);
+    let s = build_snapshot(&Positions { timestamp: now(), trains: vec![], skipped: 0 }, 100, Default::default());
     assert!(s.trains.is_empty());
     assert_eq!(s.hidden, 0);
 }

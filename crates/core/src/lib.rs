@@ -17,5 +17,6 @@ pub mod parse;
 pub mod placement;
 pub mod request;
 pub mod snapshot;
+pub mod status;
 pub mod style;
 pub mod time;

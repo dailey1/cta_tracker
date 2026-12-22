@@ -374,3 +374,62 @@ was added.
   alerts stay in the popup only.
 - The app fetches alerts every 5 min (cached) and adds the status to the
   snapshot.
+
+---
+
+## Checkpoint 7 (tag `cp-7`): alerts → closures and blockages
+(Checkpoint 6 is commit `da6a9e4`.)
+
+**Added**
+- Core `status`: turns service alerts into map status, using only the
+  structured station/route lists. The alert text is used only to classify
+  the kind of alert.
+  - Closure → the station is closed. It's drawn as a hollow, dashed marker
+    with a small ✕; this is the agreed "ring + ✕", adapted so it also works
+    on tall transfer capsules.
+  - Delays, reroutes, single-tracking or planned work over consecutive
+    stations → that stretch is drawn **dashed**, with no banner.
+  - No service / suspension over a stretch → **hatched**, plus a banner
+    such as "Red Line: no service Howard ↔ Loyola". The ends of the stretch
+    are found from the segment graph.
+  - Elevator or escalator alerts → station popup only. Live data showed
+    these are most active alerts.
+  - Alerts that name no stations → a line note in the banner, only if the
+    severity is ≥ 40, CTA marks it major, or it's a no-service alert.
+    Nothing is ever guessed onto the map.
+  - Future and expired alerts are ignored.
+  - **State/Lake** stays marked closed long-term (closed until 2029, per your
+    reference map), even without an alert (questions.md Q6 default).
+- The snapshot now carries `status`. The app fetches alerts at most every 5
+  min (cached). An alerts failure is logged and never hides trains.
+- Page: hatched and dashed overlays and banner rows with a line swatch.
+  Station popups list that station's alert headlines, with a "Closed" flag
+  where it applies.
+
+**Tests added**
+- `core/tests/status.rs`, 8 tests with real station ids:
+  - single closure;
+  - dashed stretch with no banner;
+  - no-service stretch with hatching and banner text;
+  - line-wide alert goes to the banner only when significant;
+  - elevator alerts are popup-only;
+  - future and expired alerts are ignored;
+  - State/Lake long-term closure;
+  - fixture classification, where fake ids are never drawn.
+- App `routes.rs`, 2 tests: an alert becomes station status and alerts are
+  cached for 5 min; an alerts failure still returns trains.
+
+**Checked**
+- `cargo test` passes (82 tests).
+- clippy with `-D warnings` is clean.
+- The thumbv7em build passes.
+- **Live**: real alerts parsed into 11 elevator/entrance notices (popup
+  only) plus State/Lake closed. Nothing is blocked today.
+- **Browser**: injected a pretend no-service stretch (Red Howard–Morse), a
+  delay stretch (Blue Belmont–California) and a closure (Jarvis). Done in
+  the browser only, for screenshots. Hatching, dashes, banner and closed
+  marker all render as designed.
+
+**Next (Checkpoint 8)**: README and howto.md, a full architect and
+code-reviewer pass with fixes, and final polish. Then stop and wait for the
+Manager.

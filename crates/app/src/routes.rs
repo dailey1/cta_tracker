@@ -7,14 +7,16 @@ use axum::http::{header, HeaderValue, StatusCode};
 use axum::response::{Html, IntoResponse, Response};
 use axum::routing::get;
 use axum::{Json, Router};
-use cta_core::config::{ARRIVALS_TTL_S, POSITIONS_TTL_S};
+use cta_core::config::{ALERTS_TTL_S, ARRIVALS_TTL_S, POSITIONS_TTL_S};
 use cta_core::error::{classify, ErrorClass};
 use cta_core::ids::MapId;
 use cta_core::network::station;
+use cta_core::parse::alerts::parse_alerts;
 use cta_core::parse::arrivals::parse_arrivals;
 use cta_core::parse::positions::parse_positions;
 use cta_core::request::{self, Endpoint, RequestSpec};
 use cta_core::snapshot::{build_arrivals_view, build_snapshot};
+use cta_core::status::network_status;
 use serde::Serialize;
 use tracing::warn;
 
@@ -40,6 +42,7 @@ pub struct Health {
 pub struct AppState {
     transport: Arc<dyn Transport>,
     positions: Slot,
+    alerts: Slot,
     arrivals: Keyed<MapId>,
     health: Mutex<Health>,
     index: String,
@@ -50,6 +53,7 @@ impl AppState {
         Arc::new(AppState {
             transport,
             positions: Slot::new(POSITIONS_TTL_S),
+            alerts: Slot::new(ALERTS_TTL_S),
             arrivals: Keyed::new(ARRIVALS_TTL_S),
             health: Mutex::new(Health { up: true, ..Health::default() }),
             index: INDEX_HTML.replace("<!--MAP-->", MAP_SVG),
@@ -127,7 +131,17 @@ async fn snapshot(State(s): State<Arc<AppState>>) -> Response {
     let result = classify(e.fetched.outcome()).and_then(parse_positions);
     match result {
         Ok(p) => {
-            let snap = build_snapshot(&p, e.elapsed_ms);
+            // Alerts are optional decoration: a failure there never hides trains.
+            let a = s.fetch(&s.alerts, request::alerts(), |f| classify(f.outcome()).and_then(parse_alerts).is_ok()).await;
+            let alerts = match classify(a.fetched.outcome()).and_then(parse_alerts) {
+                Ok(list) => Some(list),
+                Err(class) => {
+                    warn!(endpoint = Endpoint::Alerts.as_str(), error = class.as_str(), "CTA request failed");
+                    None
+                }
+            };
+            let status = network_status(alerts.as_ref(), &p.timestamp);
+            let snap = build_snapshot(&p, e.elapsed_ms, status);
             s.record(Endpoint::Positions, Ok(Some(snap.timestamp.to_string())));
             api_json(StatusCode::OK, &snap)
         }

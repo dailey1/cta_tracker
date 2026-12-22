@@ -80,6 +80,12 @@ pub const POSITIONS_ONE_TRAIN: &str = r#"{"ctatt":{"tmst":"2026-12-21T14:05:00",
   "isDly":"0","flags":null,"lat":"41.8240","lon":"-87.6308","heading":"178"}]},
  {"@name":"pink"}]}}"#;
 
+/// One active closure alert for Jarvis (Red Line).
+pub const ALERTS_ONE_CLOSURE: &str = r#"{"CTAAlerts":{"TimeStamp":"20261221 14:05","ErrorCode":"0","ErrorMessage":null,"Alert":[
+ {"AlertId":"1","Headline":"Jarvis Temporarily Closed","ShortDescription":"x","Impact":"Station Closure","SeverityScore":"39",
+  "MajorAlert":"0","EventStart":"20261221 13:00","EventEnd":null,"ImpactedService":{"Service":[
+   {"ServiceType":"R","ServiceId":"Red"},{"ServiceType":"T","ServiceId":"41190"}]}}]}}"#;
+
 pub async fn get(app: &Router, uri: &str) -> (StatusCode, String, axum::http::HeaderMap) {
     let resp = app.clone().oneshot(Request::get(uri).body(Body::empty()).unwrap()).await.unwrap();
     let status = resp.status();

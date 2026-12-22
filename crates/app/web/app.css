@@ -42,6 +42,8 @@ html, body {
 .station { cursor: pointer; }
 .station .st { transition: stroke 0.2s ease, fill 0.2s ease; }
 .station:hover .st, .station.active .st { stroke: #707070; }
+.station.closed .st { fill: #F6F4EF; stroke: #9b9b9b; stroke-dasharray: 2.2 1.6; }
+.station .xmark { stroke: #8a8a8a; stroke-width: 1.2; stroke-linecap: round; fill: none; }
 .lbl { cursor: pointer; transition: fill 0.2s ease; }
 .lbl.active { fill: #555; }
 

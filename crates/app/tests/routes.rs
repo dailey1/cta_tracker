@@ -14,9 +14,20 @@ fn app(fake: &Arc<Fake>) -> axum::Router {
     router(AppState::new(fake.clone()))
 }
 
+fn positions_and_alerts(spec: &cta_core::request::RequestSpec) -> Fetched {
+    match spec.endpoint {
+        Endpoint::Alerts => ok(ALERTS_ONE_CLOSURE),
+        _ => ok(POSITIONS_ONE_TRAIN),
+    }
+}
+
+fn positions_calls(fake: &Fake) -> usize {
+    fake.seen.lock().unwrap().iter().filter(|e| **e == Endpoint::Positions).count()
+}
+
 #[tokio::test(start_paused = true)]
 async fn snapshot_ok_and_cached_for_30s() {
-    let fake = Fake::new(|_| ok(POSITIONS_ONE_TRAIN));
+    let fake = Fake::new(positions_and_alerts);
     let app = app(&fake);
     let (st, body, h) = get(&app, "/api/snapshot").await;
     assert_eq!(st, StatusCode::OK);
@@ -29,15 +40,46 @@ async fn snapshot_ok_and_cached_for_30s() {
     assert_eq!(v["latency"], "ok");
 
     get(&app, "/api/snapshot").await;
-    assert_eq!(fake.calls(), 1, "second request within 30 s is served from cache");
+    assert_eq!(positions_calls(&fake), 1, "second request within 30 s is served from cache");
     tokio::time::advance(Duration::from_secs(31)).await;
     get(&app, "/api/snapshot").await;
-    assert_eq!(fake.calls(), 2, "after 30 s the CTA is asked again");
+    assert_eq!(positions_calls(&fake), 2, "after 30 s the CTA is asked again");
+}
+
+#[tokio::test(start_paused = true)]
+async fn alerts_become_status_and_are_cached_for_5_minutes() {
+    let fake = Fake::new(positions_and_alerts);
+    let app = app(&fake);
+    let v = json(&get(&app, "/api/snapshot").await.1);
+    let closed: Vec<_> = v["status"]["stations"].as_array().unwrap().iter()
+        .filter(|s| s["state"] == "closed").map(|s| s["station"].as_u64().unwrap()).collect();
+    assert!(closed.contains(&41190), "Jarvis closure from the alert: {v}");
+    let alerts_calls = || fake.seen.lock().unwrap().iter().filter(|e| **e == Endpoint::Alerts).count();
+    assert_eq!(alerts_calls(), 1);
+    tokio::time::advance(Duration::from_secs(61)).await;
+    get(&app, "/api/snapshot").await;
+    assert_eq!(alerts_calls(), 1, "alerts cached for 5 minutes");
+    tokio::time::advance(Duration::from_secs(300)).await;
+    get(&app, "/api/snapshot").await;
+    assert_eq!(alerts_calls(), 2);
+}
+
+#[tokio::test]
+async fn alerts_failure_never_hides_trains() {
+    let fake = Fake::new(|spec| match spec.endpoint {
+        Endpoint::Alerts => Fetched::TimedOut,
+        _ => ok(POSITIONS_ONE_TRAIN),
+    });
+    let (st, body, _) = get(&app(&fake), "/api/snapshot").await;
+    assert_eq!(st, StatusCode::OK);
+    let v = json(&body);
+    assert_eq!(v["trains"].as_array().unwrap().len(), 1);
+    assert!(v["status"]["segments"].as_array().unwrap().is_empty());
 }
 
 #[tokio::test(start_paused = true)]
 async fn concurrent_requests_share_one_cta_call() {
-    let fake = Fake::slow(|_| ok(POSITIONS_ONE_TRAIN), Duration::from_secs(2));
+    let fake = Fake::slow(positions_and_alerts, Duration::from_secs(2));
     let app = app(&fake);
     let reqs = (0..6).map(|_| {
         let app = app.clone();
@@ -46,12 +88,12 @@ async fn concurrent_requests_share_one_cta_call() {
     for r in reqs.collect::<Vec<_>>() {
         assert_eq!(r.await.unwrap(), StatusCode::OK);
     }
-    assert_eq!(fake.calls(), 1);
+    assert_eq!(fake.calls(), 2, "one positions call and one alerts call for six requests");
 }
 
 #[tokio::test(start_paused = true)]
 async fn no_cta_calls_without_browser_requests() {
-    let fake = Fake::new(|_| ok(POSITIONS_ONE_TRAIN));
+    let fake = Fake::new(positions_and_alerts);
     let _app = app(&fake);
     tokio::time::advance(Duration::from_secs(600)).await;
     assert_eq!(fake.calls(), 0);
@@ -68,7 +110,7 @@ async fn failures_are_503_with_class_and_not_cached() {
     assert_eq!(v["error"]["code"], 500);
     assert!(v["last_ok"].is_null());
     get(&app, "/api/snapshot").await;
-    assert_eq!(fake.calls(), 2, "errors are retried, not cached");
+    assert_eq!(positions_calls(&fake), 2, "errors are retried, not cached");
 
     fake.set_reply(|_| Fetched::TimedOut);
     assert_eq!(json(&get(&app, "/api/snapshot").await.1)["error"]["kind"], "timeout");
@@ -163,8 +205,8 @@ async fn cta_error_bodies_are_not_cached_even_though_http_200() {
     let fake = Fake::new(|_| ok(core_fixture("error_limit_exceeded.json")));
     let app = app(&fake);
     get(&app, "/api/snapshot").await;
-    fake.set_reply(|_| ok(POSITIONS_ONE_TRAIN));
+    fake.set_reply(positions_and_alerts);
     let (st, _, _) = get(&app, "/api/snapshot").await;
     assert_eq!(st, StatusCode::OK, "recovers on the next request");
-    assert_eq!(fake.calls(), 2);
+    assert_eq!(positions_calls(&fake), 2);
 }

@@ -10,6 +10,7 @@ use crate::network::station;
 use crate::parse::arrivals::Arrivals;
 use crate::parse::positions::{Positions, Train};
 use crate::placement::{place, TrainPlacement};
+use crate::status::NetworkStatus;
 use crate::style::{dot_style, DotStyle};
 use crate::time::{CtaTime, Zone};
 
@@ -41,6 +42,8 @@ pub struct Snapshot {
     pub trains: Vec<TrainView>,
     /// Trains not drawn: unknown station, no position or stale data.
     pub hidden: u16,
+    /// Closures, blockages and notices from service alerts.
+    pub status: NetworkStatus,
 }
 
 /// Is this train's prediction too old to trust (a "ghost")?
@@ -48,7 +51,7 @@ pub fn is_stale(t: &Train, now: &CtaTime) -> bool {
     t.predicted_at.seconds_until(now) > STALE_TRAIN_S
 }
 
-pub fn build_snapshot(p: &Positions, elapsed_ms: u32) -> Snapshot {
+pub fn build_snapshot(p: &Positions, elapsed_ms: u32, status: NetworkStatus) -> Snapshot {
     let mut hidden = p.skipped;
     let mut trains = Vec::with_capacity(p.trains.len());
     for t in &p.trains {
@@ -74,7 +77,7 @@ pub fn build_snapshot(p: &Positions, elapsed_ms: u32) -> Snapshot {
             style: dot_style(&pl, t.delayed),
         });
     }
-    Snapshot { timestamp: p.timestamp, zone: p.timestamp.zone(), latency: latency(elapsed_ms), trains, hidden }
+    Snapshot { timestamp: p.timestamp, zone: p.timestamp.zone(), latency: latency(elapsed_ms), trains, hidden, status }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]

@@ -250,6 +250,10 @@
   // ------------------------------------------------------------ status (alerts)
   function renderStatus(status) {
     statusLayer.replaceChildren();
+    document.querySelectorAll("#stations .station.closed").forEach((g) => {
+      g.classList.remove("closed");
+      g.querySelectorAll(".xmark").forEach((x) => x.remove());
+    });
     stationAlerts = new Map();
     const lines = [];
     if (!status) { setBanner(null); return; }
@@ -269,12 +273,12 @@
       stationAlerts.set(st.station, list);
       if (st.state !== "closed") continue;
       const g = document.getElementById(`st-${st.station}`);
-      if (!g) continue;
+      if (!g || g.classList.contains("closed")) continue;
+      // Hollow, dashed marker with a small ✕ (works for circles and capsules).
+      g.classList.add("closed");
       const b = g.getBBox();
-      const cx = b.x + b.width / 2, cy = b.y + b.height / 2, r = Math.max(b.width, b.height) / 2 + 2.5;
-      statusLayer.append(sv("circle", { cx, cy, r, fill: "#F6F4EF", stroke: "#8f8f8f", "stroke-width": 1.3 }));
-      const k = r * 0.45;
-      statusLayer.append(sv("path", { d: `M${cx - k} ${cy - k}L${cx + k} ${cy + k}M${cx + k} ${cy - k}L${cx - k} ${cy + k}`, stroke: "#8f8f8f", "stroke-width": 1.3, "stroke-linecap": "round" }));
+      const cx = b.x + b.width / 2, cy = b.y + b.height / 2, k = 2.1;
+      g.append(sv("path", { class: "xmark", d: `M${cx - k} ${cy - k}L${cx + k} ${cy + k}M${cx + k} ${cy - k}L${cx - k} ${cy + k}` }));
     }
     for (const n of status.banners || []) lines.push(n);
     setBanner(lines.length ? lines : null);

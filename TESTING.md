@@ -52,11 +52,11 @@ needs the network or reads `api.key`. Any key-like value in a test is
 ## Alerts (core)
 | Criterion | Fixture | Status |
 |---|---|---|
-| single station → closed (ring + ✕) | alerts_station_closed.json | planned (cp-7) |
-| stretch → partial (dashed) | alerts_partial_delay_stretch.json | planned (cp-7) |
-| no service → hatched + banner text | alerts_no_service.json | planned (cp-7) |
-| route-only → line note, not guessed onto map | alerts_line_wide.json | planned (cp-7) |
-| elevator alerts → popup only | alerts_elevator.json | planned (cp-7) |
+| single station → closed (ring + ✕) | alerts_station_closed.json | in place (core/tests/status.rs) |
+| stretch → partial (dashed) | alerts_partial_delay_stretch.json | in place (core/tests/status.rs) |
+| no service → hatched + banner text | alerts_no_service.json | in place (core/tests/status.rs) |
+| route-only → line note, not guessed onto map | alerts_line_wide.json | in place (core/tests/status.rs) |
+| elevator alerts → popup only | alerts_elevator.json | in place (core/tests/status.rs) |
 
 ## Server (app)
 | Criterion | Status |
