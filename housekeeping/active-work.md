@@ -10,14 +10,12 @@ questions.md, and the work itself to a commit (by the main agent only).
 
 | Agent | Work | Status |
 |---|---|---|
-| — | No agents running. | — |
-
-EXP-1 is complete on `exp-1` (128 tests). Main is still at cp-10.
+| Map (v5) | Remove streets/expressways; bolder, darker landmarks with bigger labels; Navy Pier longer with a Ferris wheel; Soldier Field on the mainland; airports drawn as their real runways (O'Hare 8, Midway 5); many more landmarks so every line has some; station labels may flip sides; faint neighbourhood names; compass; "The Loop" in the title. | Running |
 
 ## Next
 
-Manager tries `exp-1` (`git switch exp-1`, restart the server) and decides
-whether to merge it into main.
+Review (architect + code reviewer) → fixes → commit on `exp-1` → Manager
+reviews.
 
 ## Waiting on the Manager
 
