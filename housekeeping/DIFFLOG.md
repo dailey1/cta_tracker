@@ -864,3 +864,18 @@ ideal.
 
 **Checked:** contact sheet and 16/24/48 renders; strict v5 build (map
 unchanged, gate not drawn yet); clippy; tests (pre-commit).
+
+## Map revision: neighbourhood names horizontal and wrapped
+
+- `tools/neighborhoods_v5.py`: every name horizontal (rotation removed; an
+  `angle` now raises). Two-word names wrap onto two lines via tspans,
+  centred on the anchor; the overlap box is the upright multi-line box.
+- All 29 names re-placed: Rogers Park/Edgewater/Uptown west of the Red/Purple
+  line, Avondale/Logan Square/Wicker Park in the open land west of the Blue
+  diagonal, Lincoln Park under the Zoo, West Loop between Pink and
+  Quincy/Wells, The Loop between Art Institute and Buckingham Fountain.
+- `--check` now defaults to layout 5 and also checks v5 decoration (runways,
+  Navy Pier, frame); landmark icons may still sit on names.
+
+**Checked:** `neighborhoods_v5.py --check` 29 names / 0 problems; strict v5
+build; tests, clippy, both embedded builds.

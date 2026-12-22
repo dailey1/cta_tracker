@@ -7,9 +7,10 @@ is placed relative to a station of that neighbourhood ("Name|Line", the same
 reference convention as layout_v4.at / mapdeco), never by true coordinates:
 if the layout moves a station, its neighbourhood name moves with it.
 
-Each entry's anchor + (dx, dy) is the visual centre of the name; `angle`
-rotates about that centre (SVG degrees, clockwise positive; -90 reads bottom
-to top). `size` (and, rarely, `spacing`) override HOOD_FONT_SIZE and
+Each entry's anchor + (dx, dy) is the visual centre of the name. Every name
+is horizontal (owner, 2026-12-22: no vertical or diagonal names); a "\n" in
+a two-word name wraps it onto two centred lines so it fills a compact block
+rather than a long strip. `size` (and, rarely, `spacing`) override HOOD_FONT_SIZE and
 HOOD_LETTER_SPACING where the open space is tight.
 `optional=True` marks a name the base map may already draw itself
 (THE LOOP); `svg_group(..., include_optional=False)` leaves it out.
@@ -45,9 +46,7 @@ HOOD_WEIGHT = "800"          # heavier than station names (owner, 2026-12-22)
 HOOD_FONT_FAMILY = "'Avenir Next', Futura, 'Trebuchet MS', sans-serif"  # a different face from the station labels
 HOOD_CAP_W = 0.74            # rough heavy Avenir capital advance, em (for the checks; generous)
 HOOD_CAP_H = 0.72            # cap height, em
-
-# Blue O'Hare diagonal (Montrose -> Grand) runs at ~36.8 degrees.
-_DIAG = 36.8
+HOOD_LINE_HEIGHT = 1.0       # wrapped names: baseline to baseline, em (cap height + a 0.28 em gap)
 
 # name: display case (the map renders it uppercase)
 # near: "Station|Line" anchor; dx, dy: offset to the name's visual centre
@@ -55,39 +54,39 @@ NEIGHBORHOODS = [
     # ---- north: Yellow, Purple, Red ------------------------------------
     dict(name="Skokie", near="Dempster-Skokie|Y", dx=-80, dy=-42),
     dict(name="Evanston", near="Davis|P", dx=-82, dy=-24),
-    dict(name="Rogers Park", near="Howard|Red", dx=88, dy=-24, angle=-90, size=15),
-    dict(name="Edgewater", near="Thorndale|Red", dx=-60, dy=2, angle=-90, size=14, spacing=1.4),
-    dict(name="Uptown", near="Wilson|Red", dx=88, dy=-27, angle=-90, size=15),
+    dict(name="Rogers\nPark", near="Howard|Red", dx=-64, dy=13, size=12, spacing=1),
+    dict(name="Edgewater", near="Thorndale|Red", dx=-57, dy=-22, size=11, spacing=0.8),
+    dict(name="Uptown", near="Wilson|Red", dx=-60, dy=-16, size=13, spacing=1.2),
     dict(name="Lakeview", near="Belmont|Red", dx=66, dy=18, size=16),
-    dict(name="Lincoln Park", near="Fullerton|Red", dx=162, dy=32, angle=41, size=15, spacing=1.4),
+    dict(name="Lincoln\nPark", near="Fullerton|Red", dx=150, dy=43, size=12, spacing=1),
     # ---- northwest: Brown, Blue (O'Hare) --------------------------------
-    dict(name="Albany Park", near="Kedzie|Brn", dx=-21, dy=-60, size=16),
-    dict(name="Norwood Park", near="Harlem|N|Blue", dx=-40, dy=30, size=16),
+    dict(name="Albany\nPark", near="Kedzie|Brn", dx=-46, dy=-53, size=16),
+    dict(name="Norwood\nPark", near="Harlem|N|Blue", dx=-20, dy=55, size=16),
     # Owner (2026-12-22): keep names that repeat a station name too; the
     # faint heavy face reads as a different layer from the station label.
-    dict(name="Rosemont", near="Rosemont|Blue", dx=0, dy=46, size=15),
-    dict(name="Jefferson Park", near="Jefferson Park|Blue", dx=-60, dy=50, size=14),
-    dict(name="Logan Square", near="California|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
-    dict(name="Avondale", near="Irving Park|Blue", dx=-16, dy=21, angle=_DIAG, size=16),
-    dict(name="Wicker Park", near="Chicago|Blue", dx=-24, dy=32, angle=_DIAG, size=16),
+    dict(name="Rosemont", near="Rosemont|Blue", dx=0, dy=48, size=15),
+    dict(name="Jefferson\nPark", near="Jefferson Park|Blue", dx=25, dy=80, size=14),
+    dict(name="Avondale", near="Irving Park|Blue", dx=-10, dy=65, size=16),
+    dict(name="Logan\nSquare", near="California|Blue", dx=-80, dy=30, size=16),
+    dict(name="Wicker\nPark", near="Division|Blue", dx=-85, dy=15, size=16),
     # ---- west: Green (Lake), Blue (Forest Park), Pink --------------------
-    dict(name="Oak Park", near="Oak Park|G", dx=-20, dy=34),
+    dict(name="Oak\nPark", near="Oak Park|G", dx=-30, dy=58),
     dict(name="Austin", near="Austin|G", dx=20, dy=90),
-    dict(name="Garfield Park", near="Conservatory|G", dx=-5, dy=100),
-    dict(name="West Loop", near="Morgan|G", dx=-18, dy=108, angle=-90, size=14),
-    dict(name="Forest Park", near="Forest Park|Blue", dx=-90, dy=72, size=16),
+    dict(name="Garfield\nPark", near="Conservatory|G", dx=-5, dy=100),
+    dict(name="West\nLoop", near="Morgan|G", dx=-26, dy=95, size=14),
+    dict(name="Forest\nPark", near="Forest Park|Blue", dx=-90, dy=72, size=16),
     dict(name="Cicero", near="54th/Cermak|Pink", dx=-10, dy=72, size=16),
-    dict(name="Little Village", near="Central Park|Pink", dx=-10, dy=66, size=16),
-    dict(name="Pilsen", near="18th|Pink", dx=45.5, dy=-1, size=14),
+    dict(name="Little\nVillage", near="Central Park|Pink", dx=10, dy=62, size=16),
+    dict(name="Pilsen", near="18th|Pink", dx=35, dy=27, size=13, spacing=1.6),
     # ---- south: Orange, Red, Green --------------------------------------
     dict(name="Bridgeport", near="Halsted|Org", dx=-25, dy=74, size=16),
-    dict(name="Bronzeville", near="47th|Red", dx=75, dy=17, angle=-90, size=13, spacing=0.9),
+    dict(name="Bronzeville", near="47th|G", dx=98, dy=-27, size=12, spacing=1),
     dict(name="Englewood", near="Ashland/63rd|G", dx=-25, dy=45, size=15),
-    dict(name="Chinatown", near="Cermak-Chinatown|Red", dx=-60, dy=6, size=14),
+    dict(name="Chinatown", near="Cermak-Chinatown|Red", dx=-50, dy=2, size=12, spacing=1.2),
     dict(name="Chatham", near="87th|Red", dx=73, dy=44, size=16),
     dict(name="Woodlawn", near="Cottage Grove|G", dx=-10, dy=55, size=16),
     # ---- the Loop: the base map may letter it itself --------------------
-    dict(name="The Loop", near="Washington/Wabash|G", dx=67, dy=25, size=16, optional=True),
+    dict(name="The\nLoop", near="Washington/Wabash|G", dx=38, dy=89, size=14, optional=True),
 ]
 
 
@@ -117,25 +116,49 @@ def spacing_of(h):
     return h.get("spacing", HOOD_LETTER_SPACING)
 
 
-def text_width(h):
+def lines_of(h):
+    """The name's lines: a "\\n" in the name wraps it (two-word names)."""
+    return h["name"].split("\n")
+
+
+def lead_of(h):
+    """Baseline-to-baseline distance between wrapped lines."""
+    return size_of(h) * HOOD_LINE_HEIGHT
+
+
+def line_width(h, text):
     fs, ls = size_of(h), spacing_of(h)
-    return len(h["name"]) * (fs * HOOD_CAP_W + ls) - ls
+    return len(text) * (fs * HOOD_CAP_W + ls) - ls
+
+
+def text_width(h):
+    """Width of the widest line."""
+    return max(line_width(h, t) for t in lines_of(h))
+
+
+def text_height(h):
+    """Cap top of the first line to the baseline of the last."""
+    return size_of(h) * HOOD_CAP_H + (len(lines_of(h)) - 1) * lead_of(h)
 
 
 def polygon(L, h, pad=0.0):
-    """Approximate box of the capitals (rotated rectangle), for checks."""
+    """Approximate box of the capitals (all lines), for checks. Names are
+    always horizontal (owner, 2026-12-22), so this is an upright rectangle."""
     import mapgeom as G
+    if h.get("angle"):
+        raise ValueError(f"{h['name']!r}: neighbourhood names are horizontal; drop angle")
     cx, cy = centre(L, h)
-    w, ch = text_width(h), size_of(h) * HOOD_CAP_H
-    x0, x1, y0, y1 = -w / 2 - pad, w / 2 + pad, -ch / 2 - pad, ch / 2 + pad
-    return G.rotate([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], h.get("angle", 0), (cx, cy))
+    w, ch = text_width(h), text_height(h)
+    return G.box_poly(cx - w / 2, cy - ch / 2, cx + w / 2, cy + ch / 2, pad)
 
 
 def text_svg(L, h):
-    """One <text>: centred on centre(); baseline half a cap height below it."""
+    """One <text>, one line per <tspan>: the block of lines is centred on
+    centre(); each baseline sits a cap height below its line's top."""
     cx, cy = centre(L, h)
     fs = size_of(h)
-    by = cy + fs * HOOD_CAP_H / 2
+    rows = lines_of(h)
+    by = cy - text_height(h) / 2 + fs * HOOD_CAP_H
     # SVG letter-spacing also trails the last glyph: shift left by half of it
     x = cx + spacing_of(h) / 2
     attrs = f'x="{_f(x)}" y="{_f(by)}"'
@@ -143,10 +166,12 @@ def text_svg(L, h):
         attrs += f' font-size="{_f(fs)}"'
     if "spacing" in h:
         attrs += f' letter-spacing="{_f(h["spacing"])}"'
-    a = h.get("angle", 0)
-    if a:
-        attrs += f' transform="rotate({_f(a)} {_f(cx)} {_f(cy)})"'
-    return f'<text {attrs}>{_esc(h["name"].upper())}</text>'
+    if len(rows) == 1:
+        return f'<text {attrs}>{_esc(rows[0].upper())}</text>'
+    spans = "".join(f'<tspan x="{_f(x)}" dy="{_f(lead_of(h))}">{_esc(r.upper())}</tspan>' if i
+                    else f'<tspan x="{_f(x)}">{_esc(r.upper())}</tspan>'
+                    for i, r in enumerate(rows))
+    return f'<text {attrs}>{spans}</text>'
 
 
 def svg_group(L, hoods=None, include_optional=True):
@@ -185,6 +210,17 @@ def check(L, include_optional=True):
     river = [(r, L.RIVER_W / 2) for r in getattr(L, "RIVER", [])]
     fixed = D.fixed_text_polys(L, vb)
     lms = [p for lm in getattr(L, "LANDMARKS", []) for p in D.landmark(L, lm)[1]]
+    frame = None
+    if getattr(L, "DECO", None) == "v5":
+        # Map v5 draws its own decoration: names keep off the runways and the
+        # pier always, off landmark icons only if the layout asks (owner:
+        # icons may sit on the faint wash), and inside the drawing frame.
+        import mapdeco_v5 as D5
+        deco = D5.Deco5(L, vb, BM.load_stations(), used, line_pts, labels, art)
+        icons_too = getattr(L, "HOOD_CHECK_LANDMARKS", True)
+        lms += [q for what, q in deco.deco_polys(hoods=False)
+                if icons_too or what.startswith(("airport ", "navy pier"))]
+        frame = deco.in_frame
     lake = getattr(L, "LAKE", None)
     out, placed = [], []
     minx, miny, w, h_ = vb
@@ -194,7 +230,7 @@ def check(L, include_optional=True):
         try:
             poly = polygon(L, h)
         except ValueError as e:
-            out.append((h["name"], f"anchor: {e}"))
+            out.append((h["name"].replace("\n", " "), f"anchor: {e}"))
             continue
         bad = []
         for key, polys in (("labels", lab), ("markers", mk), ("fixed", fixed), ("landmarks", lms)):
@@ -218,9 +254,11 @@ def check(L, include_optional=True):
                 bad.append(f"name {nm} ({d:.1f})")
         if any(not (minx < p[0] < minx + w and miny < p[1] < miny + h_) for p in poly):
             bad.append("outside the viewBox")
+        elif frame and not frame(poly):
+            bad.append("outside the frame")
         if bad:
-            out.append((h["name"], ", ".join(bad)))
-        placed.append((h["name"], poly))
+            out.append((h["name"].replace("\n", " "), ", ".join(bad)))
+        placed.append((h["name"].replace("\n", " "), poly))
     return out
 
 
@@ -264,7 +302,7 @@ def preview(L, src, dst, include_optional=True):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--layout", type=int, default=4, help="layout_vN to resolve anchors against (default 4)")
+    ap.add_argument("--layout", type=int, default=5, help="layout_vN to resolve anchors against (default 5)")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--preview", nargs=2, metavar=("IN_SVG", "OUT_SVG"))
     ap.add_argument("--no-optional", action="store_true", help="leave out optional names (THE LOOP)")

@@ -11,33 +11,33 @@
 <g id="neighborhoods" pointer-events="none" font-size="18" font-family="'Avenir Next', Futura, 'Trebuchet MS', sans-serif" font-weight="800" fill="#3E4C59" fill-opacity="0.11" letter-spacing="2.4" text-anchor="middle">
 <text x="-348.8" y="-527.52">SKOKIE</text>
 <text x="-154.8" y="-492.02">EVANSTON</text>
-<text x="27.2" y="-443.1" font-size="15" transform="rotate(-90 26 -448.5)">ROGERS PARK</text>
-<text x="-121.3" y="-354.96" font-size="14" letter-spacing="1.4" transform="rotate(-90 -122 -360)">EDGEWATER</text>
-<text x="27.2" y="-321.1" font-size="15" transform="rotate(-90 26 -326.5)">UPTOWN</text>
+<text x="-125.5" y="-413.18" font-size="12" letter-spacing="1"><tspan x="-125.5">ROGERS</tspan><tspan x="-125.5" dy="12">PARK</tspan></text>
+<text x="-118.6" y="-380.04" font-size="11" letter-spacing="0.8">EDGEWATER</text>
+<text x="-121.4" y="-310.82" font-size="13" letter-spacing="1.2">UPTOWN</text>
 <text x="5.2" y="-238.24" font-size="16">LAKEVIEW</text>
-<text x="100.7" y="-170.6" font-size="15" letter-spacing="1.4" transform="rotate(41 100 -176)">LINCOLN PARK</text>
-<text x="-363.8" y="-446.24" font-size="16">ALBANY PARK</text>
-<text x="-698.8" y="-376.24" font-size="16">NORWOOD PARK</text>
-<text x="-818.8" y="-360.6" font-size="15">ROSEMONT</text>
-<text x="-638.8" y="-356.96" font-size="14">JEFFERSON PARK</text>
-<text x="-352.58" y="-225.91" font-size="16" transform="rotate(36.8 -353.78 -231.67)">LOGAN SQUARE</text>
-<text x="-494.36" y="-332.57" font-size="16" transform="rotate(36.8 -495.56 -338.33)">AVONDALE</text>
-<text x="-218.8" y="-108.24" font-size="16" transform="rotate(36.8 -220 -114)">WICKER PARK</text>
-<text x="-743.8" y="-39.52">OAK PARK</text>
+<text x="88.5" y="-166.68" font-size="12" letter-spacing="1"><tspan x="88.5">LINCOLN</tspan><tspan x="88.5" dy="12">PARK</tspan></text>
+<text x="-388.8" y="-447.24" font-size="16"><tspan x="-388.8">ALBANY</tspan><tspan x="-388.8" dy="16">PARK</tspan></text>
+<text x="-678.8" y="-359.24" font-size="16"><tspan x="-678.8">NORWOOD</tspan><tspan x="-678.8" dy="16">PARK</tspan></text>
+<text x="-818.8" y="-358.6" font-size="15">ROSEMONT</text>
+<text x="-553.8" y="-333.96" font-size="14"><tspan x="-553.8">JEFFERSON</tspan><tspan x="-553.8" dy="14">PARK</tspan></text>
+<text x="-488.36" y="-288.57" font-size="16">AVONDALE</text>
+<text x="-416.58" y="-224.91" font-size="16"><tspan x="-416.58">LOGAN</tspan><tspan x="-416.58" dy="16">SQUARE</tspan></text>
+<text x="-315.24" y="-159.91" font-size="16"><tspan x="-315.24">WICKER</tspan><tspan x="-315.24" dy="16">PARK</tspan></text>
+<text x="-753.8" y="-24.52"><tspan x="-753.8">OAK</tspan><tspan x="-753.8" dy="18">PARK</tspan></text>
 <text x="-613.8" y="16.48">AUSTIN</text>
-<text x="-413.8" y="26.48">GARFIELD PARK</text>
-<text x="-212.8" y="33.04" font-size="14" transform="rotate(-90 -214 28)">WEST LOOP</text>
-<text x="-828.8" y="197.76" font-size="16">FOREST PARK</text>
+<text x="-413.8" y="17.48"><tspan x="-413.8">GARFIELD</tspan><tspan x="-413.8" dy="18">PARK</tspan></text>
+<text x="-220.8" y="13.04" font-size="14"><tspan x="-220.8">WEST</tspan><tspan x="-220.8" dy="14">LOOP</tspan></text>
+<text x="-828.8" y="189.76" font-size="16"><tspan x="-828.8">FOREST</tspan><tspan x="-828.8" dy="16">PARK</tspan></text>
 <text x="-648.8" y="287.76" font-size="16">CICERO</text>
-<text x="-468.8" y="281.76" font-size="16">LITTLE VILLAGE</text>
-<text x="-203.3" y="190.04" font-size="14">PILSEN</text>
+<text x="-448.8" y="269.76" font-size="16"><tspan x="-448.8">LITTLE</tspan><tspan x="-448.8" dy="16">VILLAGE</tspan></text>
+<text x="-214.2" y="217.68" font-size="13" letter-spacing="1.6">PILSEN</text>
 <text x="-63.8" y="245.76" font-size="16">BRIDGEPORT</text>
-<text x="97.45" y="225.68" font-size="13" letter-spacing="0.9" transform="rotate(-90 97 221)">BRONZEVILLE</text>
+<text x="220.5" y="213.32" font-size="12" letter-spacing="1">BRONZEVILLE</text>
 <text x="-113.8" y="340.4" font-size="15">ENGLEWOOD</text>
-<text x="-36.8" y="164.04" font-size="14">CHINATOWN</text>
+<text x="-27.4" y="159.32" font-size="12" letter-spacing="1.2">CHINATOWN</text>
 <text x="96.2" y="377.76" font-size="16">CHATHAM</text>
 <text x="226.2" y="350.76" font-size="16">WOODLAWN</text>
-<text x="190.2" y="5.76" font-size="16">THE LOOP</text>
+<text x="161.2" y="62.04" font-size="14"><tspan x="161.2">THE</tspan><tspan x="161.2" dy="14">LOOP</tspan></text>
 </g>
 <g id="landmarks" pointer-events="none" color="#77736B">
 <g id="lm-ohare" data-name="O&#39;Hare" stroke="#6B675F" stroke-width="1.7" fill="none">
