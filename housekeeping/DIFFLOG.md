@@ -779,3 +779,14 @@ identically.
 byte-identical; network tables unchanged.
 
 **Next:** the Manager reviews exp-1 (Q55–Q65) and decides on merging.
+
+## Map v5 (in progress): landmark catalogue and icons
+
+- `tools/icons.py`: 21 simple one-colour icon kinds (ballpark, stadium,
+  arena, museum, zoo, park, university, tower, theatre, aquarium,
+  planetarium, fountain, monument, temple, conservatory, Ferris wheel,
+  beach, market, gate, house, bean); `--sheet` writes a contact sheet.
+- `tools/landmarks_v5.py`: 31 landmarks anchored to stations, covering every
+  line and branch, with drop priorities for crowded areas; `--check`
+  verifies anchors and coverage. Not yet drawn on the map (the map v5 agent
+  is integrating them).
