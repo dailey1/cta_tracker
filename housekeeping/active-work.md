@@ -10,7 +10,7 @@ questions.md, and the work itself to a commit (by the main agent only).
 
 | Agent | Work | Status |
 |---|---|---|
-| Lakefront | Owner round 2: Navy Pier + Olive Park as one connected landmass like real maps; no green/sand (all land one colour); Northerly Island without the lagoon; thicker causeway | running (worktree) |
+| — | No agents running. | — |
 
 Map v5 is committed on `exp-1` and served by the app on that branch (133
 tests). Main is still at cp-10.
@@ -19,8 +19,7 @@ tests). Main is still at cp-10.
 
 1. Architect + code-reviewer pass on map v5 (now including the owner
    revision: horizontal names, bigger landmarks, squircles, lakefront).
-2. Possible follow-ups the Manager may pick: stubbier Olive Park, stronger
-   park green/sand, better Orange Line title spot.
+2. Possible follow-up: better Orange Line title spot.
 
 ## Waiting on the Manager
 

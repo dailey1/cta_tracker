@@ -937,3 +937,22 @@ unchanged), landmark and neighbourhood checks.
   mapdeco_v5's fixed-text overlap check. v1-v4 unchanged.
 
 **Checked:** strict v5 build, 133 tests.
+
+## Map revision: lakefront round 2 (owner feedback)
+
+- Navy Pier complex is one connected landmass like real maps: broad base at
+  the shore (pier root + Polk Bros area, a little south of the pier),
+  Milton Lee Olive Park as a trapezoid to the north (diagonal west edge from
+  the Ohio Street Beach corner, flat north, straight east, out to ~44% of the
+  pier), a rectangular slip between it and the pier, closed at its west end.
+  Pier body 21 thick with a 32-wide round head; Ferris wheel on the pier root.
+- No green or sand anywhere (owner): all lakefront land is the map land
+  colour; park/beach/lagoon shapes and colours removed.
+- Northerly Island is one stretch (lagoon removed); causeway 12 thick (was 8),
+  Adler point radius 13.
+
+**Tests:** pier/campus contract tests updated to the owner's decisions
+(beach and lagoon parts no longer required, `!contains("lagoon")`, all
+lakefront fills must be land colour); still 133.
+**Checked:** 133 tests, clippy, both embedded builds, strict v5 build,
+landmark and neighbourhood checks.

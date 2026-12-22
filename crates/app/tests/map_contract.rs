@@ -263,13 +263,15 @@ fn bbox(pts: &[(f32, f32)]) -> (f32, f32, f32, f32) {
 }
 
 /// Owner (2026-12-22): Navy Pier at the size of the owner's sketch, shaped
-/// like the real thing: a long straight pier with a wider head, Polk Bros
-/// Park at its land end, Milton Lee Olive Park north of it across an inlet
-/// (Ohio Street Beach on its corner), and the Ferris wheel on the pier.
+/// like the real thing: a long straight pier with a wider head, growing out
+/// of a broad base (pier root, Polk Bros Park), Milton Lee Olive Park north
+/// of it across a slip, one connected landmass in the plain land colour
+/// (round 2: no park green or sand; Ohio Street Beach is just Olive Park's
+/// south-west corner, no separate shape).
 #[test]
 fn navy_pier_is_a_long_pier_with_its_parks() {
     let g = group("lm-navy-pier");
-    for part in ["pier", "polk-bros-park", "olive-park", "ohio-street-beach"] {
+    for part in ["pier", "polk-bros-park", "olive-park"] {
         assert!(g.contains(&format!("id=\"lm-navy-pier-{part}\"")), "Navy Pier is missing {part}");
     }
     let (px0, py0, px1, py1) = bbox(&path_points("lm-navy-pier-pier"));
@@ -280,15 +282,25 @@ fn navy_pier_is_a_long_pier_with_its_parks() {
     assert!(oy1 < py0, "Olive Park must lie north of the pier, across an inlet");
     assert!(ox1 < px0 + 0.6 * w && ox1 > ox0, "Olive Park must stop well short of the pier head");
     assert!(g.contains(">Navy Pier</text>"), "the pier is labelled");
+    assert_lakefront_is_plain_land("lm-navy-pier-land");
+}
+
+/// Owner (round 2): every lakefront land shape is the plain map land colour.
+fn assert_lakefront_is_plain_land(id: &str) {
+    let g = group(id);
+    let fills: Vec<&str> = g.split("fill=\"").skip(1).map(|t| &t[..t.find('"').unwrap()]).collect();
+    assert!(fills.contains(&"#F6F4EF"), "#{id} draws land");
+    assert!(fills.iter().all(|f| *f == "#F6F4EF" || *f == "none"), "#{id}: only the land colour ({fills:?})");
 }
 
 /// Owner (2026-12-22): the Museum Campus lakefront like the real thing: a
 /// causeway out to the Adler point, Northerly Island south of it, and the
 /// water between the island and the mainland labelled Burnham Harbor.
+/// Round 2: the island is one stretch of land (no lagoon), plain land colour.
 #[test]
 fn museum_campus_has_northerly_island_and_burnham_harbor() {
     let g = group("lm-museum-campus");
-    for part in ["causeway", "adler-point", "northerly-island", "northerly-beach", "northerly-lagoon"] {
+    for part in ["causeway", "adler-point", "northerly-island"] {
         assert!(g.contains(&format!("id=\"lm-museum-campus-{part}\"")), "Museum Campus is missing {part}");
     }
     assert!(g.contains("data-name=\"Burnham Harbor\"") && g.contains("BURNHAM") && g.contains("HARBOR"),
@@ -299,6 +311,8 @@ fn museum_campus_has_northerly_island_and_burnham_harbor() {
     assert!(iy0 < soldier.1 && soldier.1 < iy1, "the island must run past Soldier Field, north to south");
     let (_, cy0, _, _) = bbox(&path_points("lm-museum-campus-causeway"));
     assert!(cy0 > icon_center("shedd-aquarium").1, "the causeway runs east south of Shedd");
+    assert!(!g.contains("lagoon"), "owner: no water inside Northerly Island");
+    assert_lakefront_is_plain_land("lm-museum-campus-land");
 }
 
 /// Number after `key="` in `tag` (an SVG element's text).

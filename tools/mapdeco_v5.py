@@ -256,8 +256,9 @@ class Deco5:
                 for i in range(n + 1)]
 
     def place_pier(self):
-        """Navy Pier, Polk Bros Park, Olive Park and Ohio Street Beach: shapes
-        (name, fill, points, outlined), the Ferris wheel and the label."""
+        """Navy Pier as one landmass: the pier, its broad base (pier root and
+        Polk Bros Park) and Olive Park, as overlapping pieces (name, fill,
+        points, outlined); the Ferris wheel and the label."""
         L = self.L
         y, w, x1 = L.NAVY_PIER_Y, L.PIER_W, L.PIER_X1
         hl, hw = L.PIER_HEAD
@@ -266,31 +267,28 @@ class Deco5:
         pts = edge + [(hx, top), (hx, y - hw / 2), (x1, y - hw / 2), (x1, y + hw / 2), (hx, y + hw / 2), (hx, bot)]
         rr = [0] * len(edge) + [L.PIER_R, L.PIER_R, L.PIER_R, hw * 0.4, hw * 0.4, L.PIER_R, L.PIER_R]
         body = rounded_closed(pts, rr)
-        px, ph = L.POLK_BROS
-        e = self.land_edge(bot, bot - ph)
-        polk = rounded_closed(e + [(px, bot - ph), (px, bot)], [0] * len(e) + [L.PIER_R, 0])
-        ox, oy0, oy1 = L.OLIVE_PARK
-        e = self.land_edge(oy1, oy0)
-        olive = rounded_closed(e + [(ox, oy0), (ox, oy1)], [0] * len(e) + [6, 6])
-        bl, bd = L.OHIO_BEACH
-        e = self.land_edge(oy1, oy1 - bd)
-        sx = self.shore_x(oy1)
-        beach = rounded_closed(e + [(sx + bl, oy1 - bd), (sx + bl, oy1)], [0] * len(e) + [bd / 2, 0])
+        bx, by0, by1 = L.PIER_BASE
+        e = self.land_edge(by1, by0)
+        base = rounded_closed(e + [(bx, by0), (bx, by1)], [0] * len(e) + [0, L.PIER_R])
+        op = L.OLIVE_PARK
+        e = self.land_edge(by0 + 5, op["sw_y"])              # from inside the base up to Ohio Street Beach
+        olive_pts = e + [op["nw"], (op["ne_x"], op["nw"][1]), (op["ne_x"], op["s_y"]), (bx, op["s_y"]), (bx, by0 + 5)]
+        olive = rounded_closed(olive_pts, [0] * (len(e) - 1) + [6, 5, 5, L.PIER_R, 0, 0])
         fx, fs = L.FERRIS["x"], L.FERRIS["size"]
         b0 = icon_box(L, "ferris_wheel", fx, 0, fs)
-        fy = y - (b0[1] + b0[3]) / 2                         # the wheel's box centred on the pier
+        fy = L.FERRIS["y"] - (b0[1] + b0[3]) / 2             # the wheel's box centred on FERRIS y
         fbox = icon_box(L, "ferris_wheel", fx, fy, fs)
         lfs = L.LM_LABEL_FS
         ly = y + lfs * 0.35
         lpolys = [G.text_poly(L.PIER_LABEL_X, ly, "Navy Pier", lfs, "middle", spacing=L.LM_LABEL_SPACING)]
-        shapes = [("pier", L.LAND, body, True), ("olive-park", L.PARK_GREEN, olive, True),
-                  ("polk-bros-park", L.PARK_GREEN, polk, False), ("ohio-street-beach", L.SAND, beach, False)]
+        shapes = [("pier", L.LAND, body, True), ("polk-bros-park", L.LAND, base, True),
+                  ("olive-park", L.LAND, olive, True)]
         return dict(shapes=shapes, land_end=edge[len(edge) // 2], tip=(x1 - 2, y), fx=fx, fy=fy, fs=fs,
                     fbox=fbox, lx=L.PIER_LABEL_X, ly=ly, la="middle", label_polys=lpolys)
 
     def place_campus(self):
-        """Museum Campus: causeway, Adler's round point, Northerly Island
-        (beach, lagoon) and the Burnham Harbor label on the water."""
+        """Museum Campus: causeway, Adler's round point, Northerly Island and
+        the Burnham Harbor label on the water."""
         L = self.L
         cy0, cy1, cx = L.CAUSEWAY
         e = self.land_edge(cy1, cy0)
@@ -299,15 +297,11 @@ class Deco5:
         adler = disc(ax, ay, ar)
         isl = L.NORTHERLY_ISLAND
         island = rounded_closed(isl, [L.ISLAND_R] * len(isl))
-        beach = rounded_closed(L.NORTHERLY_BEACH, [2] * len(L.NORTHERLY_BEACH))
-        lagoon = rounded_closed(L.NORTHERLY_LAGOON, [4] * len(L.NORTHERLY_LAGOON))
         hb = L.BURNHAM_HARBOR
         lead = hb["fs"] * 1.25
         hpolys = [G.text_poly(hb["x"], hb["y"] + i * lead, r, hb["fs"], "middle", spacing=hb["spacing"])
                   for i, r in enumerate(hb["text"])]
-        # island first, so the causeway and the round point cross its north end
-        shapes = [("northerly-island", L.PARK_GREEN, island, True), ("northerly-beach", L.SAND, beach, False),
-                  ("northerly-lagoon", L.WATER, lagoon, False),
+        shapes = [("northerly-island", L.LAND, island, True),
                   ("causeway", L.LAND, causeway, True), ("adler-point", L.LAND, adler, True)]
         return dict(shapes=shapes, land_end=e[len(e) // 2], tip=(ax, ay), lead=lead, harbor_polys=hpolys)
 
@@ -657,24 +651,22 @@ class Deco5:
 
     def lakefront_svg(self):
         """Navy Pier and the Museum Campus. Outlines first (twice the edge
-        width, so only the outer half shows), then the fills over them; all
-        clipped to the lake so each shape grows out of the shore."""
+        width, so only the outer half shows; clipped to the lake, so each shape
+        grows out of the shore), then the fills over them."""
         L, f, esc = self.L, BM.f, BM.esc
         clip = "lm-lakefront-clip"
         o = [f'<clipPath id="{clip}"><path d="{BM.rounded(L.LAKE, L.LAKE_R, True)}"/></clipPath>']
 
         def shapes(key, part):
-            # land-coloured fills are not clipped: their land end lies on the
-            # mainland, so no seam shows at the shore; outlines and the
-            # coloured parks/beaches are.
+            # fills are not clipped: their land end lies on the mainland (same
+            # colour), so no seam shows at the shore; the outlines are.
             g = [f'<g id="lm-{key}-land">',
                  f'<g fill="none" stroke="{L.LM_INK}" stroke-opacity=".5" stroke-width="{f(2 * L.LAKEFRONT_EDGE)}" '
                  f'stroke-linejoin="round" clip-path="url(#{clip})">']
             g += [f'<path d="{path_d(pts)}"/>' for _, _, pts, outer in part["shapes"] if outer]
             g.append("</g>")
-            for name, fill, pts, _ in part["shapes"]:
-                c = "" if fill == L.LAND else f' clip-path="url(#{clip})"'
-                g.append(f'<path id="lm-{key}-{name}" d="{path_d(pts)}" fill="{fill}"{c}/>')
+            g += [f'<path id="lm-{key}-{name}" d="{path_d(pts)}" fill="{fill}"/>'
+                  for name, fill, pts, _ in part["shapes"]]
             g.append("</g>")
             return g
 

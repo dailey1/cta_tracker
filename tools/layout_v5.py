@@ -92,41 +92,43 @@ LM_ADJUST = {
 }
 
 # ---- Lakefront land: Navy Pier and the Museum Campus -----------------------------
-# Owner (2026-12-22): Navy Pier at the size of the owner's sketch (thick, from
-# the shore east of Hancock far out into the lake, along the river's north
-# bank), shaped like the real thing; and Burnham Harbor / Northerly Island by
-# Soldier Field the same way. Drawn by mapdeco_v5 over the water, in the land
-# colour (parks green, beaches sand), clipped to the lake so each shape grows
-# out of the shore; every shape's land end starts LAKEFRONT_LAND inside it.
-PARK_GREEN = "#DCE4CF"       # soft park green (only here)
-SAND = "#EDE1BF"             # beach sand (only here)
+# Owner (2026-12-22): Navy Pier at the size of the owner's sketch (from the
+# shore east of Hancock far out into the lake, along the river's north bank),
+# shaped like the real thing; and Burnham Harbor / Northerly Island by Soldier
+# Field the same way. Owner (round 2): one connected landmass, no nubs; every
+# shape in the plain land colour (no park green, no sand), no lagoon.
+# Drawn by mapdeco_v5 over the water as overlapping pieces whose union is the
+# land: outlines go under the fills, so only the outer edge shows; outlines
+# are clipped to the lake so each shape grows out of the shore. Every piece's
+# land end starts LAKEFRONT_LAND inside the shore.
 LAKEFRONT_EDGE = 0.8         # faint outline on the water side (LM_INK, 0.5 opacity)
 LAKEFRONT_LAND = 4
 
 # Navy Pier (Grand / Illinois): a long straight pier with a wider, rounded
-# head; Polk Bros Park at its land end (south side); Milton Lee Olive Park to
-# the north across a water inlet, Ohio Street Beach at its south-west corner.
-NAVY_PIER_Y = -135           # pier centre line; body y -150..-120 (river's north bank -117.5)
-PIER_W = 30
+# head, growing out of a broad base at the shore (the pier root and Polk Bros
+# Park, a little wider than the pier, reaching south toward the river).
+# Milton Lee Olive Park is a trapezoid north of it: its west edge runs from
+# the shore (Ohio Street Beach, south-west) diagonally up to the north-east,
+# flat north edge, straight east edge; between it and the pier a rectangular
+# slip, closed at its west end by the base.
+NAVY_PIER_Y = -132.5         # pier centre line; body y -143..-122 (river's north bank -117.5)
+PIER_W = 21
 PIER_X1 = 425                # east tip
-PIER_HEAD = (26, 38)         # wider east end: length, width
+PIER_HEAD = (26, 32)         # wider east end: length, width
 PIER_R = 3                   # corner rounding (the head's east end is round)
-POLK_BROS = (250, 13)        # park at the land end, south side: east edge x, height
-OLIVE_PARK = (292, -190, -162)   # east edge x, north and south edges y (inlet: -162..-150)
-OHIO_BEACH = (26, 8)         # sand on Olive Park's south-west corner: length east of the shore, depth
-FERRIS = dict(x=274, size=26)    # wheel centre x (about a third of the way out); diameter
-PIER_LABEL_X = 352           # "Navy Pier" centred here, on the pier
+PIER_BASE = (242, -155, -119.3)  # pier root + Polk Bros Park: east x (the slip's west end), north y, south y
+OLIVE_PARK = dict(sw_y=-160, nw=(226, -196), ne_x=300, s_y=-153)   # slip: y -153..-143, x 242..300
+FERRIS = dict(x=226, y=-134, size=26)    # on the broad pier root (wheel box centred here); diameter
+PIER_LABEL_X = 350           # "Navy Pier" centred here, on the pier
 
 # Museum Campus: Shedd stays on the mainland; a causeway (Solidarity Dr) runs
-# east to the Adler Planetarium's round point; Northerly Island runs south
-# from it, a beach and a lagoon on its east side; Burnham Harbor is the water
-# between the island and the mainland, open to the lake at its south end.
-CAUSEWAY = (129, 137, 352)   # y north, y south, east x (joins the round point)
-ADLER_POINT = (362, 133, 12) # round point: centre x, y, radius (room for the Adler icon)
-NORTHERLY_ISLAND = [(334, 133), (366, 133), (378, 160), (382, 222), (372, 234),
+# east to the Adler Planetarium's round point; Northerly Island, one stretch
+# of land, runs south from it; Burnham Harbor is the water between the island
+# and the mainland, open to the lake at its south end.
+CAUSEWAY = (128, 140, 352)   # y north, y south, east x (joins the round point); owner: 1.5x thicker
+ADLER_POINT = (362, 133, 13) # round point: centre x, y, radius (room for the Adler icon)
+NORTHERLY_ISLAND = [(334, 130), (366, 130), (378, 160), (382, 222), (372, 234),
                     (356, 232), (346, 206), (331, 162)]
-NORTHERLY_BEACH = [(368.7, 139), (378.4, 167), (373, 169), (364, 141)]   # on the east shore
-NORTHERLY_LAGOON = [(366, 188), (374, 186), (375, 212), (368, 215), (363, 200)]
 ISLAND_R = 8
 # Landmarks whose icon may sit on the lakefront land (the rest must keep off
 # it). Adler goes on the round point: near="Roosevelt|G", dx=240, dy=11, within=250.
